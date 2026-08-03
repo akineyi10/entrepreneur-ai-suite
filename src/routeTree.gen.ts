@@ -25,6 +25,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedGoalsRouteImport } from './routes/_authenticated/goals'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
+import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAssetsRouteImport } from './routes/_authenticated/admin.assets'
 import { Route as AuthenticatedAdminSystemsRouteImport } from './routes/_authenticated/admin.systems'
@@ -113,6 +114,11 @@ const StoreIndexRoute = StoreIndexRouteImport.update({
   path: '/store/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StoreSlugRoute = StoreSlugRouteImport.update({
+  id: '/store/$slug',
+  path: '/store/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -174,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/goals': typeof AuthenticatedGoalsRoute
   '/notes': typeof AuthenticatedNotesRoute
+  '/store/$slug': typeof StoreSlugRoute
   '/store/': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/goals': typeof AuthenticatedGoalsRoute
   '/notes': typeof AuthenticatedNotesRoute
+  '/store/$slug': typeof StoreSlugRoute
   '/store': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
@@ -225,6 +233,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/goals': typeof AuthenticatedGoalsRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
+  '/store/$slug': typeof StoreSlugRoute
   '/store/': typeof StoreIndexRoute
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/_authenticated/admin/systems': typeof AuthenticatedAdminSystemsRoute
@@ -252,6 +261,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/goals'
     | '/notes'
+    | '/store/$slug'
     | '/store/'
     | '/admin/assets'
     | '/admin/systems'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/goals'
     | '/notes'
+    | '/store/$slug'
     | '/store'
     | '/admin/assets'
     | '/admin/systems'
@@ -302,6 +313,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/goals'
     | '/_authenticated/notes'
+    | '/store/$slug'
     | '/store/'
     | '/_authenticated/admin/assets'
     | '/_authenticated/admin/systems'
@@ -325,6 +337,7 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  StoreSlugRoute: typeof StoreSlugRoute
   StoreIndexRoute: typeof StoreIndexRoute
 }
 
@@ -442,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/store/$slug': {
+      id: '/store/$slug'
+      path: '/store/$slug'
+      fullPath: '/store/$slug'
+      preLoaderRoute: typeof StoreSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -555,6 +575,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  StoreSlugRoute: StoreSlugRoute,
   StoreIndexRoute: StoreIndexRoute,
 }
 export const routeTree = rootRouteImport
