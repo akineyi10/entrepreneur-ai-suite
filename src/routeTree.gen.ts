@@ -32,6 +32,8 @@ import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedPromptBuilderRouteImport } from './routes/_authenticated/prompt-builder'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
+import { Route as CheckoutCancelledRouteImport } from './routes/checkout.cancelled'
+import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -174,6 +176,16 @@ const AuthenticatedWelcomeRoute = AuthenticatedWelcomeRouteImport.update({
   id: '/welcome',
   path: '/welcome',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const CheckoutCancelledRoute = CheckoutCancelledRouteImport.update({
+  id: '/checkout/cancelled',
+  path: '/checkout/cancelled',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
+  id: '/checkout/return',
+  path: '/checkout/return',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const StoreIndexRoute = StoreIndexRouteImport.update({
   id: '/store/',
@@ -353,6 +365,8 @@ export interface FileRoutesByFullPath {
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/search': typeof AuthenticatedSearchRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
+  '/checkout/cancelled': typeof CheckoutCancelledRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store/': typeof StoreIndexRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
@@ -403,6 +417,8 @@ export interface FileRoutesByTo {
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/search': typeof AuthenticatedSearchRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
+  '/checkout/cancelled': typeof CheckoutCancelledRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -455,6 +471,8 @@ export interface FileRoutesById {
   '/_authenticated/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
   '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
+  '/checkout/cancelled': typeof CheckoutCancelledRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store/': typeof StoreIndexRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
@@ -508,6 +526,8 @@ export interface FileRouteTypes {
     | '/prompt-builder'
     | '/search'
     | '/welcome'
+    | '/checkout/cancelled'
+    | '/checkout/return'
     | '/store/$slug'
     | '/store/'
     | '/admin/analytics'
@@ -558,6 +578,8 @@ export interface FileRouteTypes {
     | '/prompt-builder'
     | '/search'
     | '/welcome'
+    | '/checkout/cancelled'
+    | '/checkout/return'
     | '/store/$slug'
     | '/store'
     | '/admin/assets'
@@ -609,6 +631,8 @@ export interface FileRouteTypes {
     | '/_authenticated/prompt-builder'
     | '/_authenticated/search'
     | '/_authenticated/welcome'
+    | '/checkout/cancelled'
+    | '/checkout/return'
     | '/store/$slug'
     | '/store/'
     | '/_authenticated/admin/analytics'
@@ -651,6 +675,8 @@ export interface RootRouteChildren {
   ProductsRoute: typeof ProductsRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  CheckoutCancelledRoute: typeof CheckoutCancelledRoute
+  CheckoutReturnRoute: typeof CheckoutReturnRoute
   StoreSlugRoute: typeof StoreSlugRoute
   StoreIndexRoute: typeof StoreIndexRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -818,6 +844,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/welcome'
       preLoaderRoute: typeof AuthenticatedWelcomeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/checkout/cancelled': {
+      id: '/checkout/cancelled'
+      path: '/checkout/cancelled'
+      fullPath: '/checkout/cancelled'
+      preLoaderRoute: typeof CheckoutCancelledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout/return': {
+      id: '/checkout/return'
+      path: '/checkout/return'
+      fullPath: '/checkout/return'
+      preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/store/': {
       id: '/store/'
@@ -1129,6 +1169,8 @@ const rootRouteChildren: RootRouteChildren = {
   ProductsRoute: ProductsRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  CheckoutCancelledRoute: CheckoutCancelledRoute,
+  CheckoutReturnRoute: CheckoutReturnRoute,
   StoreSlugRoute: StoreSlugRoute,
   StoreIndexRoute: StoreIndexRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,

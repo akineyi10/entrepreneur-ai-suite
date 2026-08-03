@@ -14,6 +14,9 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
+import { useStripeCheckout } from "@/hooks/useStripeCheckout";
+import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
+import { paymentsConfigured } from "@/lib/stripe";
 import { assetsQuery } from "@/lib/queries/assets";
 import { productReleasesQuery, productsQuery, useEntitlements } from "@/lib/queries/commerce";
 
@@ -49,7 +52,9 @@ function ProductDetailPage() {
   const releases = useQuery(productReleasesQuery(slug));
   const assets = useQuery(assetsQuery);
   const { userId } = useAuth();
+  const { user } = useAuth();
   const { slugs: owned, acquire } = useEntitlements();
+  const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
 
   if (products.isLoading)
     return (
@@ -103,8 +108,39 @@ function ProductDetailPage() {
       ? "Get it free"
       : `Purchase · ${product.priceLabel}`;
 
+  const isPaid = product.accessType !== "Free";
+  const canBuy = isPaid && Boolean(product.priceId) && paymentsConfigured();
+
+  const startPurchase = () => {
+    if (canBuy) {
+      openCheckout({
+        priceId: product.priceId as string,
+        productSlug: product.slug,
+        ...(user?.email ? { customerEmail: user.email } : {}),
+        ...(userId ? { userId } : {}),
+        returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}&product=${product.slug}`,
+      });
+      return;
+    }
+    acquire.mutate(
+      {
+        slug: product.slug,
+        title: product.title,
+        accessType: product.accessType,
+        priceLabel: product.priceLabel,
+        version: product.version,
+      },
+      {
+        onSuccess: (r) => toast.success("Added to My Library", { description: r.message }),
+        onError: (e) =>
+          toast.error("Could not complete that", { description: (e as Error).message }),
+      },
+    );
+  };
+
   return (
     <PageShell>
+      {isPaid && <PaymentTestModeBanner />}
       <PageHeader eyebrow={product.category} title={product.title} description={product.summary}>
         {isOwned ? (
           <Button size="lg" asChild className="rounded-xl px-7">
@@ -114,23 +150,8 @@ function ProductDetailPage() {
           <Button
             size="lg"
             className="rounded-xl px-7"
-            disabled={acquire.isPending}
-            onClick={() =>
-              acquire.mutate(
-                {
-                  slug: product.slug,
-                  title: product.title,
-                  accessType: product.accessType,
-                  priceLabel: product.priceLabel,
-                  version: product.version,
-                },
-                {
-                  onSuccess: (r) => toast.success("Added to My Library", { description: r.message }),
-                  onError: (e) =>
-                    toast.error("Could not complete that", { description: (e as Error).message }),
-                },
-              )
-            }
+            disabled={acquire.isPending || isOpen}
+            onClick={startPurchase}
           >
             {product.accessType === "Free" ? (
               <Sparkles className="size-4" aria-hidden="true" />
@@ -156,6 +177,13 @@ function ProductDetailPage() {
 
       <div className="container-page grid gap-6 py-14 xl:grid-cols-[1.6fr_1fr] sm:py-20">
         <div className="space-y-6">
+          {checkoutElement && (
+            <section aria-label="Secure checkout" className="space-y-3">
+              <h2 className="font-display text-lg font-semibold text-ink">Secure checkout</h2>
+              {checkoutElement}
+            </section>
+          )}
+
           <Panel heading="Overview">
             <p>{product.overview}</p>
           </Panel>
@@ -275,8 +303,11 @@ function ProductDetailPage() {
               </div>
             </dl>
             <p className="mt-4 text-xs text-muted-foreground">
-              Checkout runs through the Hub commerce layer. A payment provider can be connected
-              without changing this page.
+              {canBuy
+                ? "Checkout is processed securely by our payment provider. Access is granted automatically once payment clears."
+                : isPaid
+                  ? "Live checkout for this product is not configured yet — access is granted in demo mode without taking payment."
+                  : "This product is free. It is added straight to your library."}
             </p>
           </Panel>
 
