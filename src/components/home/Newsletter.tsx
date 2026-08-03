@@ -27,13 +27,33 @@ export function Newsletter() {
             Get practical AI systems, new frameworks, and prompt drops in your inbox — plus the free
             starter pack.
           </p>
+          <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
+            <span className="size-1.5 rounded-full bg-sky" aria-hidden="true" />
+            Preview only — email delivery is connected in a later release
+          </p>
 
           <div aria-live="polite" className="mt-8">
             {submitted ? (
-              <p className="inline-flex items-center gap-2.5 rounded-xl bg-success/12 px-5 py-3.5 text-sm font-medium text-success">
-                <CheckCircle2 className="size-4.5" aria-hidden="true" />
-                You&apos;re in — check your inbox for the Free Starter Pack.
-              </p>
+              <div className="mx-auto max-w-lg rounded-2xl border border-success/25 bg-success/10 px-6 py-6">
+                <p className="inline-flex items-center gap-2.5 text-sm font-semibold text-success">
+                  <CheckCircle2 className="size-4.5" aria-hidden="true" />
+                  Thanks — you&apos;re on the preview list.
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  This is a demo confirmation. Nothing has been sent yet: the Free Starter Pack will
+                  be delivered once email integration goes live.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setEmail("");
+                  }}
+                  className="mt-4 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Use a different email
+                </button>
+              </div>
             ) : (
               <form onSubmit={onSubmit} className="mx-auto flex max-w-lg flex-col gap-3 sm:flex-row">
                 <label htmlFor="newsletter-email" className="sr-only">

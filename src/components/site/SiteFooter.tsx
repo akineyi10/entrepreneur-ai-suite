@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Mail, Sparkles } from "lucide-react";
 
 const socials = [
@@ -8,18 +9,18 @@ const socials = [
   { label: "Payhip", value: "payhip.com/AIBusinessHubHQ", href: "https://payhip.com/AIBusinessHubHQ" },
 ];
 
-export function Footer() {
+export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-background py-14">
       <div className="container-page">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <Sparkles className="size-4.5" aria-hidden="true" />
               </span>
               <span className="font-display text-[0.98rem] font-semibold text-ink">
-                AI Business Hub<sup className="ml-0.5 text-[0.6rem] align-super">™</sup>
+                AI Business Hub<sup className="ml-0.5 align-super text-[0.6rem]">™</sup>
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -34,6 +35,32 @@ export function Footer() {
               info@aibusinesshubcom.com
             </a>
           </div>
+
+          <nav aria-label="Explore">
+            <h2 className="font-display text-sm font-semibold text-ink">Explore</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link to="/library" className="rounded-md text-muted-foreground hover:text-primary">
+                  Library
+                </Link>
+              </li>
+              <li>
+                <Link to="/products" className="rounded-md text-muted-foreground hover:text-primary">
+                  Products
+                </Link>
+              </li>
+              <li>
+                <Link to="/vault" className="rounded-md text-muted-foreground hover:text-primary">
+                  Master Asset Vault
+                </Link>
+              </li>
+              <li>
+                <Link to="/dashboard" className="rounded-md text-muted-foreground hover:text-primary">
+                  Member Dashboard
+                </Link>
+              </li>
+            </ul>
+          </nav>
 
           <nav aria-label="Follow us">
             <h2 className="font-display text-sm font-semibold text-ink">Follow</h2>
@@ -53,26 +80,36 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Legal">
+          <nav aria-label="Company">
             <h2 className="font-display text-sm font-semibold text-ink">Company</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <a href="#" className="rounded-md text-sm text-muted-foreground hover:text-primary">
-                  Privacy Policy
-                </a>
+                <Link to="/about" className="rounded-md text-muted-foreground hover:text-primary">
+                  About
+                </Link>
               </li>
               <li>
-                <a href="#" className="rounded-md text-sm text-muted-foreground hover:text-primary">
-                  Terms
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#newsletter"
-                  className="rounded-md text-sm text-muted-foreground hover:text-primary"
-                >
+                <Link to="/contact" className="rounded-md text-muted-foreground hover:text-primary">
                   Contact
-                </a>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  hash="privacy"
+                  className="rounded-md text-muted-foreground hover:text-primary"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/contact"
+                  hash="terms"
+                  className="rounded-md text-muted-foreground hover:text-primary"
+                >
+                  Terms
+                </Link>
               </li>
             </ul>
           </nav>
