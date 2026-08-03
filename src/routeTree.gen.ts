@@ -47,6 +47,7 @@ import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authenticated/vault.$assetId'
 import { Route as AuthenticatedAdminAnalyticsIndexRouteImport } from './routes/_authenticated/admin.analytics.index'
 import { Route as AuthenticatedAdminAnalyticsAssetsRouteImport } from './routes/_authenticated/admin.analytics.assets'
+import { Route as AuthenticatedAdminAnalyticsUsersRouteImport } from './routes/_authenticated/admin.analytics.users'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -249,6 +250,12 @@ const AuthenticatedAdminAnalyticsAssetsRoute =
     path: '/assets',
     getParentRoute: () => AuthenticatedAdminAnalyticsRoute,
   } as any)
+const AuthenticatedAdminAnalyticsUsersRoute =
+  AuthenticatedAdminAnalyticsUsersRouteImport.update({
+    id: '/users',
+    path: '/users',
+    getParentRoute: () => AuthenticatedAdminAnalyticsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -287,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
   '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
+  '/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -324,6 +332,7 @@ export interface FileRoutesByTo {
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
   '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
+  '/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesById {
@@ -365,6 +374,7 @@ export interface FileRoutesById {
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
   '/_authenticated/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
+  '/_authenticated/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/_authenticated/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRouteTypes {
@@ -406,6 +416,7 @@ export interface FileRouteTypes {
     | '/collections/'
     | '/vault/'
     | '/admin/analytics/assets'
+    | '/admin/analytics/users'
     | '/admin/analytics/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -443,6 +454,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/vault'
     | '/admin/analytics/assets'
+    | '/admin/analytics/users'
     | '/admin/analytics'
   id:
     | '__root__'
@@ -483,6 +495,7 @@ export interface FileRouteTypes {
     | '/_authenticated/collections/'
     | '/_authenticated/vault/'
     | '/_authenticated/admin/analytics/assets'
+    | '/_authenticated/admin/analytics/users'
     | '/_authenticated/admin/analytics/'
   fileRoutesById: FileRoutesById
 }
@@ -771,11 +784,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAnalyticsAssetsRouteImport
       parentRoute: typeof AuthenticatedAdminAnalyticsRoute
     }
+    '/_authenticated/admin/analytics/users': {
+      id: '/_authenticated/admin/analytics/users'
+      path: '/users'
+      fullPath: '/admin/analytics/users'
+      preLoaderRoute: typeof AuthenticatedAdminAnalyticsUsersRouteImport
+      parentRoute: typeof AuthenticatedAdminAnalyticsRoute
+    }
   }
 }
 
 interface AuthenticatedAdminAnalyticsRouteChildren {
   AuthenticatedAdminAnalyticsAssetsRoute: typeof AuthenticatedAdminAnalyticsAssetsRoute
+  AuthenticatedAdminAnalyticsUsersRoute: typeof AuthenticatedAdminAnalyticsUsersRoute
   AuthenticatedAdminAnalyticsIndexRoute: typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 
@@ -783,6 +804,8 @@ const AuthenticatedAdminAnalyticsRouteChildren: AuthenticatedAdminAnalyticsRoute
   {
     AuthenticatedAdminAnalyticsAssetsRoute:
       AuthenticatedAdminAnalyticsAssetsRoute,
+    AuthenticatedAdminAnalyticsUsersRoute:
+      AuthenticatedAdminAnalyticsUsersRoute,
     AuthenticatedAdminAnalyticsIndexRoute:
       AuthenticatedAdminAnalyticsIndexRoute,
   }
