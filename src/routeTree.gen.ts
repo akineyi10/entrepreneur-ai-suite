@@ -14,8 +14,10 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BusinessSystemsRouteImport } from './routes/business-systems'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as GoalsRouteImport } from './routes/goals'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NotesRouteImport } from './routes/notes'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VaultIndexRouteImport } from './routes/vault.index'
@@ -46,6 +48,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GoalsRoute = GoalsRouteImport.update({
+  id: '/goals',
+  path: '/goals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LibraryRoute = LibraryRouteImport.update({
   id: '/library',
   path: '/library',
@@ -54,6 +61,11 @@ const LibraryRoute = LibraryRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotesRoute = NotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsRoute = ProductsRouteImport.update({
@@ -83,8 +95,10 @@ export interface FileRoutesByFullPath {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/goals': typeof GoalsRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/notes': typeof NotesRoute
   '/products': typeof ProductsRoute
   '/register': typeof RegisterRoute
   '/vault/$assetId': typeof VaultAssetIdRoute
@@ -96,8 +110,10 @@ export interface FileRoutesByTo {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/goals': typeof GoalsRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/notes': typeof NotesRoute
   '/products': typeof ProductsRoute
   '/register': typeof RegisterRoute
   '/vault/$assetId': typeof VaultAssetIdRoute
@@ -110,8 +126,10 @@ export interface FileRoutesById {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/goals': typeof GoalsRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/notes': typeof NotesRoute
   '/products': typeof ProductsRoute
   '/register': typeof RegisterRoute
   '/vault/$assetId': typeof VaultAssetIdRoute
@@ -125,8 +143,10 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/dashboard'
+    | '/goals'
     | '/library'
     | '/login'
+    | '/notes'
     | '/products'
     | '/register'
     | '/vault/$assetId'
@@ -138,8 +158,10 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/dashboard'
+    | '/goals'
     | '/library'
     | '/login'
+    | '/notes'
     | '/products'
     | '/register'
     | '/vault/$assetId'
@@ -151,8 +173,10 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/dashboard'
+    | '/goals'
     | '/library'
     | '/login'
+    | '/notes'
     | '/products'
     | '/register'
     | '/vault/$assetId'
@@ -165,8 +189,10 @@ export interface RootRouteChildren {
   BusinessSystemsRoute: typeof BusinessSystemsRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
+  GoalsRoute: typeof GoalsRoute
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
+  NotesRoute: typeof NotesRoute
   ProductsRoute: typeof ProductsRoute
   RegisterRoute: typeof RegisterRoute
   VaultAssetIdRoute: typeof VaultAssetIdRoute
@@ -210,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/goals': {
+      id: '/goals'
+      path: '/goals'
+      fullPath: '/goals'
+      preLoaderRoute: typeof GoalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/library': {
       id: '/library'
       path: '/library'
@@ -222,6 +255,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notes': {
+      id: '/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof NotesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products': {
@@ -261,8 +301,10 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessSystemsRoute: BusinessSystemsRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
+  GoalsRoute: GoalsRoute,
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
+  NotesRoute: NotesRoute,
   ProductsRoute: ProductsRoute,
   RegisterRoute: RegisterRoute,
   VaultAssetIdRoute: VaultAssetIdRoute,
