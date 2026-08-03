@@ -1,14 +1,18 @@
 import { Check } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 
+const volumes = [
+  { label: "Volume 1", title: "Foundation & Strategy" },
+  { label: "Volume 2", title: "AI Prompt Library" },
+  { label: "Volume 3", title: "Marketing System" },
+];
+
 const includes = [
-  "Volume 1",
-  "Volume 2",
-  "Volume 3",
   "100 AI Prompts",
   "25 Worksheets",
   "10 Frameworks",
-  "Lifetime Updates (Version 1.x)",
+  "Future Version 1.x updates",
 ];
 
 export function FeaturedProduct() {
@@ -28,9 +32,25 @@ export function FeaturedProduct() {
                 The complete starting point: three volumes of practical guidance paired with the
                 prompts, worksheets, and frameworks you need to plan, launch, and grow with AI.
               </p>
+              <ul className="mt-8 space-y-3">
+                {volumes.map((v) => (
+                  <li
+                    key={v.label}
+                    className="flex items-center gap-4 rounded-2xl bg-background/8 p-4 ring-1 ring-background/12"
+                  >
+                    <span className="rounded-lg bg-sky/20 px-2.5 py-1 text-xs font-semibold text-sky">
+                      {v.label}
+                    </span>
+                    <span className="font-display text-sm font-semibold text-background">
+                      {v.title}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button size="lg" className="rounded-xl px-7">
-                  View Product
+                <Button size="lg" asChild className="rounded-xl px-7">
+                  <Link to="/products">View Product</Link>
                 </Button>
                 <Button
                   size="lg"

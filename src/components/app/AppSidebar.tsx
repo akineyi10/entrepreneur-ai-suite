@@ -1,0 +1,78 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import {
+  BookOpen,
+  ClipboardList,
+  Download,
+  LayoutDashboard,
+  LayoutTemplate,
+  MessageSquareCode,
+  Network,
+  PieChart,
+  Star,
+  UserCog,
+  Vault,
+} from "lucide-react";
+
+export interface NavItem {
+  title: string;
+  to: string;
+  search?: Record<string, string>;
+  icon: typeof BookOpen;
+}
+
+export const navItems: NavItem[] = [
+  { title: "Overview", to: "/dashboard", icon: LayoutDashboard },
+  { title: "Master Asset Vault", to: "/vault", icon: Vault },
+  { title: "Frameworks", to: "/vault", search: { type: "Framework" }, icon: BookOpen },
+  { title: "Worksheets", to: "/vault", search: { type: "Worksheet" }, icon: ClipboardList },
+  { title: "Prompt Library", to: "/vault", search: { type: "Prompt" }, icon: MessageSquareCode },
+  { title: "Templates", to: "/vault", search: { type: "Template" }, icon: LayoutTemplate },
+  { title: "Diagrams", to: "/vault", search: { type: "Diagram" }, icon: Network },
+  { title: "Dashboards", to: "/dashboard", search: { view: "dashboards" }, icon: PieChart },
+  { title: "Favorites", to: "/vault", search: { view: "favorites" }, icon: Star },
+  { title: "Downloads", to: "/dashboard", search: { view: "downloads" }, icon: Download },
+  { title: "Account", to: "/dashboard", search: { view: "account" }, icon: UserCog },
+];
+
+export function AppNav({ onNavigate }: { onNavigate?: () => void }) {
+  const location = useRouterState({ select: (s) => s.location });
+
+  const isActive = (item: NavItem) => {
+    const search = (location.search ?? {}) as Record<string, string | undefined>;
+    const currentType = search["type"] ?? "";
+    const currentView = search["view"] ?? "";
+    if (location.pathname !== item.to) return false;
+    return (
+      (item.search?.["type"] ?? "") === currentType &&
+      (item.search?.["view"] ?? "") === currentView
+    );
+  };
+
+  return (
+    <nav aria-label="Workspace" className="p-3">
+      <ul className="space-y-1">
+        {navItems.map((item) => {
+          const active = isActive(item);
+          return (
+            <li key={item.title}>
+              <Link
+                to={item.to}
+                search={item.search ?? {}}
+                onClick={onNavigate}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                  active
+                    ? "bg-primary/10 text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-ink"
+                }`}
+              >
+                <item.icon className="size-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">{item.title}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
