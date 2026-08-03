@@ -45,6 +45,7 @@ import { Route as AuthenticatedCollectionsSlugRouteImport } from './routes/_auth
 import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authenticated/settings.ai'
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
 import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authenticated/vault.$assetId'
+import { Route as AuthenticatedAdminAnalyticsIndexRouteImport } from './routes/_authenticated/admin.analytics.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -235,6 +236,12 @@ const AuthenticatedVaultAssetIdRoute =
     path: '/vault/$assetId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAdminAnalyticsIndexRoute =
+  AuthenticatedAdminAnalyticsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedAdminAnalyticsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -259,7 +266,7 @@ export interface FileRoutesByFullPath {
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store/': typeof StoreIndexRoute
-  '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
+  '/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
@@ -272,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
+  '/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -295,7 +303,6 @@ export interface FileRoutesByTo {
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store': typeof StoreIndexRoute
-  '/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
@@ -308,6 +315,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
+  '/admin/analytics': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -334,7 +342,7 @@ export interface FileRoutesById {
   '/_authenticated/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store/': typeof StoreIndexRoute
-  '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRoute
+  '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/_authenticated/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
   '/_authenticated/admin/products': typeof AuthenticatedAdminProductsRoute
@@ -347,6 +355,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
+  '/_authenticated/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -386,6 +395,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/collections/'
     | '/vault/'
+    | '/admin/analytics/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -409,7 +419,6 @@ export interface FileRouteTypes {
     | '/prompt-builder'
     | '/store/$slug'
     | '/store'
-    | '/admin/analytics'
     | '/admin/assets'
     | '/admin/entitlements'
     | '/admin/products'
@@ -422,6 +431,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/collections'
     | '/vault'
+    | '/admin/analytics'
   id:
     | '__root__'
     | '/'
@@ -460,6 +470,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/collections/'
     | '/_authenticated/vault/'
+    | '/_authenticated/admin/analytics/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -733,11 +744,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVaultAssetIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/admin/analytics/': {
+      id: '/_authenticated/admin/analytics/'
+      path: '/'
+      fullPath: '/admin/analytics/'
+      preLoaderRoute: typeof AuthenticatedAdminAnalyticsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminAnalyticsRoute
+    }
   }
 }
 
+interface AuthenticatedAdminAnalyticsRouteChildren {
+  AuthenticatedAdminAnalyticsIndexRoute: typeof AuthenticatedAdminAnalyticsIndexRoute
+}
+
+const AuthenticatedAdminAnalyticsRouteChildren: AuthenticatedAdminAnalyticsRouteChildren =
+  {
+    AuthenticatedAdminAnalyticsIndexRoute:
+      AuthenticatedAdminAnalyticsIndexRoute,
+  }
+
+const AuthenticatedAdminAnalyticsRouteWithChildren =
+  AuthenticatedAdminAnalyticsRoute._addFileChildren(
+    AuthenticatedAdminAnalyticsRouteChildren,
+  )
+
 interface AuthenticatedAdminRouteChildren {
-  AuthenticatedAdminAnalyticsRoute: typeof AuthenticatedAdminAnalyticsRoute
+  AuthenticatedAdminAnalyticsRoute: typeof AuthenticatedAdminAnalyticsRouteWithChildren
   AuthenticatedAdminAssetsRoute: typeof AuthenticatedAdminAssetsRoute
   AuthenticatedAdminEntitlementsRoute: typeof AuthenticatedAdminEntitlementsRoute
   AuthenticatedAdminProductsRoute: typeof AuthenticatedAdminProductsRoute
@@ -748,7 +781,8 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
-  AuthenticatedAdminAnalyticsRoute: AuthenticatedAdminAnalyticsRoute,
+  AuthenticatedAdminAnalyticsRoute:
+    AuthenticatedAdminAnalyticsRouteWithChildren,
   AuthenticatedAdminAssetsRoute: AuthenticatedAdminAssetsRoute,
   AuthenticatedAdminEntitlementsRoute: AuthenticatedAdminEntitlementsRoute,
   AuthenticatedAdminProductsRoute: AuthenticatedAdminProductsRoute,
