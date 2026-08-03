@@ -29,7 +29,7 @@ interface VaultSearch {
   view: string | undefined;
 }
 
-export const Route = createFileRoute("/vault/")({
+export const Route = createFileRoute("/_authenticated/vault/")({
   validateSearch: (search: Record<string, unknown>): VaultSearch => {
     const str = (k: string) => (typeof search[k] === "string" ? (search[k] as string) : undefined);
     return {

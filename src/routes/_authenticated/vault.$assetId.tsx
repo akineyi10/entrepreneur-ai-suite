@@ -9,7 +9,7 @@ import { KnowledgeGraph } from "@/components/vault/KnowledgeGraph";
 import { toggleFavorite, useFavorites } from "@/lib/favorites";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/vault/$assetId")({
+export const Route = createFileRoute("/_authenticated/vault/$assetId")({
   loader: ({ params }) => {
     const asset = getAsset(params.assetId);
     if (!asset) throw notFound();

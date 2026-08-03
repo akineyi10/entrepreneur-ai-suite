@@ -6,7 +6,7 @@ const title = "Workspace Notes — AI Business Hub™";
 const description =
   "Capture, edit, and autosave business notes locally inside your AI Business Hub workspace.";
 
-export const Route = createFileRoute("/notes")({
+export const Route = createFileRoute("/_authenticated/notes")({
   head: () => ({
     meta: [
       { title },

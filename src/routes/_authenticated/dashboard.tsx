@@ -29,7 +29,7 @@ const title = "Member Dashboard — AI Business Hub™";
 const description =
   "Your AI Business Hub workspace: continue learning, jump back into recent assets, and open the Master Asset Vault.";
 
-export const Route = createFileRoute("/dashboard")({
+export const Route = createFileRoute("/_authenticated/dashboard")({
   validateSearch: (search: Record<string, unknown>) => ({
     view: typeof search["view"] === "string" ? (search["view"] as string) : undefined,
   }),
