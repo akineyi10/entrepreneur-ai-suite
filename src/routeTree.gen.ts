@@ -37,6 +37,7 @@ import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminAssetsRouteImport } from './routes/_authenticated/admin.assets'
 import { Route as AuthenticatedAdminAuditRouteImport } from './routes/_authenticated/admin.audit'
 import { Route as AuthenticatedAdminEntitlementsRouteImport } from './routes/_authenticated/admin.entitlements'
+import { Route as AuthenticatedAdminFlagsRouteImport } from './routes/_authenticated/admin.flags'
 import { Route as AuthenticatedAdminHealthRouteImport } from './routes/_authenticated/admin.health'
 import { Route as AuthenticatedAdminProductsRouteImport } from './routes/_authenticated/admin.products'
 import { Route as AuthenticatedAdminPublishingRouteImport } from './routes/_authenticated/admin.publishing'
@@ -196,6 +197,11 @@ const AuthenticatedAdminEntitlementsRoute =
     path: '/entitlements',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminFlagsRoute = AuthenticatedAdminFlagsRouteImport.update({
+  id: '/flags',
+  path: '/flags',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminHealthRoute =
   AuthenticatedAdminHealthRouteImport.update({
     id: '/health',
@@ -311,6 +317,7 @@ export interface FileRoutesByFullPath {
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
+  '/admin/flags': typeof AuthenticatedAdminFlagsRoute
   '/admin/health': typeof AuthenticatedAdminHealthRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
   '/admin/publishing': typeof AuthenticatedAdminPublishingRoute
@@ -353,6 +360,7 @@ export interface FileRoutesByTo {
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
+  '/admin/flags': typeof AuthenticatedAdminFlagsRoute
   '/admin/health': typeof AuthenticatedAdminHealthRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
   '/admin/publishing': typeof AuthenticatedAdminPublishingRoute
@@ -399,6 +407,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/_authenticated/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
+  '/_authenticated/admin/flags': typeof AuthenticatedAdminFlagsRoute
   '/_authenticated/admin/health': typeof AuthenticatedAdminHealthRoute
   '/_authenticated/admin/products': typeof AuthenticatedAdminProductsRoute
   '/_authenticated/admin/publishing': typeof AuthenticatedAdminPublishingRoute
@@ -445,6 +454,7 @@ export interface FileRouteTypes {
     | '/admin/assets'
     | '/admin/audit'
     | '/admin/entitlements'
+    | '/admin/flags'
     | '/admin/health'
     | '/admin/products'
     | '/admin/publishing'
@@ -487,6 +497,7 @@ export interface FileRouteTypes {
     | '/admin/assets'
     | '/admin/audit'
     | '/admin/entitlements'
+    | '/admin/flags'
     | '/admin/health'
     | '/admin/products'
     | '/admin/publishing'
@@ -532,6 +543,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/assets'
     | '/_authenticated/admin/audit'
     | '/_authenticated/admin/entitlements'
+    | '/_authenticated/admin/flags'
     | '/_authenticated/admin/health'
     | '/_authenticated/admin/products'
     | '/_authenticated/admin/publishing'
@@ -765,6 +777,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminEntitlementsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/flags': {
+      id: '/_authenticated/admin/flags'
+      path: '/flags'
+      fullPath: '/admin/flags'
+      preLoaderRoute: typeof AuthenticatedAdminFlagsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/health': {
       id: '/_authenticated/admin/health'
       path: '/health'
@@ -902,6 +921,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAssetsRoute: typeof AuthenticatedAdminAssetsRoute
   AuthenticatedAdminAuditRoute: typeof AuthenticatedAdminAuditRoute
   AuthenticatedAdminEntitlementsRoute: typeof AuthenticatedAdminEntitlementsRoute
+  AuthenticatedAdminFlagsRoute: typeof AuthenticatedAdminFlagsRoute
   AuthenticatedAdminHealthRoute: typeof AuthenticatedAdminHealthRoute
   AuthenticatedAdminProductsRoute: typeof AuthenticatedAdminProductsRoute
   AuthenticatedAdminPublishingRoute: typeof AuthenticatedAdminPublishingRoute
@@ -917,6 +937,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAssetsRoute: AuthenticatedAdminAssetsRoute,
   AuthenticatedAdminAuditRoute: AuthenticatedAdminAuditRoute,
   AuthenticatedAdminEntitlementsRoute: AuthenticatedAdminEntitlementsRoute,
+  AuthenticatedAdminFlagsRoute: AuthenticatedAdminFlagsRoute,
   AuthenticatedAdminHealthRoute: AuthenticatedAdminHealthRoute,
   AuthenticatedAdminProductsRoute: AuthenticatedAdminProductsRoute,
   AuthenticatedAdminPublishingRoute: AuthenticatedAdminPublishingRoute,
