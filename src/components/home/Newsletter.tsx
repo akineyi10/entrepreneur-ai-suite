@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { CheckCircle2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,16 +41,19 @@ export function Newsletter() {
                   Thanks — you&apos;re on the preview list.
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  This is a demo confirmation. Nothing has been sent yet: the Free Starter Pack will
-                  be delivered once email integration goes live.
+                  Email delivery goes live in a later release — claim the AI Business QuickStart
+                  Kit™ now and it lands straight in your library.
                 </p>
+                <Button asChild size="lg" className="mt-5 rounded-xl">
+                  <Link to="/free-kit">Claim the free QuickStart Kit</Link>
+                </Button>
                 <button
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
                     setEmail("");
                   }}
-                  className="mt-4 rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline"
+                  className="mt-4 block w-full rounded-md text-sm font-medium text-primary underline-offset-4 hover:underline"
                 >
                   Use a different email
                 </button>
