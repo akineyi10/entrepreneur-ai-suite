@@ -51,8 +51,7 @@ function ProductDetailPage() {
   const products = useQuery(productsQuery);
   const releases = useQuery(productReleasesQuery(slug));
   const assets = useQuery(assetsQuery);
-  const { userId } = useAuth();
-  const { user } = useAuth();
+  const { userId, user } = useAuth();
   const { slugs: owned, acquire } = useEntitlements();
   const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
 
