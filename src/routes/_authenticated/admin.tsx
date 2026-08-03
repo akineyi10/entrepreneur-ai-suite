@@ -25,6 +25,7 @@ const tabs = [
   { to: "/admin/products", label: "Products", exact: false },
   { to: "/admin/releases", label: "Releases", exact: false },
   { to: "/admin/entitlements", label: "Entitlements", exact: false },
+  { to: "/admin/promotions", label: "Promotions", exact: false },
   { to: "/admin/systems", label: "Business systems", exact: false },
   { to: "/admin/users", label: "Users", exact: false },
   { to: "/admin/health", label: "Platform health", exact: false },
