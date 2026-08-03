@@ -12,6 +12,10 @@ import {
   Vault,
 } from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
+import { InsightCards } from "@/components/ai/InsightCards";
+import { RecommendationGrid } from "@/components/ai/RecommendationGrid";
+import { buildInsights, recommend } from "@/lib/ai/recommendations";
+import { useCopilotContext } from "@/lib/ai/use-copilot-context";
 import { AiCoachPanel } from "@/components/workspace/AiCoachPanel";
 import { BusinessRoadmap } from "@/components/workspace/BusinessRoadmap";
 import { BusinessSnapshot } from "@/components/workspace/BusinessSnapshot";
@@ -77,6 +81,14 @@ const quickActions = [
 
 function DashboardPage() {
   const { ids: favorites } = useFavorites();
+  const { context, progress } = useCopilotContext();
+  const aiInput = {
+    assets: context.assets,
+    systems: context.systems,
+    goals: context.goals,
+    favorites: context.favorites,
+    progress,
+  };
   const total = assets.length;
   const recentlyAdded = [...assets]
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
@@ -119,6 +131,23 @@ function DashboardPage() {
               <p className="text-sm text-muted-foreground">{s.label}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="insights-heading" className="mt-8">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="insights-heading" className="font-display text-lg font-semibold text-ink">
+            Copilot insights
+          </h2>
+          <Link to="/copilot" className="rounded-md text-sm font-medium text-primary hover:underline">
+            Open the copilot
+          </Link>
+        </div>
+        <div className="mt-4">
+          <InsightCards items={buildInsights(aiInput)} />
+        </div>
+        <div className="mt-4">
+          <RecommendationGrid items={recommend(aiInput, 2)} />
         </div>
       </section>
 

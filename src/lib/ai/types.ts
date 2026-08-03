@@ -1,0 +1,56 @@
+import type { Asset } from "@/data/assets";
+import type { BusinessSystem } from "@/data/systems";
+import type { Product } from "@/lib/queries/commerce";
+
+export type AiRole = "user" | "assistant";
+
+export interface AiMessage {
+  id: string;
+  role: AiRole;
+  content: string;
+  createdAt: string;
+}
+
+/** Everything the copilot is allowed to reason about. */
+export interface CopilotContext {
+  assets: Asset[];
+  systems: BusinessSystem[];
+  products: Product[];
+  goals: string[];
+  favorites: string[];
+}
+
+export interface AiCompletionRequest {
+  messages: AiMessage[];
+  systemPrompt: string;
+  temperature: number;
+  model: string;
+  context: CopilotContext;
+}
+
+export interface AiCompletionResult {
+  content: string;
+  provider: string;
+  demo: boolean;
+}
+
+/**
+ * Provider contract. A future OpenAI-compatible backend only has to implement
+ * this interface — no UI changes required.
+ */
+export interface AiProvider {
+  id: string;
+  label: string;
+  /** False until a real backend is wired up. Drives the Preview badge. */
+  configured: boolean;
+  complete(request: AiCompletionRequest): Promise<AiCompletionResult>;
+}
+
+export function makeMessage(role: AiRole, content: string): AiMessage {
+  return {
+    id: `${role}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    role,
+    content,
+    createdAt: new Date().toISOString(),
+  };
+}
