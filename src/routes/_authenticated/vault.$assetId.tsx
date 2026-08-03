@@ -1,45 +1,35 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Copy, Download, Star } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app/AppShell";
 import { Button } from "@/components/ui/button";
-import { getAsset, assets, type Asset } from "@/data/assets";
 import { difficultyOf, estimatedTime } from "@/data/asset-meta";
 import { KnowledgeGraph } from "@/components/vault/KnowledgeGraph";
+import { RelatedContent } from "@/components/vault/RelatedContent";
+import { StatusBadge } from "@/components/vault/StatusBadge";
+import { VersionHistory } from "@/components/vault/VersionHistory";
+import { ErrorState, LoadingBlock } from "@/components/state/DataStates";
+import { assetQuery, assetsQuery } from "@/lib/queries/assets";
+import { collectionsQuery } from "@/lib/queries/content";
+import { systemsQuery } from "@/lib/queries/systems";
 import { useFavorites } from "@/lib/queries/user-data";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/vault/$assetId")({
-  loader: ({ params }) => {
-    const asset = getAsset(params.assetId);
-    if (!asset) throw notFound();
-    return { asset };
-  },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [{ title: "Asset unavailable — AI Business Hub™" }, { name: "robots", content: "noindex" }],
-      };
-    }
-    const t = `${loaderData.asset.title} — Master Asset Vault`;
-    return {
-      meta: [
-        { title: t },
-        { name: "description", content: loaderData.asset.summary },
-        { property: "og:title", content: t },
-        { property: "og:description", content: loaderData.asset.summary },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary_large_image" },
-      ],
-    };
-  },
+  head: () => ({
+    meta: [
+      { title: "Asset — Master Asset Vault" },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   notFoundComponent: AssetNotFound,
   component: AssetDetailPage,
 });
 
 function AssetNotFound() {
   return (
-    <AppShell title="Asset not found" description="That asset ID is not in the demo vault.">
+    <AppShell title="Asset not found" description="That asset ID is not in the vault.">
       <Button asChild className="rounded-xl">
         <Link to="/vault">Back to the vault</Link>
       </Button>
@@ -57,10 +47,29 @@ function Block({ heading, children }: { heading: string; children: React.ReactNo
 }
 
 function AssetDetailPage() {
-  const { asset } = Route.useLoaderData() as { asset: Asset };
+  const { assetId } = Route.useParams();
+  const assetResult = useQuery(assetQuery(assetId));
+  const allAssets = useQuery(assetsQuery);
+  const collections = useQuery(collectionsQuery);
+  const systems = useQuery(systemsQuery);
   const { ids: favorites, toggle } = useFavorites();
+
+  if (assetResult.isLoading) return <LoadingBlock label="Loading asset" />;
+  if (assetResult.error)
+    return (
+      <AppShell title="Asset" description="Something went wrong.">
+        <ErrorState onRetry={() => void assetResult.refetch()} />
+      </AppShell>
+    );
+
+  const asset = assetResult.data;
+  if (!asset) return <AssetNotFound />;
+
+  const pool = allAssets.data ?? [];
   const favorite = favorites.includes(asset.id);
-  const related = asset.related.map((id) => assets.find((a) => a.id === id)).filter(Boolean);
+  const related = asset.related
+    .map((id) => pool.find((a) => a.id === id))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
   return (
     <AppShell
@@ -113,14 +122,12 @@ function AssetDetailPage() {
           {asset.category}
         </span>
         <span className="rounded-md border border-border px-2 py-1 text-muted-foreground">
-          v{asset.version} · {asset.status}
+          v{asset.version}
         </span>
+        <StatusBadge status={asset.status} className="px-2 py-1 text-xs" />
         <span className="text-muted-foreground">Updated {asset.updatedAt}</span>
         <span className="rounded-md border border-border px-2 py-1 text-muted-foreground">
           {difficultyOf(asset)} · {estimatedTime(asset)}
-        </span>
-        <span className="rounded-full border border-border bg-background px-2 py-1 text-muted-foreground">
-          Demo data
         </span>
       </div>
 
@@ -172,7 +179,15 @@ function AssetDetailPage() {
             <p>{asset.example}</p>
           </Block>
 
-          <KnowledgeGraph asset={asset} />
+          <KnowledgeGraph asset={asset} pool={pool} />
+
+          <RelatedContent
+            asset={asset}
+            collections={collections.data ?? []}
+            systems={systems.data ?? []}
+          />
+
+          <VersionHistory assetId={asset.id} />
         </div>
 
         <div className="space-y-6">
@@ -208,13 +223,13 @@ function AssetDetailPage() {
             <Block heading="Related assets">
               <ul className="space-y-2">
                 {related.map((r) => (
-                  <li key={r!.id}>
+                  <li key={r.id}>
                     <Link
                       to="/vault/$assetId"
-                      params={{ assetId: r!.id }}
+                      params={{ assetId: r.id }}
                       className="rounded-md font-medium text-primary hover:underline"
                     >
-                      {r!.id} · {r!.title}
+                      {r.id} · {r.title}
                     </Link>
                   </li>
                 ))}
