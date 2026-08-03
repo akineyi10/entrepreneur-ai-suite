@@ -12,10 +12,17 @@ import {
   Vault,
 } from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
+import { AiCoachPanel } from "@/components/workspace/AiCoachPanel";
+import { BusinessRoadmap } from "@/components/workspace/BusinessRoadmap";
+import { BusinessSnapshot } from "@/components/workspace/BusinessSnapshot";
+import { HealthScore } from "@/components/workspace/HealthScore";
+import { NotesPanel } from "@/components/workspace/NotesPanel";
+import { ProgressTracking } from "@/components/workspace/ProgressTracking";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { assetCounts, assets } from "@/data/assets";
 import { businessSystems } from "@/data/systems";
+import { downloads } from "@/data/workspace";
 import { useFavorites } from "@/lib/favorites";
 
 const title = "Member Dashboard — AI Business Hub™";
