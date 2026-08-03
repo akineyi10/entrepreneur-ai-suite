@@ -1,9 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, Clock, Download, Star, Vault } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Clock,
+  Compass,
+  Download,
+  Lightbulb,
+  Search,
+  Sparkles,
+  Star,
+  Vault,
+} from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { assetCounts, assets } from "@/data/assets";
+import { businessSystems } from "@/data/systems";
 import { useFavorites } from "@/lib/favorites";
 
 const title = "Member Dashboard — AI Business Hub™";
@@ -41,9 +53,29 @@ const activity = [
   { label: "Completed", target: "A.I.M. Framework™ — Assess", when: "4 days ago" },
 ];
 
+const activeSystem = businessSystems[0]!;
+
+const workspace = [
+  { label: "Current goal", value: "Launch the first paid offer" },
+  { label: "Active system", value: activeSystem.title },
+  { label: "Completion", value: `${activeSystem.progress}%` },
+  { label: "Last activity", value: "12 minutes ago" },
+];
+
+const quickActions = [
+  { label: "Search the Vault", to: "/vault" as const, icon: Search },
+  { label: "Browse systems", to: "/business-systems" as const, icon: Compass },
+  { label: "Open frameworks", to: "/vault" as const, icon: BookOpen },
+  { label: "View favorites", to: "/vault" as const, icon: Star },
+];
+
 function DashboardPage() {
   const favorites = useFavorites();
   const total = assets.length;
+  const recentlyAdded = [...assets]
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+    .slice(0, 4);
+  const nextStep = activeSystem.steps[2]!;
 
   const stats = [
     { label: "Assets available", value: String(total), icon: Vault },
@@ -91,7 +123,7 @@ function DashboardPage() {
         >
           <div className="flex items-center justify-between gap-4">
             <h2 id="continue-heading" className="text-lg font-semibold text-ink">
-              Continue learning
+              Continue building
             </h2>
             <Link
               to="/vault"
@@ -134,28 +166,136 @@ function DashboardPage() {
           </ul>
         </section>
 
+        <div className="space-y-6">
+          <section
+            aria-labelledby="workspace-heading"
+            className="rounded-2xl border border-border bg-background p-6 shadow-soft"
+          >
+            <h2 id="workspace-heading" className="text-lg font-semibold text-ink">
+              My workspace
+            </h2>
+            <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+              {workspace.map((w) => (
+                <div key={w.label} className="rounded-xl border border-border p-4">
+                  <dt className="text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                    {w.label}
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-ink">{w.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <Progress
+              value={activeSystem.progress}
+              aria-label="Active system completion"
+              className="mt-4 h-1.5"
+            />
+            <Button variant="outline" asChild className="mt-5 w-full rounded-xl">
+              <Link to="/business-systems">Open business systems</Link>
+            </Button>
+          </section>
+
+          <section
+            aria-labelledby="next-step-heading"
+            className="rounded-2xl border border-border bg-ink p-6 shadow-soft"
+          >
+            <span className="inline-flex size-10 items-center justify-center rounded-xl bg-background/10 text-background">
+              <Lightbulb className="size-4.5" aria-hidden="true" />
+            </span>
+            <h2 id="next-step-heading" className="mt-4 text-lg font-semibold text-background">
+              Recommended next step
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-background/75">
+              Continue <span className="font-semibold text-background">{activeSystem.title}</span> with{" "}
+              {nextStep.label} to define who the offer is actually for.
+            </p>
+            <Button asChild variant="secondary" className="mt-5 rounded-xl">
+              <Link to="/vault/$assetId" params={{ assetId: nextStep.assetId }}>
+                {nextStep.label}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </section>
+
+          <section
+            aria-labelledby="activity-heading"
+            className="rounded-2xl border border-border bg-background p-6 shadow-soft"
+          >
+            <h2 id="activity-heading" className="text-lg font-semibold text-ink">
+              Recent activity
+            </h2>
+            <ul className="mt-5 space-y-4">
+              {activity.map((a) => (
+                <li key={a.target} className="flex gap-3">
+                  <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+                    <Clock className="size-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm text-ink">
+                      <span className="font-semibold">{a.label}</span> {a.target}
+                    </p>
+                    <p className="text-xs text-muted-foreground">{a.when}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <div className="mt-8 grid gap-6 xl:grid-cols-[1.35fr_1fr]">
         <section
-          aria-labelledby="activity-heading"
+          aria-labelledby="recent-added-heading"
           className="rounded-2xl border border-border bg-background p-6 shadow-soft"
         >
-          <h2 id="activity-heading" className="text-lg font-semibold text-ink">
-            Recent activity
+          <h2 id="recent-added-heading" className="text-lg font-semibold text-ink">
+            Recently added
           </h2>
-          <ul className="mt-5 space-y-4">
-            {activity.map((a) => (
-              <li key={a.target} className="flex gap-3">
-                <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-                  <Clock className="size-4" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-sm text-ink">
-                    <span className="font-semibold">{a.label}</span> {a.target}
-                  </p>
-                  <p className="text-xs text-muted-foreground">{a.when}</p>
-                </div>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {recentlyAdded.map((a) => (
+              <li key={a.id}>
+                <Link
+                  to="/vault/$assetId"
+                  params={{ assetId: a.id }}
+                  className="flex h-full flex-col rounded-xl border border-border p-4 transition-colors hover:border-primary/40 hover:bg-muted/50"
+                >
+                  <span className="flex items-center gap-2 text-[0.7rem] text-muted-foreground">
+                    <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono">{a.id}</span>
+                    <span className="rounded-md bg-primary/10 px-1.5 py-0.5 font-medium text-primary">
+                      {a.type}
+                    </span>
+                  </span>
+                  <span className="mt-2 text-sm font-semibold text-ink">{a.title}</span>
+                  <span className="mt-1 text-xs text-muted-foreground">Updated {a.updatedAt}</span>
+                </Link>
               </li>
             ))}
           </ul>
+        </section>
+
+        <section
+          aria-labelledby="quick-actions-heading"
+          className="rounded-2xl border border-border bg-background p-6 shadow-soft"
+        >
+          <h2 id="quick-actions-heading" className="text-lg font-semibold text-ink">
+            Quick actions
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {quickActions.map((qa) => (
+              <li key={qa.label}>
+                <Link
+                  to={qa.to}
+                  className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-4 py-3 text-sm font-medium text-ink transition-colors hover:border-primary/40 hover:bg-muted/50"
+                >
+                  <qa.icon className="size-4 text-primary" aria-hidden="true" />
+                  {qa.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 inline-flex items-center gap-2 text-xs text-muted-foreground">
+            <Sparkles className="size-3.5" aria-hidden="true" />
+            Demo actions — nothing is saved to an account.
+          </p>
         </section>
       </div>
     </AppShell>

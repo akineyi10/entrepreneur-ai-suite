@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/app/AppShell";
 import { Button } from "@/components/ui/button";
 import { getAsset, assets, type Asset } from "@/data/assets";
+import { difficultyOf, estimatedTime } from "@/data/asset-meta";
+import { KnowledgeGraph } from "@/components/vault/KnowledgeGraph";
 import { toggleFavorite, useFavorites } from "@/lib/favorites";
 import { cn } from "@/lib/utils";
 
@@ -112,6 +114,9 @@ function AssetDetailPage() {
           v{asset.version} · {asset.status}
         </span>
         <span className="text-muted-foreground">Updated {asset.updatedAt}</span>
+        <span className="rounded-md border border-border px-2 py-1 text-muted-foreground">
+          {difficultyOf(asset)} · {estimatedTime(asset)}
+        </span>
         <span className="rounded-full border border-border bg-background px-2 py-1 text-muted-foreground">
           Demo data
         </span>
@@ -164,6 +169,8 @@ function AssetDetailPage() {
           <Block heading="Example">
             <p>{asset.example}</p>
           </Block>
+
+          <KnowledgeGraph asset={asset} />
         </div>
 
         <div className="space-y-6">
