@@ -47,7 +47,11 @@ function AdminReleases() {
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="Published releases" value={data.length} />
         <MetricCard label="Products with releases" value={products} />
-        <MetricCard label="Latest release" value={latest ? `v${latest.version}` : "—"} hint={latest?.product_slug} />
+        <MetricCard
+          label="Latest release"
+          value={latest ? `v${latest.version}` : "—"}
+          hint={latest ? latest.product_slug : "No releases yet"}
+        />
         <MetricCard label="Scheduled releases" value={SCHEDULED.length} source="placeholder" hint="Planning board only" />
       </div>
 
