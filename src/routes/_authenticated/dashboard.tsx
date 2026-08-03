@@ -23,16 +23,15 @@ import { Progress } from "@/components/ui/progress";
 import { assetCounts, assets } from "@/data/assets";
 import { businessSystems } from "@/data/systems";
 import { downloads } from "@/data/workspace";
-import { useFavorites } from "@/lib/favorites";
+import { useFavorites } from "@/lib/queries/user-data";
 
 const title = "Member Dashboard — AI Business Hub™";
 const description =
   "Your AI Business Hub workspace: continue learning, jump back into recent assets, and open the Master Asset Vault.";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    view: typeof search["view"] === "string" ? (search["view"] as string) : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { view?: string } =>
+    typeof search["view"] === "string" ? { view: search["view"] } : {},
   head: () => ({
     meta: [
       { title },
@@ -77,7 +76,7 @@ const quickActions = [
 ];
 
 function DashboardPage() {
-  const favorites = useFavorites();
+  const { ids: favorites } = useFavorites();
   const total = assets.length;
   const recentlyAdded = [...assets]
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))

@@ -14,7 +14,7 @@ import {
   type AssetStatus,
   type AssetType,
 } from "@/data/assets";
-import { toggleFavorite, useFavorites } from "@/lib/favorites";
+import { useFavorites } from "@/lib/queries/user-data";
 import { cn } from "@/lib/utils";
 
 const title = "Master Asset Vault — AI Business Hub™";
@@ -84,7 +84,7 @@ function FilterChip({
 function VaultPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/vault" });
-  const favorites = useFavorites();
+  const { ids: favorites, toggle } = useFavorites();
 
   const setSearch = (next: Partial<VaultSearch>) => {
     void navigate({ search: (prev: VaultSearch) => ({ ...prev, ...next }), replace: true });
@@ -250,9 +250,11 @@ function VaultPage() {
               asset={asset}
               favorite={favorites.includes(asset.id)}
               onToggleFavorite={(id) => {
-                const now = toggleFavorite(id);
-                toast.success(now ? "Added to favorites" : "Removed from favorites", {
-                  description: "Demo behaviour — saved in this browser only.",
+                toggle.mutate(id, {
+                  onSuccess: (added) =>
+                    toast.success(added ? "Added to favorites" : "Removed from favorites"),
+                  onError: (err) =>
+                    toast.error("Could not update favorites", { description: (err as Error).message }),
                 });
               }}
             />

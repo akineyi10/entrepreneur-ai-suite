@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { getAsset, assets, type Asset } from "@/data/assets";
 import { difficultyOf, estimatedTime } from "@/data/asset-meta";
 import { KnowledgeGraph } from "@/components/vault/KnowledgeGraph";
-import { toggleFavorite, useFavorites } from "@/lib/favorites";
+import { useFavorites } from "@/lib/queries/user-data";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/vault/$assetId")({
@@ -58,7 +58,7 @@ function Block({ heading, children }: { heading: string; children: React.ReactNo
 
 function AssetDetailPage() {
   const { asset } = Route.useLoaderData() as { asset: Asset };
-  const favorites = useFavorites();
+  const { ids: favorites, toggle } = useFavorites();
   const favorite = favorites.includes(asset.id);
   const related = asset.related.map((id) => assets.find((a) => a.id === id)).filter(Boolean);
 
@@ -73,9 +73,11 @@ function AssetDetailPage() {
             className="rounded-xl"
             aria-pressed={favorite}
             onClick={() => {
-              const now = toggleFavorite(asset.id);
-              toast.success(now ? "Added to favorites" : "Removed from favorites", {
-                description: "Demo behaviour — saved in this browser only.",
+              toggle.mutate(asset.id, {
+                onSuccess: (added) =>
+                  toast.success(added ? "Added to favorites" : "Removed from favorites"),
+                onError: (err) =>
+                  toast.error("Could not update favorites", { description: (err as Error).message }),
               });
             }}
           >
