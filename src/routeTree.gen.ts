@@ -28,6 +28,8 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminAssetsRouteImport } from './routes/_authenticated/admin.assets'
 import { Route as AuthenticatedAdminSystemsRouteImport } from './routes/_authenticated/admin.systems'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
+import { Route as AuthenticatedCollectionsIndexRouteImport } from './routes/_authenticated/collections.index'
+import { Route as AuthenticatedCollectionsSlugRouteImport } from './routes/_authenticated/collections.$slug'
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
 import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authenticated/vault.$assetId'
 
@@ -127,6 +129,18 @@ const AuthenticatedAdminUsersRoute = AuthenticatedAdminUsersRouteImport.update({
   path: '/users',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedCollectionsIndexRoute =
+  AuthenticatedCollectionsIndexRouteImport.update({
+    id: '/collections/',
+    path: '/collections/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedCollectionsSlugRoute =
+  AuthenticatedCollectionsSlugRouteImport.update({
+    id: '/collections/$slug',
+    path: '/collections/$slug',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedVaultIndexRoute = AuthenticatedVaultIndexRouteImport.update({
   id: '/vault/',
   path: '/vault/',
@@ -157,8 +171,10 @@ export interface FileRoutesByFullPath {
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
 }
 export interface FileRoutesByTo {
@@ -178,8 +194,10 @@ export interface FileRoutesByTo {
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
 }
 export interface FileRoutesById {
@@ -202,8 +220,10 @@ export interface FileRoutesById {
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/_authenticated/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
+  '/_authenticated/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/_authenticated/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
 }
 export interface FileRouteTypes {
@@ -226,8 +246,10 @@ export interface FileRouteTypes {
     | '/admin/assets'
     | '/admin/systems'
     | '/admin/users'
+    | '/collections/$slug'
     | '/vault/$assetId'
     | '/admin/'
+    | '/collections/'
     | '/vault/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -247,8 +269,10 @@ export interface FileRouteTypes {
     | '/admin/assets'
     | '/admin/systems'
     | '/admin/users'
+    | '/collections/$slug'
     | '/vault/$assetId'
     | '/admin'
+    | '/collections'
     | '/vault'
   id:
     | '__root__'
@@ -270,8 +294,10 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/assets'
     | '/_authenticated/admin/systems'
     | '/_authenticated/admin/users'
+    | '/_authenticated/collections/$slug'
     | '/_authenticated/vault/$assetId'
     | '/_authenticated/admin/'
+    | '/_authenticated/collections/'
     | '/_authenticated/vault/'
   fileRoutesById: FileRoutesById
 }
@@ -424,6 +450,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminUsersRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/collections/': {
+      id: '/_authenticated/collections/'
+      path: '/collections'
+      fullPath: '/collections/'
+      preLoaderRoute: typeof AuthenticatedCollectionsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/collections/$slug': {
+      id: '/_authenticated/collections/$slug'
+      path: '/collections/$slug'
+      fullPath: '/collections/$slug'
+      preLoaderRoute: typeof AuthenticatedCollectionsSlugRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/vault/': {
       id: '/_authenticated/vault/'
       path: '/vault'
@@ -463,7 +503,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedGoalsRoute: typeof AuthenticatedGoalsRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
+  AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedVaultAssetIdRoute: typeof AuthenticatedVaultAssetIdRoute
+  AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
   AuthenticatedVaultIndexRoute: typeof AuthenticatedVaultIndexRoute
 }
 
@@ -472,7 +514,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedGoalsRoute: AuthenticatedGoalsRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
+  AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedVaultAssetIdRoute: AuthenticatedVaultAssetIdRoute,
+  AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
   AuthenticatedVaultIndexRoute: AuthenticatedVaultIndexRoute,
 }
 

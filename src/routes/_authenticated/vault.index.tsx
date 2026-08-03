@@ -1,19 +1,24 @@
 import { useMemo } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app/AppShell";
 import { AssetCard } from "@/components/vault/AssetCard";
+import { EmptyState, ErrorState, LoadingBlock } from "@/components/state/DataStates";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   ASSET_STATUSES,
   ASSET_TYPES,
-  assets,
+  ASSET_TYPE_LABELS,
   type AssetStatus,
   type AssetType,
 } from "@/data/assets";
+import { DIFFICULTIES, difficultyOf } from "@/data/asset-meta";
+import { assetsQuery } from "@/lib/queries/assets";
+import { collectionsQuery } from "@/lib/queries/content";
 import { useFavorites } from "@/lib/queries/user-data";
 import { cn } from "@/lib/utils";
 
@@ -27,6 +32,9 @@ interface VaultSearch {
   status: string | undefined;
   category: string | undefined;
   view: string | undefined;
+  difficulty: string | undefined;
+  collection: string | undefined;
+  tag: string | undefined;
 }
 
 export const Route = createFileRoute("/_authenticated/vault/")({
@@ -38,6 +46,9 @@ export const Route = createFileRoute("/_authenticated/vault/")({
       status: str("status"),
       category: str("category"),
       view: str("view"),
+      difficulty: str("difficulty"),
+      collection: str("collection"),
+      tag: str("tag"),
     };
   },
   head: () => ({
@@ -52,8 +63,6 @@ export const Route = createFileRoute("/_authenticated/vault/")({
   }),
   component: VaultPage,
 });
-
-const categories = Array.from(new Set(assets.map((a) => a.category))).sort();
 
 function FilterChip({
   active,
@@ -85,6 +94,22 @@ function VaultPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/vault" });
   const { ids: favorites, toggle } = useFavorites();
+  const assetsResult = useQuery(assetsQuery);
+  const collectionsResult = useQuery(collectionsQuery);
+  const assets = useMemo(() => assetsResult.data ?? [], [assetsResult.data]);
+  const collections = collectionsResult.data ?? [];
+
+  const categories = useMemo(
+    () => Array.from(new Set(assets.map((a) => a.category))).sort(),
+    [assets],
+  );
+  const tags = useMemo(
+    () =>
+      Array.from(new Set(assets.flatMap((a) => a.tags)))
+        .sort()
+        .slice(0, 24),
+    [assets],
+  );
 
   const setSearch = (next: Partial<VaultSearch>) => {
     void navigate({ search: (prev: VaultSearch) => ({ ...prev, ...next }), replace: true });
@@ -93,39 +118,56 @@ function VaultPage() {
   const q = search.q ?? "";
   const onlyFavorites = search.view === "favorites";
 
+  const collectionIds = useMemo(() => {
+    if (!search.collection) return null;
+    const found = collections.find((c) => c.slug === search.collection);
+    return found ? new Set(found.assetIds) : new Set<string>();
+  }, [collections, search.collection]);
+
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return assets.filter((a) => {
       if (search.type && a.type !== (search.type as AssetType)) return false;
       if (search.status && a.status !== (search.status as AssetStatus)) return false;
       if (search.category && a.category !== search.category) return false;
+      if (search.difficulty && difficultyOf(a) !== search.difficulty) return false;
+      if (search.tag && !a.tags.includes(search.tag)) return false;
+      if (collectionIds && !collectionIds.has(a.id)) return false;
       if (onlyFavorites && !favorites.includes(a.id)) return false;
       if (!needle) return true;
-      return [a.id, a.title, a.subtitle, a.summary, a.category, ...a.tags]
+      return [a.id, a.title, a.subtitle, a.summary, a.category, a.type, ...a.tags]
         .join(" ")
         .toLowerCase()
         .includes(needle);
     });
-  }, [q, search.type, search.status, search.category, onlyFavorites, favorites]);
+  }, [
+    assets,
+    q,
+    search.type,
+    search.status,
+    search.category,
+    search.difficulty,
+    search.tag,
+    collectionIds,
+    onlyFavorites,
+    favorites,
+  ]);
 
   const hasFilters =
-    Boolean(q || search.type || search.status || search.category) || onlyFavorites;
+    Boolean(
+      q || search.type || search.status || search.category || search.difficulty || search.tag || search.collection,
+    ) || onlyFavorites;
 
   return (
     <AppShell
       title="Master Asset Vault"
-      description={`${assets.length} demo assets across frameworks, worksheets, prompts, diagrams, and templates.`}
+      description={`${assets.length} assets across frameworks, worksheets, prompts, templates, diagrams, dashboards, and case studies.`}
       actions={
         <Button variant="outline" asChild className="hidden rounded-xl sm:inline-flex">
           <Link to="/dashboard">Back to dashboard</Link>
         </Button>
       }
     >
-      <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
-        <span className="size-1.5 rounded-full bg-sky" aria-hidden="true" />
-        Demo data
-      </p>
-
       <section aria-labelledby="filters-heading" className="rounded-2xl border border-border bg-background p-5 shadow-soft">
         <h2 id="filters-heading" className="sr-only">
           Search and filter assets
@@ -164,7 +206,7 @@ function VaultPage() {
                   active={search.type === t}
                   onClick={() => setSearch({ type: search.type === t ? undefined : t })}
                 >
-                  {t}
+                  {ASSET_TYPE_LABELS[t]}
                 </FilterChip>
               ))}
             </div>
@@ -172,7 +214,7 @@ function VaultPage() {
 
           <div>
             <p id="status-label" className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              Status
+              Workflow status
             </p>
             <div role="group" aria-labelledby="status-label" className="flex flex-wrap gap-2">
               <FilterChip active={!search.status} onClick={() => setSearch({ status: undefined })}>
@@ -185,6 +227,48 @@ function VaultPage() {
                   onClick={() => setSearch({ status: search.status === s ? undefined : s })}
                 >
                   {s}
+                </FilterChip>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p id="collection-label" className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Collection
+            </p>
+            <div role="group" aria-labelledby="collection-label" className="flex flex-wrap gap-2">
+              <FilterChip active={!search.collection} onClick={() => setSearch({ collection: undefined })}>
+                All
+              </FilterChip>
+              {collections.map((c) => (
+                <FilterChip
+                  key={c.slug}
+                  active={search.collection === c.slug}
+                  onClick={() =>
+                    setSearch({ collection: search.collection === c.slug ? undefined : c.slug })
+                  }
+                >
+                  {c.title}
+                </FilterChip>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p id="difficulty-label" className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              Difficulty
+            </p>
+            <div role="group" aria-labelledby="difficulty-label" className="flex flex-wrap gap-2">
+              <FilterChip active={!search.difficulty} onClick={() => setSearch({ difficulty: undefined })}>
+                Any
+              </FilterChip>
+              {DIFFICULTIES.map((d) => (
+                <FilterChip
+                  key={d}
+                  active={search.difficulty === d}
+                  onClick={() => setSearch({ difficulty: search.difficulty === d ? undefined : d })}
+                >
+                  {d}
                 </FilterChip>
               ))}
             </div>
@@ -215,6 +299,25 @@ function VaultPage() {
               </FilterChip>
             </div>
           </div>
+
+          {tags.length > 0 && (
+            <div>
+              <p id="tag-label" className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                Tags
+              </p>
+              <div role="group" aria-labelledby="tag-label" className="flex flex-wrap gap-2">
+                {tags.map((t) => (
+                  <FilterChip
+                    key={t}
+                    active={search.tag === t}
+                    onClick={() => setSearch({ tag: search.tag === t ? undefined : t })}
+                  >
+                    {t}
+                  </FilterChip>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {hasFilters && (
@@ -222,7 +325,16 @@ function VaultPage() {
             variant="ghost"
             className="mt-4 rounded-xl"
             onClick={() =>
-              setSearch({ q: undefined, type: undefined, status: undefined, category: undefined, view: undefined })
+              setSearch({
+                q: undefined,
+                type: undefined,
+                status: undefined,
+                category: undefined,
+                view: undefined,
+                difficulty: undefined,
+                collection: undefined,
+                tag: undefined,
+              })
             }
           >
             <X className="size-4" aria-hidden="true" />
@@ -235,19 +347,22 @@ function VaultPage() {
         Showing {results.length} of {assets.length} assets
       </p>
 
-      {results.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-border bg-background p-12 text-center">
-          <p className="font-display text-base font-semibold text-ink">No assets match those filters</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Try a different keyword or clear the filters to see the full vault.
-          </p>
-        </div>
+      {assetsResult.isLoading ? (
+        <LoadingBlock label="Loading the vault" />
+      ) : assetsResult.error ? (
+        <ErrorState onRetry={() => void assetsResult.refetch()} />
+      ) : results.length === 0 ? (
+        <EmptyState
+          title="No assets match those filters"
+          description="Try a different keyword or clear the filters to see the full vault."
+        />
       ) : (
         <div className="mt-4 grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
           {results.map((asset) => (
             <AssetCard
               key={asset.id}
               asset={asset}
+              pool={assets}
               favorite={favorites.includes(asset.id)}
               onToggleFavorite={(id) => {
                 toggle.mutate(id, {

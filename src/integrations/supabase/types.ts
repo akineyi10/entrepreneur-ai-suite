@@ -14,6 +14,44 @@ export type Database = {
   }
   public: {
     Tables: {
+      asset_versions: {
+        Row: {
+          asset_id: string
+          author_label: string
+          change_summary: string
+          created_at: string
+          id: string
+          released_on: string
+          version: string
+        }
+        Insert: {
+          asset_id: string
+          author_label?: string
+          change_summary: string
+          created_at?: string
+          id?: string
+          released_on: string
+          version: string
+        }
+        Update: {
+          asset_id?: string
+          author_label?: string
+          change_summary?: string
+          created_at?: string
+          id?: string
+          released_on?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "asset_versions_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       assets: {
         Row: {
           ai_prompt: string
@@ -152,6 +190,75 @@ export type Database = {
           sort_order?: number
           summary?: string
           title?: string
+        }
+        Relationships: []
+      }
+      collection_assets: {
+        Row: {
+          asset_id: string
+          collection_slug: string
+          position: number
+        }
+        Insert: {
+          asset_id: string
+          collection_slug: string
+          position?: number
+        }
+        Update: {
+          asset_id?: string
+          collection_slug?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collection_assets_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "collection_assets_collection_slug_fkey"
+            columns: ["collection_slug"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      collections: {
+        Row: {
+          created_at: string
+          estimated_time: string
+          kind: string
+          slug: string
+          sort_order: number
+          subtitle: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          estimated_time?: string
+          kind?: string
+          slug: string
+          sort_order?: number
+          subtitle?: string
+          summary?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          estimated_time?: string
+          kind?: string
+          slug?: string
+          sort_order?: number
+          subtitle?: string
+          summary?: string
+          title?: string
+          updated_at?: string
         }
         Relationships: []
       }

@@ -2,13 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { Clock, Link2, Signal, Star } from "lucide-react";
 import type { Asset } from "@/data/assets";
 import { difficultyOf, estimatedTime, relatedCount } from "@/data/asset-meta";
+import { StatusBadge } from "@/components/vault/StatusBadge";
 import { cn } from "@/lib/utils";
-
-const statusTone: Record<string, string> = {
-  Published: "bg-success/12 text-success",
-  Draft: "bg-muted text-muted-foreground",
-  "Coming Soon": "bg-sky/15 text-sky",
-};
 
 const difficultyTone: Record<string, string> = {
   Beginner: "bg-success/12 text-success",
@@ -18,16 +13,18 @@ const difficultyTone: Record<string, string> = {
 
 export function AssetCard({
   asset,
+  pool,
   favorite,
   onToggleFavorite,
 }: {
   asset: Asset;
+  pool?: Asset[];
   favorite: boolean;
   onToggleFavorite: (id: string) => void;
 }) {
   const difficulty = difficultyOf(asset);
   const time = estimatedTime(asset);
-  const related = relatedCount(asset);
+  const related = relatedCount(asset, pool);
 
   return (
     <article className="relative flex flex-col rounded-2xl border border-border bg-background p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
@@ -39,14 +36,7 @@ export function AssetCard({
           <span className="rounded-md bg-primary/10 px-1.5 py-0.5 text-[0.7rem] font-medium text-primary">
             {asset.type}
           </span>
-          <span
-            className={cn(
-              "rounded-md px-1.5 py-0.5 text-[0.7rem] font-medium",
-              statusTone[asset.status],
-            )}
-          >
-            {asset.status}
-          </span>
+          <StatusBadge status={asset.status} />
         </div>
         <button
           type="button"

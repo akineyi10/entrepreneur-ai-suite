@@ -1,5 +1,14 @@
-export type AssetType = "Framework" | "Worksheet" | "Prompt" | "Diagram" | "Template";
-export type AssetStatus = "Published" | "Draft" | "Coming Soon";
+export type AssetType =
+  | "Framework"
+  | "Worksheet"
+  | "Prompt"
+  | "Diagram"
+  | "Template"
+  | "Dashboard"
+  | "Case Study";
+
+/** Publishing workflow states. */
+export type AssetStatus = "Draft" | "In Review" | "Approved" | "Published" | "Archived";
 
 export interface Asset {
   id: string;
@@ -29,9 +38,28 @@ export const ASSET_TYPES: AssetType[] = [
   "Prompt",
   "Diagram",
   "Template",
+  "Dashboard",
+  "Case Study",
 ];
 
-export const ASSET_STATUSES: AssetStatus[] = ["Published", "Draft", "Coming Soon"];
+/** Plural collection label for each asset type. */
+export const ASSET_TYPE_LABELS: Record<AssetType, string> = {
+  Framework: "Frameworks",
+  Worksheet: "Worksheets",
+  Prompt: "Prompt Libraries",
+  Diagram: "Diagrams",
+  Template: "Templates",
+  Dashboard: "Dashboards",
+  "Case Study": "Case Studies",
+};
+
+export const ASSET_STATUSES: AssetStatus[] = [
+  "Draft",
+  "In Review",
+  "Approved",
+  "Published",
+  "Archived",
+];
 
 /**
  * Demo-only seed data. No customer data, no analytics, no real records.
@@ -690,7 +718,7 @@ export const assets: Asset[] = [
     type: "Prompt",
     category: "Research",
     version: "1.0",
-    status: "Coming Soon",
+    status: "In Review",
     tags: ["research", "interviews", "product"],
     summary: "Synthesises interview notes into themes, verbatim language, and prioritised decisions.",
     purpose: "Extract decisions from research instead of collecting quotes.",
@@ -800,7 +828,7 @@ export const assets: Asset[] = [
     type: "Diagram",
     category: "Strategy",
     version: "1.0",
-    status: "Coming Soon",
+    status: "In Review",
     tags: ["diagram", "prioritisation", "decisions"],
     summary: "A plotting grid for placing competing options by impact and effort.",
     purpose: "Make prioritisation visible and discussable in a group.",
@@ -910,7 +938,7 @@ export const assets: Asset[] = [
     type: "Template",
     category: "Marketing",
     version: "1.0",
-    status: "Coming Soon",
+    status: "In Review",
     tags: ["template", "content", "calendar"],
     summary: "A monthly grid mapping cornerstone pieces to repurposed assets and channels.",
     purpose: "See a whole month of publishing in one view before it begins.",
