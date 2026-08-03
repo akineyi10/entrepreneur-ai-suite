@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BusinessSystemsRouteImport } from './routes/business-systems'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as FreeKitRouteImport } from './routes/free-kit'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProductsRouteImport } from './routes/products'
@@ -65,6 +66,11 @@ const ContactRoute = ContactRouteImport.update({
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeKitRoute = FreeKitRouteImport.update({
+  id: '/free-kit',
+  path: '/free-kit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryRoute = LibraryRouteImport.update({
@@ -189,6 +195,7 @@ export interface FileRoutesByFullPath {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
@@ -218,6 +225,7 @@ export interface FileRoutesByTo {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
@@ -248,6 +256,7 @@ export interface FileRoutesById {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
@@ -279,6 +288,7 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
+    | '/free-kit'
     | '/library'
     | '/login'
     | '/products'
@@ -308,6 +318,7 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
+    | '/free-kit'
     | '/library'
     | '/login'
     | '/products'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
+    | '/free-kit'
     | '/library'
     | '/login'
     | '/products'
@@ -368,6 +380,7 @@ export interface RootRouteChildren {
   BusinessSystemsRoute: typeof BusinessSystemsRoute
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  FreeKitRoute: typeof FreeKitRoute
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
   ProductsRoute: typeof ProductsRoute
@@ -419,6 +432,13 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-kit': {
+      id: '/free-kit'
+      path: '/free-kit'
+      fullPath: '/free-kit'
+      preLoaderRoute: typeof FreeKitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library': {
@@ -633,6 +653,7 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessSystemsRoute: BusinessSystemsRoute,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  FreeKitRoute: FreeKitRoute,
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
   ProductsRoute: ProductsRoute,
