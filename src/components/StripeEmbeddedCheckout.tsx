@@ -5,9 +5,9 @@ import { createCheckoutSession } from "@/utils/payments.functions";
 interface StripeEmbeddedCheckoutProps {
   priceId: string;
   productSlug: string;
-  customerEmail?: string;
-  userId?: string;
-  returnUrl?: string;
+  customerEmail?: string | undefined;
+  userId?: string | undefined;
+  returnUrl?: string | undefined;
 }
 
 export function StripeEmbeddedCheckout({

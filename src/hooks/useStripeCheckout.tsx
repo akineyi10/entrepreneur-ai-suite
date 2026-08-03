@@ -4,9 +4,9 @@ import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
 interface CheckoutOptions {
   priceId: string;
   productSlug: string;
-  customerEmail?: string;
-  userId?: string;
-  returnUrl?: string;
+  customerEmail?: string | undefined;
+  userId?: string | undefined;
+  returnUrl?: string | undefined;
 }
 
 export function useStripeCheckout() {

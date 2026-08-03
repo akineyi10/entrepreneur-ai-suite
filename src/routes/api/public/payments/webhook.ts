@@ -43,13 +43,13 @@ async function fulfill(session: any, env: StripeEnv) {
     .eq("slug", productSlug)
     .maybeSingle();
 
-  await db.from("entitlements").upsert(
+  await (db.from("entitlements") as any).upsert(
     {
       user_id: userId,
       product_slug: productSlug,
       source: "stripe",
       status: "active",
-      acquired_version: (product?.["version"] as string) ?? "1.0",
+      acquired_version: (product?.["version"] as string | undefined) ?? "1.0",
     },
     { onConflict: "user_id,product_slug" },
   );
@@ -57,14 +57,14 @@ async function fulfill(session: any, env: StripeEnv) {
   const amountTotal = session.amount_total ?? 0;
   const currency = (session.currency ?? "usd") as string;
 
-  await db.from("orders").insert({
+  await (db.from("orders") as any).insert({
     user_id: userId,
     product_slug: productSlug,
     order_ref: session.id.slice(-12).toUpperCase(),
     amount_label:
       amountTotal > 0
         ? `${currency.toUpperCase()} ${(amountTotal / 100).toFixed(2)}`
-        : ((product?.["price_label"] as string) ?? "Free"),
+        : ((product?.["price_label"] as string | undefined) ?? "Free"),
     status: "paid",
     provider: "stripe",
     license_key: licenseKeyFor(productSlug),
