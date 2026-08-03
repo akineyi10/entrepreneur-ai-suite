@@ -26,6 +26,7 @@ import { Route as AuthenticatedDownloadsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedGoalsRouteImport } from './routes/_authenticated/goals'
 import { Route as AuthenticatedMyLibraryRouteImport } from './routes/_authenticated/my-library'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
+import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -121,6 +122,11 @@ const AuthenticatedNotesRoute = AuthenticatedNotesRouteImport.update({
   path: '/notes',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const StoreIndexRoute = StoreIndexRouteImport.update({
   id: '/store/',
   path: '/store/',
@@ -194,6 +200,7 @@ export interface FileRoutesByFullPath {
   '/goals': typeof AuthenticatedGoalsRoute
   '/my-library': typeof AuthenticatedMyLibraryRoute
   '/notes': typeof AuthenticatedNotesRoute
+  '/orders': typeof AuthenticatedOrdersRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store/': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -221,6 +228,7 @@ export interface FileRoutesByTo {
   '/goals': typeof AuthenticatedGoalsRoute
   '/my-library': typeof AuthenticatedMyLibraryRoute
   '/notes': typeof AuthenticatedNotesRoute
+  '/orders': typeof AuthenticatedOrdersRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -251,6 +259,7 @@ export interface FileRoutesById {
   '/_authenticated/goals': typeof AuthenticatedGoalsRoute
   '/_authenticated/my-library': typeof AuthenticatedMyLibraryRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
+  '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/store/$slug': typeof StoreSlugRoute
   '/store/': typeof StoreIndexRoute
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -281,6 +290,7 @@ export interface FileRouteTypes {
     | '/goals'
     | '/my-library'
     | '/notes'
+    | '/orders'
     | '/store/$slug'
     | '/store/'
     | '/admin/assets'
@@ -308,6 +318,7 @@ export interface FileRouteTypes {
     | '/goals'
     | '/my-library'
     | '/notes'
+    | '/orders'
     | '/store/$slug'
     | '/store'
     | '/admin/assets'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/_authenticated/goals'
     | '/_authenticated/my-library'
     | '/_authenticated/notes'
+    | '/_authenticated/orders'
     | '/store/$slug'
     | '/store/'
     | '/_authenticated/admin/assets'
@@ -486,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedNotesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/orders': {
+      id: '/_authenticated/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof AuthenticatedOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/store/': {
       id: '/store/'
       path: '/store'
@@ -583,6 +602,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedGoalsRoute: typeof AuthenticatedGoalsRoute
   AuthenticatedMyLibraryRoute: typeof AuthenticatedMyLibraryRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
+  AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedVaultAssetIdRoute: typeof AuthenticatedVaultAssetIdRoute
   AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
@@ -596,6 +616,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGoalsRoute: AuthenticatedGoalsRoute,
   AuthenticatedMyLibraryRoute: AuthenticatedMyLibraryRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
+  AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedVaultAssetIdRoute: AuthenticatedVaultAssetIdRoute,
   AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
