@@ -22,7 +22,9 @@ import {
   Star,
   Target,
   UserCog,
-  Vault,
+  Vault,,
+  Search,
+  Rocket,
 } from "lucide-react";
 
 export interface NavItem {
@@ -34,6 +36,7 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { title: "Overview", to: "/dashboard", icon: LayoutDashboard },
+  { title: "Search", to: "/search", icon: Search },
   { title: "AI Copilot", to: "/copilot", icon: Sparkles },
   { title: "Prompt Builder", to: "/prompt-builder", icon: Wand2 },
   { title: "Goals", to: "/goals", icon: Target },
@@ -53,6 +56,7 @@ export const navItems: NavItem[] = [
   { title: "Downloads", to: "/downloads", icon: Download },
   { title: "Orders & licenses", to: "/orders", icon: Receipt },
   { title: "AI settings", to: "/settings/ai", icon: Settings2 },
+  { title: "Getting started", to: "/welcome", icon: Rocket },
   { title: "Account", to: "/dashboard", search: { view: "account" }, icon: UserCog },
 ];
 
