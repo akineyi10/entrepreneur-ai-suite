@@ -1,0 +1,70 @@
+import { assets, type Asset, type AssetType } from "./assets";
+
+export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
+
+export const DIFFICULTIES: Difficulty[] = ["Beginner", "Intermediate", "Advanced"];
+
+/** Demo-only metadata derived deterministically from the seeded asset catalogue. */
+const baseMinutes: Record<AssetType, number> = {
+  Framework: 45,
+  Worksheet: 30,
+  Prompt: 10,
+  Diagram: 15,
+  Template: 20,
+};
+
+function seq(id: string): number {
+  const n = Number(id.split("-")[1] ?? "0");
+  return Number.isFinite(n) ? n : 0;
+}
+
+export function difficultyOf(asset: Asset): Difficulty {
+  const i = (seq(asset.id) + (asset.type === "Framework" ? 1 : 0)) % 3;
+  return DIFFICULTIES[i] as Difficulty;
+}
+
+export function estimatedMinutes(asset: Asset): number {
+  return (baseMinutes[asset.type] ?? 20) + (seq(asset.id) % 3) * 5;
+}
+
+export function estimatedTime(asset: Asset): string {
+  const m = estimatedMinutes(asset);
+  if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60);
+  const r = m % 60;
+  return r ? `${h}h ${r}m` : `${h}h`;
+}
+
+/**
+ * Knowledge graph: explicit related links plus reverse links and same-category
+ * neighbours, grouped by asset type. Demo data only.
+ */
+export function relatedGraph(asset: Asset): Record<AssetType, Asset[]> {
+  const ids = new Set(asset.related);
+  for (const a of assets) {
+    if (a.related.includes(asset.id)) ids.add(a.id);
+  }
+  for (const a of assets) {
+    if (ids.size >= 8) break;
+    if (a.id !== asset.id && a.category === asset.category) ids.add(a.id);
+  }
+  ids.delete(asset.id);
+
+  const grouped: Record<AssetType, Asset[]> = {
+    Framework: [],
+    Worksheet: [],
+    Prompt: [],
+    Diagram: [],
+    Template: [],
+  };
+  for (const id of ids) {
+    const found = assets.find((a) => a.id === id);
+    if (found) grouped[found.type].push(found);
+  }
+  return grouped;
+}
+
+export function relatedCount(asset: Asset): number {
+  const groups = relatedGraph(asset);
+  return Object.values(groups).reduce((sum, list) => sum + list.length, 0);
+}
