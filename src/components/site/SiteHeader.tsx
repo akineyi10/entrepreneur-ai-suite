@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
+import { useSignOut } from "@/hooks/use-sign-out";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -17,6 +19,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { session, displayName } = useAuth();
+  const signOut = useSignOut();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -64,12 +68,25 @@ export function SiteHeader() {
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Button variant="ghost" asChild className="text-ink">
-            <Link to="/login">Sign In</Link>
-          </Button>
-          <Button asChild className="rounded-xl shadow-soft">
-            <Link to="/register">Get Started</Link>
-          </Button>
+          {session ? (
+            <>
+              <Button variant="ghost" asChild className="text-ink">
+                <Link to="/dashboard">{displayName}'s workspace</Link>
+              </Button>
+              <Button variant="outline" className="rounded-xl" onClick={() => void signOut()}>
+                Sign out
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" asChild className="text-ink">
+                <Link to="/login">Sign In</Link>
+              </Button>
+              <Button asChild className="rounded-xl shadow-soft">
+                <Link to="/register">Get Started</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         <Button
@@ -101,12 +118,29 @@ export function SiteHeader() {
               </li>
             ))}
             <li className="mt-2 flex gap-2 px-2 pb-3">
-              <Button variant="outline" asChild className="flex-1 rounded-xl">
-                <Link to="/login">Sign In</Link>
-              </Button>
-              <Button asChild className="flex-1 rounded-xl">
-                <Link to="/register">Get Started</Link>
-              </Button>
+              {session ? (
+                <>
+                  <Button asChild className="flex-1 rounded-xl">
+                    <Link to="/dashboard">My workspace</Link>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="flex-1 rounded-xl"
+                    onClick={() => void signOut()}
+                  >
+                    Sign out
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="outline" asChild className="flex-1 rounded-xl">
+                    <Link to="/login">Sign In</Link>
+                  </Button>
+                  <Button asChild className="flex-1 rounded-xl">
+                    <Link to="/register">Get Started</Link>
+                  </Button>
+                </>
+              )}
             </li>
           </ul>
         </div>

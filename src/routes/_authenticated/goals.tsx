@@ -10,7 +10,7 @@ const title = "Business Goals — AI Business Hub™";
 const description =
   "Choose the business goals you are working toward and track demo progress inside your AI Business Hub workspace.";
 
-export const Route = createFileRoute("/goals")({
+export const Route = createFileRoute("/_authenticated/goals")({
   head: () => ({
     meta: [
       { title },

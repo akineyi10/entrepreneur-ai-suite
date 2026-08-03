@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, Sparkles } from "lucide-react";
+import { LogOut, Menu, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useAuth } from "@/hooks/use-auth";
+import { useSignOut } from "@/hooks/use-sign-out";
 import { AppNav } from "./AppSidebar";
 
 export function AppShell({
@@ -17,6 +19,8 @@ export function AppShell({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const { displayName, profile, user } = useAuth();
+  const signOut = useSignOut();
 
   return (
     <div className="min-h-screen bg-muted/40">
@@ -40,10 +44,21 @@ export function AppShell({
           <div className="flex-1 overflow-y-auto">
             <AppNav />
           </div>
-          <div className="border-t border-border p-4">
-            <p className="rounded-xl bg-muted px-3 py-2 text-xs text-muted-foreground">
-              Demo workspace — no account required
-            </p>
+          <div className="space-y-2 border-t border-border p-4">
+            <div className="rounded-xl bg-muted px-3 py-2">
+              <p className="truncate text-xs font-semibold text-ink">{displayName}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {profile?.email ?? user?.email ?? "Signed in"}
+              </p>
+            </div>
+            <Button
+              variant="outline"
+              className="w-full rounded-xl"
+              onClick={() => void signOut()}
+            >
+              <LogOut className="size-4" aria-hidden="true" />
+              Sign out
+            </Button>
           </div>
         </aside>
 

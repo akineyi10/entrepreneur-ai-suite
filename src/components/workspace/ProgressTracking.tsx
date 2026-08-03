@@ -1,26 +1,35 @@
 import { Link } from "@tanstack/react-router";
-import { assets } from "@/data/assets";
+import { useQuery } from "@tanstack/react-query";
+import { assetsQuery } from "@/lib/queries/assets";
+import { systemsQuery } from "@/lib/queries/systems";
 import { businessSystems } from "@/data/systems";
-import { recentlyViewed } from "@/data/workspace";
-import { useFavorites } from "@/lib/favorites";
+import { useFavorites, useProgress, useRecentlyViewed } from "@/lib/queries/user-data";
 import { ProgressRing } from "./ProgressRing";
 
-const COMPLETED_ASSETS = 7;
-
 export function ProgressTracking() {
-  const favorites = useFavorites();
-  const started = businessSystems.filter((s) => s.progress > 0).length;
+  const { ids: favorites } = useFavorites();
+  const { items: viewed } = useRecentlyViewed();
+  const { records } = useProgress();
+  const { data: assets = [] } = useQuery(assetsQuery);
+  const { data: dbSystems = [] } = useQuery(systemsQuery);
+  const systems = dbSystems.length > 0 ? dbSystems : businessSystems;
+
+  const started = records.filter((r) => r.entity_type === "system").length;
+  const completedAssets = records.filter(
+    (r) => r.entity_type === "asset" && r.progress >= 100,
+  ).length;
+  const totalAssets = assets.length || 1;
 
   const rings = [
     {
       label: "Systems started",
-      value: Math.round((started / businessSystems.length) * 100),
-      summary: `${started} of ${businessSystems.length}`,
+      value: Math.round((started / Math.max(systems.length, 1)) * 100),
+      summary: `${started} of ${systems.length}`,
     },
     {
       label: "Assets completed",
-      value: Math.round((COMPLETED_ASSETS / assets.length) * 100),
-      summary: `${COMPLETED_ASSETS} of ${assets.length}`,
+      value: Math.round((completedAssets / totalAssets) * 100),
+      summary: `${completedAssets} of ${assets.length}`,
     },
     {
       label: "Favorites",
@@ -29,8 +38,8 @@ export function ProgressTracking() {
     },
     {
       label: "Recently viewed",
-      value: Math.min(100, recentlyViewed.length * 25),
-      summary: `${recentlyViewed.length} assets`,
+      value: Math.min(100, viewed.length * 25),
+      summary: `${viewed.length} assets`,
     },
   ];
 
@@ -43,7 +52,7 @@ export function ProgressTracking() {
         Progress tracking
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Local demo progress — favorites come from this browser.
+        Progress, favorites, and recent views are saved to your account.
       </p>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -57,7 +66,8 @@ export function ProgressTracking() {
       </div>
 
       <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-        {recentlyViewed.map((id) => {
+        {viewed.slice(0, 6).map((item) => {
+          const id = item.asset_id;
           const asset = assets.find((a) => a.id === id);
           if (!asset) return null;
           return (

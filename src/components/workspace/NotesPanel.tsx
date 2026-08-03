@@ -1,48 +1,46 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NotebookPen, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useLocalStore } from "@/lib/local-store";
-
-export interface Note {
-  id: string;
-  title: string;
-  body: string;
-  updatedAt: string;
-}
-
-const EMPTY: Note[] = [];
+import { EmptyState, ErrorState, LoadingBlock } from "@/components/state/DataStates";
+import { useNotes } from "@/lib/queries/user-data";
 
 export function NotesPanel({ compact = false }: { compact?: boolean }) {
-  const [notes, setNotes] = useLocalStore<Note[]>("aibh:notes", EMPTY);
+  const { notes, isLoading, error, create, update, remove } = useNotes();
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [draft, setDraft] = useState<{ title: string; body: string } | null>(null);
+  const [saved, setSaved] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const active = notes.find((n) => n.id === activeId) ?? notes[0] ?? null;
 
-  const createNote = () => {
-    const note: Note = {
-      id: `note-${Date.now()}`,
-      title: "Untitled note",
-      body: "",
-      updatedAt: new Date().toISOString(),
-    };
-    setNotes((prev) => [note, ...prev]);
-    setActiveId(note.id);
+  useEffect(() => {
+    if (!active) {
+      setDraft(null);
+      return;
+    }
+    setActiveId(active.id);
+    setDraft({ title: active.title ?? "", body: active.body ?? "" });
+  }, [active?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const scheduleSave = (id: string, patch: { title?: string; body?: string }) => {
+    setSaved(false);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      update.mutate(
+        { id, ...patch },
+        {
+          onSuccess: () => setSaved(true),
+          onError: (err) =>
+            toast.error("Could not save your note", { description: (err as Error).message }),
+        },
+      );
+    }, 700);
   };
 
-  const updateNote = (id: string, patch: Partial<Note>) => {
-    setNotes((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, ...patch, updatedAt: new Date().toISOString() } : n)),
-    );
-  };
-
-  const deleteNote = (id: string) => {
-    setNotes((prev) => prev.filter((n) => n.id !== id));
-    if (activeId === id) setActiveId(null);
-    toast("Note deleted", { description: "Removed from this browser." });
-  };
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   return (
     <section
@@ -58,21 +56,42 @@ export function NotesPanel({ compact = false }: { compact?: boolean }) {
             <h2 id="notes-heading" className="text-lg font-semibold text-ink">
               Workspace notes
             </h2>
-            <p className="text-xs text-muted-foreground">
-              Autosaved to this browser only — nothing leaves your device.
+            <p className="text-xs text-muted-foreground" aria-live="polite">
+              {saved ? "All changes saved to your account." : "Notes autosave to your account."}
             </p>
           </div>
         </div>
-        <Button onClick={createNote} className="rounded-xl">
+        <Button
+          onClick={() =>
+            create.mutate(undefined, {
+              onSuccess: (note) => setActiveId(note.id),
+              onError: (err) =>
+                toast.error("Could not create the note", { description: (err as Error).message }),
+            })
+          }
+          disabled={create.isPending}
+          className="rounded-xl"
+        >
           <Plus className="size-4" aria-hidden="true" />
           New note
         </Button>
       </div>
 
-      {notes.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-          No notes yet. Create one to capture decisions as you build.
-        </p>
+      {isLoading ? (
+        <div className="mt-6">
+          <LoadingBlock label="Loading your notes" />
+        </div>
+      ) : error ? (
+        <div className="mt-6">
+          <ErrorState description="Your notes didn't load. Please try again." />
+        </div>
+      ) : notes.length === 0 ? (
+        <div className="mt-6">
+          <EmptyState
+            title="No notes yet"
+            description="Create one to capture decisions, positioning ideas, and next steps as you build."
+          />
+        </div>
       ) : (
         <div className={`mt-6 grid gap-4 ${compact ? "" : "lg:grid-cols-[minmax(0,240px)_1fr]"}`}>
           <ul className="space-y-2" aria-label="Saved notes">
@@ -95,7 +114,18 @@ export function NotesPanel({ compact = false }: { compact?: boolean }) {
                     variant="ghost"
                     size="icon"
                     aria-label={`Delete ${n.title || "note"}`}
-                    onClick={() => deleteNote(n.id)}
+                    onClick={() =>
+                      remove.mutate(n.id, {
+                        onSuccess: () => {
+                          if (activeId === n.id) setActiveId(null);
+                          toast("Note deleted");
+                        },
+                        onError: (err) =>
+                          toast.error("Could not delete the note", {
+                            description: (err as Error).message,
+                          }),
+                      })
+                    }
                   >
                     <Trash2 className="size-4" aria-hidden="true" />
                   </Button>
@@ -104,28 +134,33 @@ export function NotesPanel({ compact = false }: { compact?: boolean }) {
             ))}
           </ul>
 
-          {active ? (
+          {active && draft ? (
             <div className="space-y-3">
               <label className="block text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
                 Title
                 <Input
-                  value={active.title}
-                  onChange={(e) => updateNote(active.id, { title: e.target.value })}
+                  value={draft.title}
+                  onChange={(e) => {
+                    setDraft({ ...draft, title: e.target.value });
+                    scheduleSave(active.id, { title: e.target.value });
+                  }}
                   className="mt-1.5 rounded-xl"
                 />
               </label>
               <label className="block text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
                 Note
                 <Textarea
-                  value={active.body}
-                  onChange={(e) => updateNote(active.id, { body: e.target.value })}
-                  rows={compact ? 6 : 10}
-                  placeholder="What did you decide, and what happens next?"
+                  value={draft.body}
+                  onChange={(e) => {
+                    setDraft({ ...draft, body: e.target.value });
+                    scheduleSave(active.id, { body: e.target.value });
+                  }}
+                  rows={compact ? 6 : 12}
                   className="mt-1.5 rounded-xl"
                 />
               </label>
               <p className="text-xs text-muted-foreground">
-                Saved automatically · {new Date(active.updatedAt).toLocaleString()}
+                Last updated {new Date(active.updated_at).toLocaleString()}
               </p>
             </div>
           ) : null}

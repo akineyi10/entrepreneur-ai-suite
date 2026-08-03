@@ -1,6 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { useAuth } from "@/hooks/use-auth";
 import {
   BookOpen,
+  ShieldCheck,
   ClipboardList,
   Download,
   Compass,
@@ -42,6 +44,10 @@ export const navItems: NavItem[] = [
 
 export function AppNav({ onNavigate }: { onNavigate?: () => void }) {
   const location = useRouterState({ select: (s) => s.location });
+  const { isAdmin } = useAuth();
+  const items = isAdmin
+    ? [...navItems, { title: "Internal admin", to: "/admin", icon: ShieldCheck } as NavItem]
+    : navItems;
 
   const isActive = (item: NavItem) => {
     const search = (location.search ?? {}) as Record<string, string | undefined>;
@@ -57,7 +63,7 @@ export function AppNav({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label="Workspace" className="p-3">
       <ul className="space-y-1">
-        {navItems.map((item) => {
+        {items.map((item) => {
           const active = isActive(item);
           return (
             <li key={item.title}>
