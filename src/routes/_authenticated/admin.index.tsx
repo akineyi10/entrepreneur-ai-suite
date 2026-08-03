@@ -1,50 +1,119 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Database, Layers, Users } from "lucide-react";
+import {
+  Activity,
+  BadgeCheck,
+  Bot,
+  CreditCard,
+  Database,
+  Download,
+  Layers,
+  Package,
+  Repeat,
+  UserPlus,
+  Users,
+} from "lucide-react";
 import { ErrorState, LoadingBlock } from "@/components/state/DataStates";
-import { supabase } from "@/integrations/supabase/client";
+import { MetricCard, Panel, TrendChart } from "@/components/admin/OpsPrimitives";
+import {
+  downloadsSeriesQuery,
+  executiveMetricsQuery,
+  signupsSeriesQuery,
+} from "@/lib/queries/admin";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
   component: AdminDashboard,
 });
 
 function AdminDashboard() {
-  const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ["admin", "counts"],
-    queryFn: async () => {
-      const [assets, systems, profiles] = await Promise.all([
-        supabase.from("assets").select("id", { count: "exact", head: true }),
-        supabase.from("business_systems").select("id", { count: "exact", head: true }),
-        supabase.from("profiles").select("id", { count: "exact", head: true }),
-      ]);
-      return {
-        assets: assets.count ?? 0,
-        systems: systems.count ?? 0,
-        profiles: profiles.count ?? 0,
-      };
-    },
-  });
+  const { data, isLoading, error, refetch } = useQuery(executiveMetricsQuery);
+  const signups = useQuery(signupsSeriesQuery);
+  const downloads = useQuery(downloadsSeriesQuery);
 
-  if (isLoading) return <LoadingBlock label="Loading admin metrics" />;
+  if (isLoading) return <LoadingBlock label="Loading executive metrics" />;
   if (error) return <ErrorState onRetry={() => void refetch()} />;
 
-  const cards = [
-    { label: "Assets in the vault", value: data?.assets ?? 0, icon: Database },
-    { label: "Business systems", value: data?.systems ?? 0, icon: Layers },
-    { label: "Member profiles", value: data?.profiles ?? 0, icon: Users },
-  ];
+  const m = data!;
 
   return (
-    <section className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-      {cards.map((card) => (
-        <article key={card.label} className="rounded-2xl border border-border bg-background p-6 shadow-soft">
-          <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <card.icon className="size-5" aria-hidden="true" />
-          </span>
-          <p className="mt-4 font-display text-3xl font-semibold text-ink">{card.value}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{card.label}</p>
-        </article>
-      ))}
-    </section>
+    <div className="space-y-6">
+      <section aria-label="Platform metrics" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <MetricCard label="Total users" value={m.users} icon={Users} hint="Member profiles created" />
+        <MetricCard
+          label="Active users (7 days)"
+          value={m.active7}
+          icon={Activity}
+          hint="Distinct members with progress activity"
+        />
+        <MetricCard
+          label="Active users (30 days)"
+          value={m.active30}
+          icon={Activity}
+          hint="Distinct members with progress activity"
+        />
+        <MetricCard
+          label="New registrations (7 days)"
+          value={m.newRegistrations7}
+          icon={UserPlus}
+          hint="Profiles created this week"
+        />
+        <MetricCard label="Products" value={m.products} icon={Package} hint="Catalog entries in the store" />
+        <MetricCard
+          label="Published assets"
+          value={m.publishedAssets}
+          icon={Database}
+          hint={`${m.totalAssets} assets total across all workflow states`}
+        />
+        <MetricCard label="Business systems" value={m.systems} icon={Layers} hint="Guided end-to-end systems" />
+        <MetricCard label="Downloads" value={m.downloads} icon={Download} hint="Recorded asset downloads" />
+      </section>
+
+      <section aria-label="Business performance" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <MetricCard
+          label="Revenue (MRR)"
+          value="$0"
+          icon={CreditCard}
+          source="placeholder"
+          hint="Wired once a payment provider is connected in a later sprint."
+        />
+        <MetricCard
+          label="Active subscriptions"
+          value="—"
+          icon={Repeat}
+          source="placeholder"
+          hint="Subscription billing is not enabled yet."
+        />
+        <MetricCard
+          label="AI usage (tokens)"
+          value="—"
+          icon={Bot}
+          source="placeholder"
+          hint="Copilot runs on the deterministic demo provider."
+        />
+      </section>
+
+      <div className="grid gap-5 xl:grid-cols-2">
+        <Panel title="New registrations" description="Last 30 days" source="live">
+          {signups.isLoading ? (
+            <LoadingBlock label="Loading registrations" />
+          ) : (
+            <TrendChart data={signups.data ?? []} label="New registrations per day" />
+          )}
+        </Panel>
+        <Panel title="Download volume" description="Last 30 days" source="live">
+          {downloads.isLoading ? (
+            <LoadingBlock label="Loading downloads" />
+          ) : (
+            <TrendChart data={downloads.data ?? []} label="Downloads per day" />
+          )}
+        </Panel>
+      </div>
+
+      <section aria-label="Commerce snapshot" className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <MetricCard label="Entitlements granted" value={m.entitlements} icon={BadgeCheck} />
+        <MetricCard label="Orders recorded" value={m.orders} icon={CreditCard} />
+        <MetricCard label="Collections" value={m.collections} icon={Layers} />
+      </section>
+    </div>
   );
 }

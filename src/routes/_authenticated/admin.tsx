@@ -17,12 +17,18 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 const tabs = [
   { to: "/admin", label: "Dashboard", exact: true },
+  { to: "/admin/analytics", label: "Analytics", exact: false },
+  { to: "/admin/publishing", label: "Publishing", exact: false },
   { to: "/admin/assets", label: "Assets", exact: false },
   { to: "/admin/products", label: "Products", exact: false },
   { to: "/admin/releases", label: "Releases", exact: false },
   { to: "/admin/entitlements", label: "Entitlements", exact: false },
   { to: "/admin/systems", label: "Business systems", exact: false },
   { to: "/admin/users", label: "Users", exact: false },
+  { to: "/admin/health", label: "Platform health", exact: false },
+  { to: "/admin/audit", label: "Audit log", exact: false },
+  { to: "/admin/flags", label: "Feature flags", exact: false },
+  { to: "/admin/notifications", label: "Notifications", exact: false },
 ] as const;
 
 function AdminLayout() {
@@ -32,7 +38,7 @@ function AdminLayout() {
   return (
     <AppShell
       title="Internal admin"
-      description="Private operations area for the AI Business Hub team."
+      description="Operations, analytics and monitoring for the AI Business Hub team."
       actions={
         <span className="hidden items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary sm:inline-flex">
           <ShieldCheck className="size-3.5" aria-hidden="true" />
