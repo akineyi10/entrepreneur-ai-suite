@@ -9,7 +9,9 @@ import {
   MessageSquareCode,
   Network,
   PieChart,
+  NotebookPen,
   Star,
+  Target,
   UserCog,
   Vault,
 } from "lucide-react";
@@ -23,6 +25,8 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { title: "Overview", to: "/dashboard", icon: LayoutDashboard },
+  { title: "Goals", to: "/goals", icon: Target },
+  { title: "Workspace Notes", to: "/notes", icon: NotebookPen },
   { title: "Business Systems", to: "/business-systems", icon: Compass },
   { title: "Master Asset Vault", to: "/vault", icon: Vault },
   { title: "Frameworks", to: "/vault", search: { type: "Framework" }, icon: BookOpen },

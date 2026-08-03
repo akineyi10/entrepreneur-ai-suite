@@ -12,10 +12,17 @@ import {
   Vault,
 } from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
+import { AiCoachPanel } from "@/components/workspace/AiCoachPanel";
+import { BusinessRoadmap } from "@/components/workspace/BusinessRoadmap";
+import { BusinessSnapshot } from "@/components/workspace/BusinessSnapshot";
+import { HealthScore } from "@/components/workspace/HealthScore";
+import { NotesPanel } from "@/components/workspace/NotesPanel";
+import { ProgressTracking } from "@/components/workspace/ProgressTracking";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { assetCounts, assets } from "@/data/assets";
 import { businessSystems } from "@/data/systems";
+import { downloads } from "@/data/workspace";
 import { useFavorites } from "@/lib/favorites";
 
 const title = "Member Dashboard — AI Business Hub™";
@@ -115,6 +122,15 @@ function DashboardPage() {
           ))}
         </div>
       </section>
+
+      <div className="mt-8 grid gap-6 xl:grid-cols-[1fr_1.15fr]">
+        <BusinessSnapshot />
+        <HealthScore />
+      </div>
+
+      <div className="mt-8">
+        <BusinessRoadmap />
+      </div>
 
       <div className="mt-8 grid gap-6 xl:grid-cols-[1.35fr_1fr]">
         <section
@@ -297,6 +313,81 @@ function DashboardPage() {
             Demo actions — nothing is saved to an account.
           </p>
         </section>
+      </div>
+
+      <div className="mt-8 grid gap-6 xl:grid-cols-[1fr_1fr]">
+        <AiCoachPanel />
+        <div className="grid gap-6">
+          <section
+            aria-labelledby="downloads-heading"
+            className="rounded-2xl border border-border bg-background p-6 shadow-soft"
+          >
+            <h2 id="downloads-heading" className="text-lg font-semibold text-ink">
+              Downloads
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {downloads.map((d) => {
+                const asset = assets.find((a) => a.id === d.id);
+                if (!asset) return null;
+                return (
+                  <li key={d.id}>
+                    <Link
+                      to="/vault/$assetId"
+                      params={{ assetId: d.id }}
+                      className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-4 py-3 transition-colors hover:border-primary/40 hover:bg-muted/50"
+                    >
+                      <Download className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-ink">
+                          {asset.title}
+                        </span>
+                        <span className="block text-xs text-muted-foreground">{d.when}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section
+            aria-labelledby="favorites-heading"
+            className="rounded-2xl border border-border bg-background p-6 shadow-soft"
+          >
+            <h2 id="favorites-heading" className="text-lg font-semibold text-ink">
+              Favorites
+            </h2>
+            {favorites.length === 0 ? (
+              <p className="mt-4 rounded-xl border border-dashed border-border p-5 text-sm text-muted-foreground">
+                No favorites yet. Star an asset in the Vault to pin it here.
+              </p>
+            ) : (
+              <ul className="mt-5 space-y-3">
+                {favorites.map((id) => {
+                  const asset = assets.find((a) => a.id === id);
+                  if (!asset) return null;
+                  return (
+                    <li key={id}>
+                      <Link
+                        to="/vault/$assetId"
+                        params={{ assetId: id }}
+                        className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-4 py-3 transition-colors hover:border-primary/40 hover:bg-muted/50"
+                      >
+                        <Star className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                        <span className="truncate text-sm font-medium text-ink">{asset.title}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </div>
+      </div>
+
+      <div className="mt-8 space-y-6">
+        <ProgressTracking />
+        <NotesPanel compact />
       </div>
     </AppShell>
   );
