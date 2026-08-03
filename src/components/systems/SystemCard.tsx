@@ -9,8 +9,9 @@ export function SystemCard({ system }: { system: BusinessSystem }) {
 
   return (
     <article
+      id={system.slug}
       aria-labelledby={headingId}
-      className="flex flex-col rounded-2xl border border-border bg-background p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
+      className="flex scroll-mt-28 flex-col rounded-2xl border border-border bg-background p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
     >
       <h3 id={headingId} className="font-display text-xl font-semibold text-ink">
         {system.title}
