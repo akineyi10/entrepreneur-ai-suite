@@ -22,11 +22,11 @@ const description =
   "Search and filter every AI Business Hub asset: frameworks, worksheets, prompts, diagrams, and templates in one vault.";
 
 interface VaultSearch {
-  q?: string;
-  type?: string;
-  status?: string;
-  category?: string;
-  view?: string;
+  q: string | undefined;
+  type: string | undefined;
+  status: string | undefined;
+  category: string | undefined;
+  view: string | undefined;
 }
 
 export const Route = createFileRoute("/vault/")({

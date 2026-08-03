@@ -3,7 +3,7 @@ import { ArrowLeft, Copy, Download, Star } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app/AppShell";
 import { Button } from "@/components/ui/button";
-import { getAsset, assets } from "@/data/assets";
+import { getAsset, assets, type Asset } from "@/data/assets";
 import { toggleFavorite, useFavorites } from "@/lib/favorites";
 import { cn } from "@/lib/utils";
 
@@ -55,7 +55,7 @@ function Block({ heading, children }: { heading: string; children: React.ReactNo
 }
 
 function AssetDetailPage() {
-  const { asset } = Route.useLoaderData();
+  const { asset } = Route.useLoaderData() as { asset: Asset };
   const favorites = useFavorites();
   const favorite = favorites.includes(asset.id);
   const related = asset.related.map((id) => assets.find((a) => a.id === id)).filter(Boolean);
