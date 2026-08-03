@@ -46,6 +46,7 @@ import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authentic
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
 import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authenticated/vault.$assetId'
 import { Route as AuthenticatedAdminAnalyticsIndexRouteImport } from './routes/_authenticated/admin.analytics.index'
+import { Route as AuthenticatedAdminAnalyticsAssetsRouteImport } from './routes/_authenticated/admin.analytics.assets'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -242,6 +243,12 @@ const AuthenticatedAdminAnalyticsIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedAdminAnalyticsRoute,
   } as any)
+const AuthenticatedAdminAnalyticsAssetsRoute =
+  AuthenticatedAdminAnalyticsAssetsRouteImport.update({
+    id: '/assets',
+    path: '/assets',
+    getParentRoute: () => AuthenticatedAdminAnalyticsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -279,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
+  '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -315,6 +323,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
+  '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesById {
@@ -355,6 +364,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
+  '/_authenticated/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/_authenticated/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRouteTypes {
@@ -395,6 +405,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/collections/'
     | '/vault/'
+    | '/admin/analytics/assets'
     | '/admin/analytics/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -431,6 +442,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/collections'
     | '/vault'
+    | '/admin/analytics/assets'
     | '/admin/analytics'
   id:
     | '__root__'
@@ -470,6 +482,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/collections/'
     | '/_authenticated/vault/'
+    | '/_authenticated/admin/analytics/assets'
     | '/_authenticated/admin/analytics/'
   fileRoutesById: FileRoutesById
 }
@@ -751,15 +764,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAnalyticsIndexRouteImport
       parentRoute: typeof AuthenticatedAdminAnalyticsRoute
     }
+    '/_authenticated/admin/analytics/assets': {
+      id: '/_authenticated/admin/analytics/assets'
+      path: '/assets'
+      fullPath: '/admin/analytics/assets'
+      preLoaderRoute: typeof AuthenticatedAdminAnalyticsAssetsRouteImport
+      parentRoute: typeof AuthenticatedAdminAnalyticsRoute
+    }
   }
 }
 
 interface AuthenticatedAdminAnalyticsRouteChildren {
+  AuthenticatedAdminAnalyticsAssetsRoute: typeof AuthenticatedAdminAnalyticsAssetsRoute
   AuthenticatedAdminAnalyticsIndexRoute: typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 
 const AuthenticatedAdminAnalyticsRouteChildren: AuthenticatedAdminAnalyticsRouteChildren =
   {
+    AuthenticatedAdminAnalyticsAssetsRoute:
+      AuthenticatedAdminAnalyticsAssetsRoute,
     AuthenticatedAdminAnalyticsIndexRoute:
       AuthenticatedAdminAnalyticsIndexRoute,
   }
