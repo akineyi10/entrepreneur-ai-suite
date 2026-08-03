@@ -47,6 +47,7 @@ import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authenticated/vault.$assetId'
 import { Route as AuthenticatedAdminAnalyticsIndexRouteImport } from './routes/_authenticated/admin.analytics.index'
 import { Route as AuthenticatedAdminAnalyticsAssetsRouteImport } from './routes/_authenticated/admin.analytics.assets'
+import { Route as AuthenticatedAdminAnalyticsContentRouteImport } from './routes/_authenticated/admin.analytics.content'
 import { Route as AuthenticatedAdminAnalyticsUsersRouteImport } from './routes/_authenticated/admin.analytics.users'
 
 const IndexRoute = IndexRouteImport.update({
@@ -250,6 +251,12 @@ const AuthenticatedAdminAnalyticsAssetsRoute =
     path: '/assets',
     getParentRoute: () => AuthenticatedAdminAnalyticsRoute,
   } as any)
+const AuthenticatedAdminAnalyticsContentRoute =
+  AuthenticatedAdminAnalyticsContentRouteImport.update({
+    id: '/content',
+    path: '/content',
+    getParentRoute: () => AuthenticatedAdminAnalyticsRoute,
+  } as any)
 const AuthenticatedAdminAnalyticsUsersRoute =
   AuthenticatedAdminAnalyticsUsersRouteImport.update({
     id: '/users',
@@ -294,6 +301,7 @@ export interface FileRoutesByFullPath {
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
   '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
+  '/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
@@ -332,6 +340,7 @@ export interface FileRoutesByTo {
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
   '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
+  '/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
@@ -374,6 +383,7 @@ export interface FileRoutesById {
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
   '/_authenticated/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
+  '/_authenticated/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/_authenticated/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/_authenticated/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
@@ -416,6 +426,7 @@ export interface FileRouteTypes {
     | '/collections/'
     | '/vault/'
     | '/admin/analytics/assets'
+    | '/admin/analytics/content'
     | '/admin/analytics/users'
     | '/admin/analytics/'
   fileRoutesByTo: FileRoutesByTo
@@ -454,6 +465,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/vault'
     | '/admin/analytics/assets'
+    | '/admin/analytics/content'
     | '/admin/analytics/users'
     | '/admin/analytics'
   id:
@@ -495,6 +507,7 @@ export interface FileRouteTypes {
     | '/_authenticated/collections/'
     | '/_authenticated/vault/'
     | '/_authenticated/admin/analytics/assets'
+    | '/_authenticated/admin/analytics/content'
     | '/_authenticated/admin/analytics/users'
     | '/_authenticated/admin/analytics/'
   fileRoutesById: FileRoutesById
@@ -784,6 +797,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAnalyticsAssetsRouteImport
       parentRoute: typeof AuthenticatedAdminAnalyticsRoute
     }
+    '/_authenticated/admin/analytics/content': {
+      id: '/_authenticated/admin/analytics/content'
+      path: '/content'
+      fullPath: '/admin/analytics/content'
+      preLoaderRoute: typeof AuthenticatedAdminAnalyticsContentRouteImport
+      parentRoute: typeof AuthenticatedAdminAnalyticsRoute
+    }
     '/_authenticated/admin/analytics/users': {
       id: '/_authenticated/admin/analytics/users'
       path: '/users'
@@ -796,6 +816,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminAnalyticsRouteChildren {
   AuthenticatedAdminAnalyticsAssetsRoute: typeof AuthenticatedAdminAnalyticsAssetsRoute
+  AuthenticatedAdminAnalyticsContentRoute: typeof AuthenticatedAdminAnalyticsContentRoute
   AuthenticatedAdminAnalyticsUsersRoute: typeof AuthenticatedAdminAnalyticsUsersRoute
   AuthenticatedAdminAnalyticsIndexRoute: typeof AuthenticatedAdminAnalyticsIndexRoute
 }
@@ -804,6 +825,8 @@ const AuthenticatedAdminAnalyticsRouteChildren: AuthenticatedAdminAnalyticsRoute
   {
     AuthenticatedAdminAnalyticsAssetsRoute:
       AuthenticatedAdminAnalyticsAssetsRoute,
+    AuthenticatedAdminAnalyticsContentRoute:
+      AuthenticatedAdminAnalyticsContentRoute,
     AuthenticatedAdminAnalyticsUsersRoute:
       AuthenticatedAdminAnalyticsUsersRoute,
     AuthenticatedAdminAnalyticsIndexRoute:
