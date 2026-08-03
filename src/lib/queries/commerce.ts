@@ -18,6 +18,8 @@ export interface Product {
   version: string;
   accessType: AccessType;
   priceLabel: string;
+  priceId: string | null;
+  priceCents: number | null;
   coverAccent: string;
   highlights: string[];
   faqs: ProductFaq[];
@@ -59,7 +61,7 @@ export interface DownloadRecord {
 }
 
 const PRODUCT_SELECT =
-  "slug,title,subtitle,summary,overview,category,version,access_type,price_label,cover_accent,highlights,faqs,collection_slug,sort_order,product_assets(asset_id,position)";
+  "slug,title,subtitle,summary,overview,category,version,access_type,price_label,price_id,price_cents,cover_accent,highlights,faqs,collection_slug,sort_order,product_assets(asset_id,position)";
 
 type ProductRow = {
   slug: string;
@@ -71,6 +73,8 @@ type ProductRow = {
   version: string;
   access_type: string;
   price_label: string;
+  price_id: string | null;
+  price_cents: number | null;
   cover_accent: string;
   highlights: string[] | null;
   faqs: unknown;
@@ -90,6 +94,8 @@ function toProduct(row: ProductRow): Product {
     version: row.version,
     accessType: (row.access_type === "Free" ? "Free" : "Premium") as AccessType,
     priceLabel: row.price_label,
+    priceId: row.price_id ?? null,
+    priceCents: row.price_cents ?? null,
     coverAccent: row.cover_accent,
     highlights: row.highlights ?? [],
     faqs,
