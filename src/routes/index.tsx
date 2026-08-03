@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { Hero } from "@/components/home/Hero";
+import { ChooseYourGoal } from "@/components/home/ChooseYourGoal";
 import { Outcomes } from "@/components/home/Outcomes";
 import { FeaturedSystems } from "@/components/home/FeaturedSystems";
 import { FeaturedProduct } from "@/components/home/FeaturedProduct";
@@ -30,6 +31,7 @@ function Index() {
   return (
     <PageShell>
       <Hero />
+      <ChooseYourGoal />
       <Outcomes />
       <FeaturedSystems />
       <FeaturedProduct />
