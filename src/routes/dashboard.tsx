@@ -123,6 +123,15 @@ function DashboardPage() {
         </div>
       </section>
 
+      <div className="mt-8 grid gap-6 xl:grid-cols-[1fr_1.15fr]">
+        <BusinessSnapshot />
+        <HealthScore />
+      </div>
+
+      <div className="mt-8">
+        <BusinessRoadmap />
+      </div>
+
       <div className="mt-8 grid gap-6 xl:grid-cols-[1.35fr_1fr]">
         <section
           aria-labelledby="continue-heading"
