@@ -37,6 +37,7 @@ import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminAssetsRouteImport } from './routes/_authenticated/admin.assets'
 import { Route as AuthenticatedAdminEntitlementsRouteImport } from './routes/_authenticated/admin.entitlements'
 import { Route as AuthenticatedAdminProductsRouteImport } from './routes/_authenticated/admin.products'
+import { Route as AuthenticatedAdminPublishingRouteImport } from './routes/_authenticated/admin.publishing'
 import { Route as AuthenticatedAdminReleasesRouteImport } from './routes/_authenticated/admin.releases'
 import { Route as AuthenticatedAdminSystemsRouteImport } from './routes/_authenticated/admin.systems'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
@@ -194,6 +195,12 @@ const AuthenticatedAdminProductsRoute =
     path: '/products',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminPublishingRoute =
+  AuthenticatedAdminPublishingRouteImport.update({
+    id: '/publishing',
+    path: '/publishing',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminReleasesRoute =
   AuthenticatedAdminReleasesRouteImport.update({
     id: '/releases',
@@ -291,6 +298,7 @@ export interface FileRoutesByFullPath {
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/admin/publishing': typeof AuthenticatedAdminPublishingRoute
   '/admin/releases': typeof AuthenticatedAdminReleasesRoute
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
@@ -330,6 +338,7 @@ export interface FileRoutesByTo {
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
   '/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/admin/publishing': typeof AuthenticatedAdminPublishingRoute
   '/admin/releases': typeof AuthenticatedAdminReleasesRoute
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
@@ -373,6 +382,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/_authenticated/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
   '/_authenticated/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/_authenticated/admin/publishing': typeof AuthenticatedAdminPublishingRoute
   '/_authenticated/admin/releases': typeof AuthenticatedAdminReleasesRoute
   '/_authenticated/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
@@ -416,6 +426,7 @@ export interface FileRouteTypes {
     | '/admin/assets'
     | '/admin/entitlements'
     | '/admin/products'
+    | '/admin/publishing'
     | '/admin/releases'
     | '/admin/systems'
     | '/admin/users'
@@ -455,6 +466,7 @@ export interface FileRouteTypes {
     | '/admin/assets'
     | '/admin/entitlements'
     | '/admin/products'
+    | '/admin/publishing'
     | '/admin/releases'
     | '/admin/systems'
     | '/admin/users'
@@ -497,6 +509,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/assets'
     | '/_authenticated/admin/entitlements'
     | '/_authenticated/admin/products'
+    | '/_authenticated/admin/publishing'
     | '/_authenticated/admin/releases'
     | '/_authenticated/admin/systems'
     | '/_authenticated/admin/users'
@@ -727,6 +740,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminProductsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/publishing': {
+      id: '/_authenticated/admin/publishing'
+      path: '/publishing'
+      fullPath: '/admin/publishing'
+      preLoaderRoute: typeof AuthenticatedAdminPublishingRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/releases': {
       id: '/_authenticated/admin/releases'
       path: '/releases'
@@ -843,6 +863,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAssetsRoute: typeof AuthenticatedAdminAssetsRoute
   AuthenticatedAdminEntitlementsRoute: typeof AuthenticatedAdminEntitlementsRoute
   AuthenticatedAdminProductsRoute: typeof AuthenticatedAdminProductsRoute
+  AuthenticatedAdminPublishingRoute: typeof AuthenticatedAdminPublishingRoute
   AuthenticatedAdminReleasesRoute: typeof AuthenticatedAdminReleasesRoute
   AuthenticatedAdminSystemsRoute: typeof AuthenticatedAdminSystemsRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
@@ -855,6 +876,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAssetsRoute: AuthenticatedAdminAssetsRoute,
   AuthenticatedAdminEntitlementsRoute: AuthenticatedAdminEntitlementsRoute,
   AuthenticatedAdminProductsRoute: AuthenticatedAdminProductsRoute,
+  AuthenticatedAdminPublishingRoute: AuthenticatedAdminPublishingRoute,
   AuthenticatedAdminReleasesRoute: AuthenticatedAdminReleasesRoute,
   AuthenticatedAdminSystemsRoute: AuthenticatedAdminSystemsRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
