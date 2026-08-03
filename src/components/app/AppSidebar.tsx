@@ -25,6 +25,7 @@ import {
   Vault,
   Search,
   Rocket,
+  CreditCard,
 } from "lucide-react";
 
 export interface NavItem {
@@ -55,6 +56,7 @@ export const navItems: NavItem[] = [
   { title: "My Library", to: "/my-library", icon: Library },
   { title: "Downloads", to: "/downloads", icon: Download },
   { title: "Orders & licenses", to: "/orders", icon: Receipt },
+  { title: "Billing", to: "/billing", icon: CreditCard },
   { title: "AI settings", to: "/settings/ai", icon: Settings2 },
   { title: "Getting started", to: "/welcome", icon: Rocket },
   { title: "Account", to: "/dashboard", search: { view: "account" }, icon: UserCog },

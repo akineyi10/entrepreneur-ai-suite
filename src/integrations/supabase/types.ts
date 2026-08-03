@@ -394,12 +394,17 @@ export type Database = {
       }
       orders: {
         Row: {
+          amount_cents: number | null
           amount_label: string
+          checkout_session_id: string | null
           created_at: string
+          currency: string
+          environment: string
           id: string
           invoice_url: string | null
           license_key: string
           order_ref: string
+          payment_intent_id: string | null
           product_slug: string
           provider: string
           status: string
@@ -407,12 +412,17 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          amount_cents?: number | null
           amount_label?: string
+          checkout_session_id?: string | null
           created_at?: string
+          currency?: string
+          environment?: string
           id?: string
           invoice_url?: string | null
           license_key?: string
           order_ref: string
+          payment_intent_id?: string | null
           product_slug: string
           provider?: string
           status?: string
@@ -420,12 +430,17 @@ export type Database = {
           user_id: string
         }
         Update: {
+          amount_cents?: number | null
           amount_label?: string
+          checkout_session_id?: string | null
           created_at?: string
+          currency?: string
+          environment?: string
           id?: string
           invoice_url?: string | null
           license_key?: string
           order_ref?: string
+          payment_intent_id?: string | null
           product_slug?: string
           provider?: string
           status?: string
@@ -520,6 +535,8 @@ export type Database = {
           faqs: Json
           highlights: string[]
           overview: string
+          price_cents: number | null
+          price_id: string | null
           price_label: string
           slug: string
           sort_order: number
@@ -538,6 +555,8 @@ export type Database = {
           faqs?: Json
           highlights?: string[]
           overview?: string
+          price_cents?: number | null
+          price_id?: string | null
           price_label?: string
           slug: string
           sort_order?: number
@@ -556,6 +575,8 @@ export type Database = {
           faqs?: Json
           highlights?: string[]
           overview?: string
+          price_cents?: number | null
+          price_id?: string | null
           price_label?: string
           slug?: string
           sort_order?: number
@@ -602,6 +623,104 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      promotion_redemptions: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string | null
+          promotion_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          promotion_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string | null
+          promotion_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "promotion_redemptions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promotion_redemptions_promotion_id_fkey"
+            columns: ["promotion_id"]
+            isOneToOne: false
+            referencedRelation: "promotions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      promotions: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          description: string
+          discount_type: string
+          discount_value: number
+          expires_at: string | null
+          id: string
+          max_redemptions: number | null
+          product_slug: string | null
+          redemption_count: number
+          starts_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          description?: string
+          discount_type?: string
+          discount_value: number
+          expires_at?: string | null
+          id?: string
+          max_redemptions?: number | null
+          product_slug?: string | null
+          redemption_count?: number
+          starts_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          description?: string
+          discount_type?: string
+          discount_value?: number
+          expires_at?: string | null
+          id?: string
+          max_redemptions?: number | null
+          product_slug?: string | null
+          redemption_count?: number
+          starts_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "promotions_product_slug_fkey"
+            columns: ["product_slug"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["slug"]
+          },
+        ]
       }
       recently_viewed: {
         Row: {
