@@ -1,12 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import { Star } from "lucide-react";
+import { Clock, Link2, Signal, Star } from "lucide-react";
 import type { Asset } from "@/data/assets";
+import { difficultyOf, estimatedTime, relatedCount } from "@/data/asset-meta";
 import { cn } from "@/lib/utils";
 
 const statusTone: Record<string, string> = {
   Published: "bg-success/12 text-success",
   Draft: "bg-muted text-muted-foreground",
   "Coming Soon": "bg-sky/15 text-sky",
+};
+
+const difficultyTone: Record<string, string> = {
+  Beginner: "bg-success/12 text-success",
+  Intermediate: "bg-sky/15 text-sky",
+  Advanced: "bg-primary/10 text-primary",
 };
 
 export function AssetCard({
@@ -18,6 +25,10 @@ export function AssetCard({
   favorite: boolean;
   onToggleFavorite: (id: string) => void;
 }) {
+  const difficulty = difficultyOf(asset);
+  const time = estimatedTime(asset);
+  const related = relatedCount(asset);
+
   return (
     <article className="relative flex flex-col rounded-2xl border border-border bg-background p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="flex items-start justify-between gap-3">
@@ -61,6 +72,20 @@ export function AssetCard({
       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{asset.summary}</p>
 
       <div className="mt-4 flex flex-wrap items-center gap-2 text-[0.7rem] text-muted-foreground">
+        <span
+          className={cn("rounded-md px-1.5 py-0.5 font-medium", difficultyTone[difficulty])}
+        >
+          <Signal className="mr-1 inline size-3" aria-hidden="true" />
+          {difficulty}
+        </span>
+        <span className="rounded-md border border-border px-1.5 py-0.5">
+          <Clock className="mr-1 inline size-3" aria-hidden="true" />
+          {time}
+        </span>
+        <span className="rounded-md border border-border px-1.5 py-0.5">
+          <Link2 className="mr-1 inline size-3" aria-hidden="true" />
+          {related} related
+        </span>
         <span className="rounded-md border border-border px-1.5 py-0.5">{asset.category}</span>
         <span className="rounded-md border border-border px-1.5 py-0.5">v{asset.version}</span>
         <span>Updated {asset.updatedAt}</span>
