@@ -1,4 +1,4 @@
-import { assets, type Asset, type AssetType } from "./assets";
+import { ASSET_TYPES, assets, type Asset, type AssetType } from "./assets";
 
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 
@@ -11,6 +11,8 @@ const baseMinutes: Record<AssetType, number> = {
   Prompt: 10,
   Diagram: 15,
   Template: 20,
+  Dashboard: 25,
+  "Case Study": 12,
 };
 
 function seq(id: string): number {
@@ -51,13 +53,10 @@ export function relatedGraph(asset: Asset, pool: Asset[] = assets): Record<Asset
   }
   ids.delete(asset.id);
 
-  const grouped: Record<AssetType, Asset[]> = {
-    Framework: [],
-    Worksheet: [],
-    Prompt: [],
-    Diagram: [],
-    Template: [],
-  };
+  const grouped = Object.fromEntries(ASSET_TYPES.map((t) => [t, [] as Asset[]])) as Record<
+    AssetType,
+    Asset[]
+  >;
   for (const id of ids) {
     const found = source.find((a) => a.id === id);
     if (found) grouped[found.type].push(found);
