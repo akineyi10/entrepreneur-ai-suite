@@ -22,7 +22,7 @@ import {
   Star,
   Target,
   UserCog,
-  Vault,,
+  Vault,
   Search,
   Rocket,
 } from "lucide-react";
