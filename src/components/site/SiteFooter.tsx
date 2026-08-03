@@ -50,6 +50,16 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/store" className="rounded-md text-muted-foreground hover:text-primary">
+                  Store
+                </Link>
+              </li>
+              <li>
+                <Link to="/free-kit" className="rounded-md text-muted-foreground hover:text-primary">
+                  Free QuickStart Kit™
+                </Link>
+              </li>
+              <li>
                 <Link to="/vault" className="rounded-md text-muted-foreground hover:text-primary">
                   Master Asset Vault
                 </Link>
