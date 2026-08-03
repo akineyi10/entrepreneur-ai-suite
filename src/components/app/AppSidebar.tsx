@@ -25,6 +25,7 @@ import {
   Vault,
   Search,
   Rocket,
+  CreditCard,
 } from "lucide-react";
 
 export interface NavItem {
