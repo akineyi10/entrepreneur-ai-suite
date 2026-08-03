@@ -3,6 +3,7 @@ import {
   BookOpen,
   ClipboardList,
   Download,
+  Compass,
   LayoutDashboard,
   LayoutTemplate,
   MessageSquareCode,
@@ -22,6 +23,7 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { title: "Overview", to: "/dashboard", icon: LayoutDashboard },
+  { title: "Business Systems", to: "/business-systems", icon: Compass },
   { title: "Master Asset Vault", to: "/vault", icon: Vault },
   { title: "Frameworks", to: "/vault", search: { type: "Framework" }, icon: BookOpen },
   { title: "Worksheets", to: "/vault", search: { type: "Worksheet" }, icon: ClipboardList },
