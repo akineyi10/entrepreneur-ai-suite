@@ -1,14 +1,19 @@
+import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { AuthLayout } from "@/components/site/AuthCard";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
 
 const title = "Sign In — AI Business Hub™";
 const description =
   "Sign in to the AI Business Hub member workspace to reach your dashboard and the Master Asset Vault.";
 
 export const Route = createFileRoute("/login")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    redirect: typeof search["redirect"] === "string" ? (search["redirect"] as string) : undefined,
+  }),
   head: () => ({
     meta: [
       { title },
@@ -22,19 +27,46 @@ export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
+function safePath(value: string | undefined) {
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/dashboard";
+  return value;
+}
+
 function LoginPage() {
   const navigate = useNavigate();
+  const search = Route.useSearch();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [pending, setPending] = useState(false);
 
   return (
     <AuthLayout
       title="Welcome back"
       subtitle="Sign in to reach your dashboard and the Master Asset Vault."
-      submitLabel="Sign in to the demo workspace"
-      onSubmit={(e) => {
+      submitLabel={pending ? "Signing in…" : "Sign in to your workspace"}
+      pending={pending}
+      onSubmit={async (e) => {
         e.preventDefault();
-        toast.success("Demo sign-in", { description: "Opening the demo workspace." });
-        void navigate({ to: "/dashboard" });
+        setPending(true);
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        setPending(false);
+        if (error) {
+          toast.error("Could not sign in", { description: error.message });
+          return;
+        }
+        toast.success("Signed in", { description: "Opening your workspace." });
+        void navigate({ to: safePath(search.redirect) });
       }}
+      aside={
+        <p className="mt-5 text-sm">
+          <Link
+            to="/forgot-password"
+            className="rounded-md font-medium text-primary hover:underline"
+          >
+            Forgot your password?
+          </Link>
+        </p>
+      }
       footer={
         <>
           New here?{" "}
@@ -46,11 +78,25 @@ function LoginPage() {
     >
       <div className="grid gap-2">
         <Label htmlFor="login-email">Email</Label>
-        <Input id="login-email" type="email" autoComplete="email" required />
+        <Input
+          id="login-email"
+          type="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="login-password">Password</Label>
-        <Input id="login-password" type="password" autoComplete="current-password" required />
+        <Input
+          id="login-password"
+          type="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
       </div>
     </AuthLayout>
   );

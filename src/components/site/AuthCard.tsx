@@ -1,4 +1,5 @@
 import type { FormEvent, ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,9 @@ export function AuthLayout({
   footer,
   children,
   onSubmit,
+  pending = false,
+  note,
+  aside,
 }: {
   title: string;
   subtitle: string;
@@ -17,6 +21,9 @@ export function AuthLayout({
   footer: ReactNode;
   children: ReactNode;
   onSubmit: (e: FormEvent<HTMLFormElement>) => void;
+  pending?: boolean;
+  note?: ReactNode;
+  aside?: ReactNode;
 }) {
   return (
     <div className="flex min-h-screen flex-col bg-brand-soft/40">
@@ -38,15 +45,21 @@ export function AuthLayout({
 
           <form className="mt-7 space-y-5" onSubmit={onSubmit}>
             {children}
-            <Button type="submit" className="w-full rounded-xl">
+            <Button type="submit" className="w-full rounded-xl" disabled={pending}>
+              {pending ? (
+                <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+              ) : null}
               {submitLabel}
             </Button>
           </form>
 
-          <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-            Demo preview: accounts are not created and no credentials are stored. Continue to the
-            demo workspace to explore the dashboard and vault.
-          </p>
+          {aside}
+
+          {note ? (
+            <p className="mt-5 rounded-xl bg-muted px-4 py-3 text-xs leading-relaxed text-muted-foreground">
+              {note}
+            </p>
+          ) : null}
 
           <div className="mt-5 text-sm text-muted-foreground">{footer}</div>
         </div>

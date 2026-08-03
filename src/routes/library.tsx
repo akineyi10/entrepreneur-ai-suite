@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
-import { ASSET_TYPES, assetCounts, assets } from "@/data/assets";
+import { ASSET_TYPES } from "@/data/assets";
+import { assetsQuery } from "@/lib/queries/assets";
 
 const title = "Library — AI Business Hub™";
 const description =
@@ -23,6 +25,8 @@ export const Route = createFileRoute("/library")({
 });
 
 function LibraryPage() {
+  const { data: assets = [] } = useQuery(assetsQuery);
+
   return (
     <PageShell>
       <PageHeader
@@ -39,13 +43,14 @@ function LibraryPage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ASSET_TYPES.map((type) => {
             const items = assets.filter((a) => a.type === type).slice(0, 3);
+            const count = assets.filter((a) => a.type === type).length;
             return (
               <article
                 key={type}
                 className="rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                  {assetCounts[type]} assets
+                  {count} assets
                 </p>
                 <h2 className="mt-2 text-lg font-semibold text-ink">{type}s</h2>
                 <ul className="mt-4 space-y-2 text-sm text-muted-foreground">

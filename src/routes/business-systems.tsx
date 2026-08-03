@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/site/PageShell";
 import { Section } from "@/components/home/Section";
 import { SystemCard } from "@/components/systems/SystemCard";
 import { Button } from "@/components/ui/button";
-import { businessSystems } from "@/data/systems";
+import { systemsQuery } from "@/lib/queries/systems";
+import { EmptyState, ErrorState, LoadingCards } from "@/components/state/DataStates";
 
 const title = "Business Systems — AI Business Hub™";
 const description =
@@ -24,6 +26,8 @@ export const Route = createFileRoute("/business-systems")({
 });
 
 function BusinessSystemsPage() {
+  const { data: systems = [], isLoading, error, refetch } = useQuery(systemsQuery);
+
   return (
     <PageShell>
       <Section
@@ -32,15 +36,25 @@ function BusinessSystemsPage() {
         description="Each system sequences the exact frameworks, worksheets, prompts, and templates you need to reach one business outcome."
         className="pt-32"
       >
-        <p className="mx-auto mb-10 flex w-fit items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-sky" aria-hidden="true" />
-          Demo data — progress is illustrative only
-        </p>
-        <div className="grid gap-6 lg:grid-cols-3">
-          {businessSystems.map((s) => (
-            <SystemCard key={s.slug} system={s} />
-          ))}
-        </div>
+        {isLoading ? (
+          <LoadingCards count={3} label="Loading business systems" />
+        ) : error ? (
+          <ErrorState
+            description="The business systems didn't load. Please try again."
+            onRetry={() => void refetch()}
+          />
+        ) : systems.length === 0 ? (
+          <EmptyState
+            title="No business systems published yet"
+            description="Guided systems will appear here as soon as they are published."
+          />
+        ) : (
+          <div className="grid gap-6 lg:grid-cols-3">
+            {systems.map((s) => (
+              <SystemCard key={s.slug} system={s} />
+            ))}
+          </div>
+        )}
 
         <div className="mt-12 text-center">
           <Button variant="outline" asChild className="rounded-xl">

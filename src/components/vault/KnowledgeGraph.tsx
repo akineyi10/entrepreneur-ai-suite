@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ASSET_TYPES, type Asset } from "@/data/assets";
 import { difficultyOf, estimatedTime, relatedGraph } from "@/data/asset-meta";
 
-export function KnowledgeGraph({ asset }: { asset: Asset }) {
-  const groups = relatedGraph(asset);
+export function KnowledgeGraph({ asset, pool }: { asset: Asset; pool?: Asset[] }) {
+  const groups = relatedGraph(asset, pool);
   const populated = ASSET_TYPES.filter((t) => groups[t].length > 0);
 
   if (populated.length === 0) return null;
@@ -17,9 +17,6 @@ export function KnowledgeGraph({ asset }: { asset: Asset }) {
         <h2 id="knowledge-graph-heading" className="text-lg font-semibold text-ink">
           Knowledge graph
         </h2>
-        <span className="rounded-full border border-border px-2 py-1 text-xs text-muted-foreground">
-          Demo data
-        </span>
       </div>
       <p className="mt-2 text-sm text-muted-foreground">
         Assets connected to {asset.title}, grouped by type.

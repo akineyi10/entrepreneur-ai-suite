@@ -39,12 +39,13 @@ export function estimatedTime(asset: Asset): string {
  * Knowledge graph: explicit related links plus reverse links and same-category
  * neighbours, grouped by asset type. Demo data only.
  */
-export function relatedGraph(asset: Asset): Record<AssetType, Asset[]> {
+export function relatedGraph(asset: Asset, pool: Asset[] = assets): Record<AssetType, Asset[]> {
+  const source = pool.length > 0 ? pool : assets;
   const ids = new Set(asset.related);
-  for (const a of assets) {
+  for (const a of source) {
     if (a.related.includes(asset.id)) ids.add(a.id);
   }
-  for (const a of assets) {
+  for (const a of source) {
     if (ids.size >= 8) break;
     if (a.id !== asset.id && a.category === asset.category) ids.add(a.id);
   }
@@ -58,13 +59,13 @@ export function relatedGraph(asset: Asset): Record<AssetType, Asset[]> {
     Template: [],
   };
   for (const id of ids) {
-    const found = assets.find((a) => a.id === id);
+    const found = source.find((a) => a.id === id);
     if (found) grouped[found.type].push(found);
   }
   return grouped;
 }
 
-export function relatedCount(asset: Asset): number {
-  const groups = relatedGraph(asset);
+export function relatedCount(asset: Asset, pool: Asset[] = assets): number {
+  const groups = relatedGraph(asset, pool);
   return Object.values(groups).reduce((sum, list) => sum + list.length, 0);
 }
