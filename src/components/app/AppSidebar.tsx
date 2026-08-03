@@ -10,10 +10,12 @@ import {
   Compass,
   LayoutDashboard,
   LayoutTemplate,
+  Library,
   MessageSquareCode,
   Network,
   PieChart,
   NotebookPen,
+  Receipt,
   Star,
   Target,
   UserCog,
@@ -42,7 +44,9 @@ export const navItems: NavItem[] = [
   { title: "Dashboards", to: "/vault", search: { type: "Dashboard" }, icon: PieChart },
   { title: "Case Studies", to: "/vault", search: { type: "Case Study" }, icon: FileText },
   { title: "Favorites", to: "/vault", search: { view: "favorites" }, icon: Star },
-  { title: "Downloads", to: "/dashboard", search: { view: "downloads" }, icon: Download },
+  { title: "My Library", to: "/my-library", icon: Library },
+  { title: "Downloads", to: "/downloads", icon: Download },
+  { title: "Orders & licenses", to: "/orders", icon: Receipt },
   { title: "Account", to: "/dashboard", search: { view: "account" }, icon: UserCog },
 ];
 

@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BusinessSystemsRouteImport } from './routes/business-systems'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as FreeKitRouteImport } from './routes/free-kit'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProductsRouteImport } from './routes/products'
@@ -22,10 +23,18 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDownloadsRouteImport } from './routes/_authenticated/downloads'
 import { Route as AuthenticatedGoalsRouteImport } from './routes/_authenticated/goals'
+import { Route as AuthenticatedMyLibraryRouteImport } from './routes/_authenticated/my-library'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
+import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
+import { Route as StoreIndexRouteImport } from './routes/store.index'
+import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAssetsRouteImport } from './routes/_authenticated/admin.assets'
+import { Route as AuthenticatedAdminEntitlementsRouteImport } from './routes/_authenticated/admin.entitlements'
+import { Route as AuthenticatedAdminProductsRouteImport } from './routes/_authenticated/admin.products'
+import { Route as AuthenticatedAdminReleasesRouteImport } from './routes/_authenticated/admin.releases'
 import { Route as AuthenticatedAdminSystemsRouteImport } from './routes/_authenticated/admin.systems'
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
 import { Route as AuthenticatedCollectionsIndexRouteImport } from './routes/_authenticated/collections.index'
@@ -60,6 +69,11 @@ const ContactRoute = ContactRouteImport.update({
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeKitRoute = FreeKitRouteImport.update({
+  id: '/free-kit',
+  path: '/free-kit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryRoute = LibraryRouteImport.update({
@@ -97,15 +111,40 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedDownloadsRoute = AuthenticatedDownloadsRouteImport.update({
+  id: '/downloads',
+  path: '/downloads',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedGoalsRoute = AuthenticatedGoalsRouteImport.update({
   id: '/goals',
   path: '/goals',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMyLibraryRoute = AuthenticatedMyLibraryRouteImport.update({
+  id: '/my-library',
+  path: '/my-library',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedNotesRoute = AuthenticatedNotesRouteImport.update({
   id: '/notes',
   path: '/notes',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const StoreIndexRoute = StoreIndexRouteImport.update({
+  id: '/store/',
+  path: '/store/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreSlugRoute = StoreSlugRouteImport.update({
+  id: '/store/$slug',
+  path: '/store/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
@@ -116,6 +155,24 @@ const AuthenticatedAdminAssetsRoute =
   AuthenticatedAdminAssetsRouteImport.update({
     id: '/assets',
     path: '/assets',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEntitlementsRoute =
+  AuthenticatedAdminEntitlementsRouteImport.update({
+    id: '/entitlements',
+    path: '/entitlements',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProductsRoute =
+  AuthenticatedAdminProductsRouteImport.update({
+    id: '/products',
+    path: '/products',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminReleasesRoute =
+  AuthenticatedAdminReleasesRouteImport.update({
+    id: '/releases',
+    path: '/releases',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminSystemsRoute =
@@ -159,6 +216,7 @@ export interface FileRoutesByFullPath {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
@@ -166,9 +224,17 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/downloads': typeof AuthenticatedDownloadsRoute
   '/goals': typeof AuthenticatedGoalsRoute
+  '/my-library': typeof AuthenticatedMyLibraryRoute
   '/notes': typeof AuthenticatedNotesRoute
+  '/orders': typeof AuthenticatedOrdersRoute
+  '/store/$slug': typeof StoreSlugRoute
+  '/store/': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
+  '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
+  '/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/admin/releases': typeof AuthenticatedAdminReleasesRoute
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
@@ -183,15 +249,24 @@ export interface FileRoutesByTo {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/downloads': typeof AuthenticatedDownloadsRoute
   '/goals': typeof AuthenticatedGoalsRoute
+  '/my-library': typeof AuthenticatedMyLibraryRoute
   '/notes': typeof AuthenticatedNotesRoute
+  '/orders': typeof AuthenticatedOrdersRoute
+  '/store/$slug': typeof StoreSlugRoute
+  '/store': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
+  '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
+  '/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/admin/releases': typeof AuthenticatedAdminReleasesRoute
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
@@ -208,6 +283,7 @@ export interface FileRoutesById {
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
@@ -215,9 +291,17 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/downloads': typeof AuthenticatedDownloadsRoute
   '/_authenticated/goals': typeof AuthenticatedGoalsRoute
+  '/_authenticated/my-library': typeof AuthenticatedMyLibraryRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
+  '/_authenticated/orders': typeof AuthenticatedOrdersRoute
+  '/store/$slug': typeof StoreSlugRoute
+  '/store/': typeof StoreIndexRoute
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
+  '/_authenticated/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
+  '/_authenticated/admin/products': typeof AuthenticatedAdminProductsRoute
+  '/_authenticated/admin/releases': typeof AuthenticatedAdminReleasesRoute
   '/_authenticated/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
@@ -234,6 +318,7 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
+    | '/free-kit'
     | '/library'
     | '/login'
     | '/products'
@@ -241,9 +326,17 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/admin'
     | '/dashboard'
+    | '/downloads'
     | '/goals'
+    | '/my-library'
     | '/notes'
+    | '/orders'
+    | '/store/$slug'
+    | '/store/'
     | '/admin/assets'
+    | '/admin/entitlements'
+    | '/admin/products'
+    | '/admin/releases'
     | '/admin/systems'
     | '/admin/users'
     | '/collections/$slug'
@@ -258,15 +351,24 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
+    | '/free-kit'
     | '/library'
     | '/login'
     | '/products'
     | '/register'
     | '/reset-password'
     | '/dashboard'
+    | '/downloads'
     | '/goals'
+    | '/my-library'
     | '/notes'
+    | '/orders'
+    | '/store/$slug'
+    | '/store'
     | '/admin/assets'
+    | '/admin/entitlements'
+    | '/admin/products'
+    | '/admin/releases'
     | '/admin/systems'
     | '/admin/users'
     | '/collections/$slug'
@@ -282,6 +384,7 @@ export interface FileRouteTypes {
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
+    | '/free-kit'
     | '/library'
     | '/login'
     | '/products'
@@ -289,9 +392,17 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
+    | '/_authenticated/downloads'
     | '/_authenticated/goals'
+    | '/_authenticated/my-library'
     | '/_authenticated/notes'
+    | '/_authenticated/orders'
+    | '/store/$slug'
+    | '/store/'
     | '/_authenticated/admin/assets'
+    | '/_authenticated/admin/entitlements'
+    | '/_authenticated/admin/products'
+    | '/_authenticated/admin/releases'
     | '/_authenticated/admin/systems'
     | '/_authenticated/admin/users'
     | '/_authenticated/collections/$slug'
@@ -308,11 +419,14 @@ export interface RootRouteChildren {
   BusinessSystemsRoute: typeof BusinessSystemsRoute
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  FreeKitRoute: typeof FreeKitRoute
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
   ProductsRoute: typeof ProductsRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  StoreSlugRoute: typeof StoreSlugRoute
+  StoreIndexRoute: typeof StoreIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -357,6 +471,13 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-kit': {
+      id: '/free-kit'
+      path: '/free-kit'
+      fullPath: '/free-kit'
+      preLoaderRoute: typeof FreeKitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library': {
@@ -408,11 +529,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/downloads': {
+      id: '/_authenticated/downloads'
+      path: '/downloads'
+      fullPath: '/downloads'
+      preLoaderRoute: typeof AuthenticatedDownloadsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/goals': {
       id: '/_authenticated/goals'
       path: '/goals'
       fullPath: '/goals'
       preLoaderRoute: typeof AuthenticatedGoalsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/my-library': {
+      id: '/_authenticated/my-library'
+      path: '/my-library'
+      fullPath: '/my-library'
+      preLoaderRoute: typeof AuthenticatedMyLibraryRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/notes': {
@@ -421,6 +556,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/notes'
       preLoaderRoute: typeof AuthenticatedNotesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/orders': {
+      id: '/_authenticated/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof AuthenticatedOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/store/': {
+      id: '/store/'
+      path: '/store'
+      fullPath: '/store/'
+      preLoaderRoute: typeof StoreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store/$slug': {
+      id: '/store/$slug'
+      path: '/store/$slug'
+      fullPath: '/store/$slug'
+      preLoaderRoute: typeof StoreSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -434,6 +590,27 @@ declare module '@tanstack/react-router' {
       path: '/assets'
       fullPath: '/admin/assets'
       preLoaderRoute: typeof AuthenticatedAdminAssetsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/entitlements': {
+      id: '/_authenticated/admin/entitlements'
+      path: '/entitlements'
+      fullPath: '/admin/entitlements'
+      preLoaderRoute: typeof AuthenticatedAdminEntitlementsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/products': {
+      id: '/_authenticated/admin/products'
+      path: '/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof AuthenticatedAdminProductsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/releases': {
+      id: '/_authenticated/admin/releases'
+      path: '/releases'
+      fullPath: '/admin/releases'
+      preLoaderRoute: typeof AuthenticatedAdminReleasesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/systems': {
@@ -483,6 +660,9 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAssetsRoute: typeof AuthenticatedAdminAssetsRoute
+  AuthenticatedAdminEntitlementsRoute: typeof AuthenticatedAdminEntitlementsRoute
+  AuthenticatedAdminProductsRoute: typeof AuthenticatedAdminProductsRoute
+  AuthenticatedAdminReleasesRoute: typeof AuthenticatedAdminReleasesRoute
   AuthenticatedAdminSystemsRoute: typeof AuthenticatedAdminSystemsRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
@@ -490,6 +670,9 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAssetsRoute: AuthenticatedAdminAssetsRoute,
+  AuthenticatedAdminEntitlementsRoute: AuthenticatedAdminEntitlementsRoute,
+  AuthenticatedAdminProductsRoute: AuthenticatedAdminProductsRoute,
+  AuthenticatedAdminReleasesRoute: AuthenticatedAdminReleasesRoute,
   AuthenticatedAdminSystemsRoute: AuthenticatedAdminSystemsRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
@@ -501,8 +684,11 @@ const AuthenticatedAdminRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedDownloadsRoute: typeof AuthenticatedDownloadsRoute
   AuthenticatedGoalsRoute: typeof AuthenticatedGoalsRoute
+  AuthenticatedMyLibraryRoute: typeof AuthenticatedMyLibraryRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
+  AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedVaultAssetIdRoute: typeof AuthenticatedVaultAssetIdRoute
   AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
@@ -512,8 +698,11 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedDownloadsRoute: AuthenticatedDownloadsRoute,
   AuthenticatedGoalsRoute: AuthenticatedGoalsRoute,
+  AuthenticatedMyLibraryRoute: AuthenticatedMyLibraryRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
+  AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedVaultAssetIdRoute: AuthenticatedVaultAssetIdRoute,
   AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
@@ -530,11 +719,14 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessSystemsRoute: BusinessSystemsRoute,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  FreeKitRoute: FreeKitRoute,
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
   ProductsRoute: ProductsRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  StoreSlugRoute: StoreSlugRoute,
+  StoreIndexRoute: StoreIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

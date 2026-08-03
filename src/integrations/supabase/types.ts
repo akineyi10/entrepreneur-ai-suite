@@ -262,6 +262,83 @@ export type Database = {
         }
         Relationships: []
       }
+      downloads: {
+        Row: {
+          asset_id: string
+          downloaded_at: string
+          product_slug: string | null
+          user_id: string
+          version: string
+        }
+        Insert: {
+          asset_id: string
+          downloaded_at?: string
+          product_slug?: string | null
+          user_id: string
+          version?: string
+        }
+        Update: {
+          asset_id?: string
+          downloaded_at?: string
+          product_slug?: string | null
+          user_id?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "downloads_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "downloads_product_slug_fkey"
+            columns: ["product_slug"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      entitlements: {
+        Row: {
+          acquired_version: string
+          created_at: string
+          product_slug: string
+          source: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          acquired_version?: string
+          created_at?: string
+          product_slug: string
+          source?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          acquired_version?: string
+          created_at?: string
+          product_slug?: string
+          source?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "entitlements_product_slug_fkey"
+            columns: ["product_slug"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       favorites: {
         Row: {
           asset_id: string
@@ -312,6 +389,181 @@ export type Database = {
           title?: string
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      orders: {
+        Row: {
+          amount_label: string
+          created_at: string
+          id: string
+          invoice_url: string | null
+          license_key: string
+          order_ref: string
+          product_slug: string
+          provider: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          amount_label?: string
+          created_at?: string
+          id?: string
+          invoice_url?: string | null
+          license_key?: string
+          order_ref: string
+          product_slug: string
+          provider?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount_label?: string
+          created_at?: string
+          id?: string
+          invoice_url?: string | null
+          license_key?: string
+          order_ref?: string
+          product_slug?: string
+          provider?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_product_slug_fkey"
+            columns: ["product_slug"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      product_assets: {
+        Row: {
+          asset_id: string
+          id: string
+          position: number
+          product_slug: string
+        }
+        Insert: {
+          asset_id: string
+          id?: string
+          position?: number
+          product_slug: string
+        }
+        Update: {
+          asset_id?: string
+          id?: string
+          position?: number
+          product_slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_assets_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_assets_product_slug_fkey"
+            columns: ["product_slug"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      product_releases: {
+        Row: {
+          id: string
+          notes: string
+          product_slug: string
+          released_on: string
+          version: string
+        }
+        Insert: {
+          id?: string
+          notes?: string
+          product_slug: string
+          released_on?: string
+          version: string
+        }
+        Update: {
+          id?: string
+          notes?: string
+          product_slug?: string
+          released_on?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_releases_product_slug_fkey"
+            columns: ["product_slug"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          access_type: string
+          category: string
+          collection_slug: string | null
+          cover_accent: string
+          created_at: string
+          faqs: Json
+          highlights: string[]
+          overview: string
+          price_label: string
+          slug: string
+          sort_order: number
+          subtitle: string
+          summary: string
+          title: string
+          updated_at: string
+          version: string
+        }
+        Insert: {
+          access_type?: string
+          category?: string
+          collection_slug?: string | null
+          cover_accent?: string
+          created_at?: string
+          faqs?: Json
+          highlights?: string[]
+          overview?: string
+          price_label?: string
+          slug: string
+          sort_order?: number
+          subtitle?: string
+          summary?: string
+          title: string
+          updated_at?: string
+          version?: string
+        }
+        Update: {
+          access_type?: string
+          category?: string
+          collection_slug?: string | null
+          cover_accent?: string
+          created_at?: string
+          faqs?: Json
+          highlights?: string[]
+          overview?: string
+          price_label?: string
+          slug?: string
+          sort_order?: number
+          subtitle?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+          version?: string
         }
         Relationships: []
       }

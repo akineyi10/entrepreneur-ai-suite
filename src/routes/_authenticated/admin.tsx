@@ -18,6 +18,9 @@ export const Route = createFileRoute("/_authenticated/admin")({
 const tabs = [
   { to: "/admin", label: "Dashboard", exact: true },
   { to: "/admin/assets", label: "Assets", exact: false },
+  { to: "/admin/products", label: "Products", exact: false },
+  { to: "/admin/releases", label: "Releases", exact: false },
+  { to: "/admin/entitlements", label: "Entitlements", exact: false },
   { to: "/admin/systems", label: "Business systems", exact: false },
   { to: "/admin/users", label: "Users", exact: false },
 ] as const;

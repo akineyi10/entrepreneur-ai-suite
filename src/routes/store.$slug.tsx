@@ -1,0 +1,297 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowLeft, Check, History, Lock, Sparkles } from "lucide-react";
+import { toast } from "sonner";
+import { PageShell, PageHeader } from "@/components/site/PageShell";
+import { ProductCard } from "@/components/store/ProductCard";
+import { StatusBadge } from "@/components/vault/StatusBadge";
+import { EmptyState, ErrorState, LoadingBlock } from "@/components/state/DataStates";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/use-auth";
+import { assetsQuery } from "@/lib/queries/assets";
+import { productReleasesQuery, productsQuery, useEntitlements } from "@/lib/queries/commerce";
+
+export const Route = createFileRoute("/store/$slug")({
+  head: () => ({
+    meta: [
+      { title: "Product — AI Business Hub™ Store" },
+      { name: "description", content: "Product details, included assets, and version history." },
+      { property: "og:title", content: "Product — AI Business Hub™ Store" },
+      {
+        property: "og:description",
+        content: "Product details, included assets, and version history.",
+      },
+      { property: "og:type", content: "product" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: ProductDetailPage,
+});
+
+function Panel({ heading, children }: { heading: string; children: React.ReactNode }) {
+  return (
+    <section className="rounded-2xl border border-border bg-background p-6 shadow-soft">
+      <h2 className="font-display text-lg font-semibold text-ink">{heading}</h2>
+      <div className="mt-3 text-sm leading-relaxed text-muted-foreground">{children}</div>
+    </section>
+  );
+}
+
+function ProductDetailPage() {
+  const { slug } = Route.useParams();
+  const products = useQuery(productsQuery);
+  const releases = useQuery(productReleasesQuery(slug));
+  const assets = useQuery(assetsQuery);
+  const { userId } = useAuth();
+  const { slugs: owned, acquire } = useEntitlements();
+
+  if (products.isLoading)
+    return (
+      <PageShell>
+        <div className="container-page pt-32 pb-20">
+          <LoadingBlock label="Loading product" />
+        </div>
+      </PageShell>
+    );
+
+  if (products.error)
+    return (
+      <PageShell>
+        <div className="container-page pt-32 pb-20">
+          <ErrorState onRetry={() => void products.refetch()} />
+        </div>
+      </PageShell>
+    );
+
+  const product = (products.data ?? []).find((p) => p.slug === slug);
+  if (!product)
+    return (
+      <PageShell>
+        <div className="container-page pt-32 pb-20">
+          <EmptyState
+            title="Product not found"
+            description="That product is not in the catalogue."
+            action={
+              <Button asChild className="rounded-xl">
+                <Link to="/store">Back to the store</Link>
+              </Button>
+            }
+          />
+        </div>
+      </PageShell>
+    );
+
+  const pool = assets.data ?? [];
+  const included = product.assetIds
+    .map((id) => pool.find((a) => a.id === id))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const preview = included.slice(0, 3);
+  const isOwned = owned.includes(product.slug);
+  const relatedProducts = (products.data ?? [])
+    .filter((p) => p.slug !== product.slug && p.category === product.category)
+    .slice(0, 3);
+
+  const cta = isOwned
+    ? "In your library"
+    : product.accessType === "Free"
+      ? "Get it free"
+      : `Purchase · ${product.priceLabel}`;
+
+  return (
+    <PageShell>
+      <PageHeader eyebrow={product.category} title={product.title} description={product.summary}>
+        {isOwned ? (
+          <Button size="lg" asChild className="rounded-xl px-7">
+            <Link to="/my-library">Open in My Library</Link>
+          </Button>
+        ) : userId ? (
+          <Button
+            size="lg"
+            className="rounded-xl px-7"
+            disabled={acquire.isPending}
+            onClick={() =>
+              acquire.mutate(
+                {
+                  slug: product.slug,
+                  title: product.title,
+                  accessType: product.accessType,
+                  priceLabel: product.priceLabel,
+                  version: product.version,
+                },
+                {
+                  onSuccess: (r) => toast.success("Added to My Library", { description: r.message }),
+                  onError: (e) =>
+                    toast.error("Could not complete that", { description: (e as Error).message }),
+                },
+              )
+            }
+          >
+            {product.accessType === "Free" ? (
+              <Sparkles className="size-4" aria-hidden="true" />
+            ) : (
+              <Lock className="size-4" aria-hidden="true" />
+            )}
+            {acquire.isPending ? "Processing…" : cta}
+          </Button>
+        ) : (
+          <Button size="lg" asChild className="rounded-xl px-7">
+            <Link to="/register">
+              {product.accessType === "Free" ? "Create a free account" : `Get started · ${product.priceLabel}`}
+            </Link>
+          </Button>
+        )}
+        <Button size="lg" variant="outline" asChild className="rounded-xl px-7">
+          <Link to="/store">
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            All products
+          </Link>
+        </Button>
+      </PageHeader>
+
+      <div className="container-page grid gap-6 py-14 xl:grid-cols-[1.6fr_1fr] sm:py-20">
+        <div className="space-y-6">
+          <Panel heading="Overview">
+            <p>{product.overview}</p>
+          </Panel>
+
+          <Panel heading="What's included">
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {product.highlights.map((h) => (
+                <li key={h} className="flex items-start gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs text-muted-foreground">
+              {included.length} vault assets are unlocked with this product.
+            </p>
+          </Panel>
+
+          <Panel heading="Preview assets">
+            {preview.length === 0 ? (
+              <p>Asset previews are being prepared for this product.</p>
+            ) : (
+              <ul className="space-y-3">
+                {preview.map((a) => (
+                  <li
+                    key={a.id}
+                    className="rounded-xl border border-border p-4"
+                  >
+                    <span className="flex flex-wrap items-center gap-2 text-[0.7rem] text-muted-foreground">
+                      <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono">{a.id}</span>
+                      <span className="rounded-md bg-primary/10 px-1.5 py-0.5 font-medium text-primary">
+                        {a.type}
+                      </span>
+                      <StatusBadge status={a.status} />
+                    </span>
+                    <p className="mt-2 text-sm font-semibold text-ink">{a.title}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">{a.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Panel>
+
+          <section className="rounded-2xl border border-border bg-background p-6 shadow-soft">
+            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-ink">
+              <History className="size-4 text-primary" aria-hidden="true" />
+              Version history
+            </h2>
+            {releases.isLoading ? (
+              <p className="mt-3 text-sm text-muted-foreground">Loading release history…</p>
+            ) : (releases.data ?? []).length === 0 ? (
+              <p className="mt-3 text-sm text-muted-foreground">No releases recorded yet.</p>
+            ) : (
+              <ol className="mt-4 space-y-4 border-l border-border pl-5">
+                {(releases.data ?? []).map((r) => (
+                  <li key={r.version} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[1.6rem] top-1.5 size-2.5 rounded-full bg-primary"
+                    />
+                    <p className="text-sm font-semibold text-ink">
+                      v{r.version}{" "}
+                      <span className="font-normal text-muted-foreground">· {r.releasedOn}</span>
+                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">{r.notes}</p>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+
+          <section className="rounded-2xl border border-border bg-background p-6 shadow-soft">
+            <h2 className="font-display text-lg font-semibold text-ink">
+              Frequently asked questions
+            </h2>
+            {product.faqs.length === 0 ? (
+              <p className="mt-3 text-sm text-muted-foreground">
+                Questions about this product? Reach out from the contact page.
+              </p>
+            ) : (
+              <Accordion type="single" collapsible className="mt-2">
+                {product.faqs.map((f, i) => (
+                  <AccordionItem key={f.q} value={`faq-${i}`}>
+                    <AccordionTrigger className="text-left text-sm font-medium text-ink">
+                      {f.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-sm text-muted-foreground">
+                      {f.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            )}
+          </section>
+        </div>
+
+        <aside className="space-y-6">
+          <Panel heading="At a glance">
+            <dl className="space-y-3 text-sm">
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">Access</dt>
+                <dd className="font-medium text-ink">{product.accessType}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">Price</dt>
+                <dd className="font-medium text-ink">
+                  {product.accessType === "Free" ? "Free" : product.priceLabel}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">Current version</dt>
+                <dd className="font-medium text-ink">v{product.version}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">Included assets</dt>
+                <dd className="font-medium text-ink">{included.length}</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Checkout runs through the Hub commerce layer. A payment provider can be connected
+              without changing this page.
+            </p>
+          </Panel>
+
+          {relatedProducts.length > 0 && (
+            <div>
+              <h2 className="font-display text-lg font-semibold text-ink">Related products</h2>
+              <div className="mt-4 grid gap-5">
+                {relatedProducts.map((p) => (
+                  <ProductCard key={p.slug} product={p} owned={owned.includes(p.slug)} />
+                ))}
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+    </PageShell>
+  );
+}
