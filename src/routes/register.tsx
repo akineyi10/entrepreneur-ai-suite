@@ -44,7 +44,7 @@ function RegisterPage() {
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/dashboard`,
+            emailRedirectTo: `${window.location.origin}/welcome`,
             data: { full_name: fullName },
           },
         });
@@ -55,7 +55,7 @@ function RegisterPage() {
         }
         if (data.session) {
           toast.success("Workspace created", { description: "Opening your dashboard." });
-          void navigate({ to: "/dashboard" });
+          void navigate({ to: "/welcome" });
           return;
         }
         toast.success("Check your inbox", {
