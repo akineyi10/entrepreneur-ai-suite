@@ -105,6 +105,8 @@ function DashboardPage() {
     { label: "Downloads (demo)", value: "6", icon: Download },
   ];
 
+  const { profile } = useAuth();
+  const { unlockedCount, total: totalBadges } = useAchievementEngine();
   const onboarded = Boolean(profile?.onboarding_completed_at);
 
   return (
