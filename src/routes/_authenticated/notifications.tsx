@@ -79,12 +79,12 @@ function NotificationsPage() {
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{n.body}</p>
                   ) : null}
                   {n.link ? (
-                    <Link
-                      to={n.link}
+                    <a
+                      href={n.link}
                       className="mt-2 inline-flex rounded-md text-sm font-medium text-primary hover:underline"
                     >
                       Open
-                    </Link>
+                    </a>
                   ) : null}
                 </div>
                 <div className="flex items-center gap-2">
