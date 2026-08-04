@@ -1,7 +1,8 @@
 import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
-import { checkout, type AccessType } from "@/lib/commerce/payments";
+import { type AccessType } from "@/lib/commerce/payments";
+import { claimFreeProduct } from "@/utils/commerce.functions";
 
 export interface ProductFaq {
   q: string;
@@ -163,7 +164,11 @@ export function useEntitlements() {
     void queryClient.invalidateQueries({ queryKey: ["orders", userId] });
   };
 
-  /** Runs the active payment provider, then records the entitlement + order. */
+  /**
+   * Free products only. Entitlements and orders are never written from the
+   * browser — the server verifies the caller and that the product is free.
+   * Paid products go through Stripe checkout + the signed webhook.
+   */
   const acquire = useMutation({
     mutationFn: async (product: {
       slug: string;
@@ -173,42 +178,10 @@ export function useEntitlements() {
       version: string;
     }) => {
       if (!userId) throw new Error("Sign in to add products to your library.");
-      const result = await checkout({
-        productSlug: product.slug,
-        productTitle: product.title,
-        accessType: product.accessType,
-        priceLabel: product.priceLabel,
-      });
-
-      if (result.outcome === "redirect" && result.redirectUrl) {
-        window.location.assign(result.redirectUrl);
-        return result;
+      if (product.accessType !== "Free") {
+        throw new Error("This product requires checkout.");
       }
-
-      const { error: entError } = await supabase.from("entitlements").upsert(
-        {
-          user_id: userId,
-          product_slug: product.slug,
-          source: result.provider,
-          status: "active",
-          acquired_version: product.version,
-        },
-        { onConflict: "user_id,product_slug" },
-      );
-      if (entError) throw entError;
-
-      const { error: orderError } = await supabase.from("orders").insert({
-        user_id: userId,
-        product_slug: product.slug,
-        order_ref: result.orderRef,
-        amount_label: result.amountLabel,
-        status: product.accessType === "Free" ? "complimentary" : "paid",
-        provider: result.provider,
-        license_key: result.licenseKey,
-      });
-      if (orderError) throw orderError;
-
-      return result;
+      return await claimFreeProduct({ data: { productSlug: product.slug } });
     },
     onSuccess: invalidate,
   });
