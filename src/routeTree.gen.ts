@@ -18,9 +18,12 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FreeKitRouteImport } from './routes/free-kit'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as ProductsRouteImport } from './routes/products'
+import { Route as PromptPackRouteImport } from './routes/prompt-pack'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as VisionWorksheetRouteImport } from './routes/vision-worksheet'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticated/billing'
@@ -116,9 +119,19 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterRoute = NewsletterRouteImport.update({
+  id: '/newsletter',
+  path: '/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromptPackRoute = PromptPackRouteImport.update({
+  id: '/prompt-pack',
+  path: '/prompt-pack',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -129,6 +142,11 @@ const RegisterRoute = RegisterRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisionWorksheetRoute = VisionWorksheetRouteImport.update({
+  id: '/vision-worksheet',
+  path: '/vision-worksheet',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAchievementsRoute =
@@ -416,9 +434,12 @@ export interface FileRoutesByFullPath {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/newsletter': typeof NewsletterRoute
   '/products': typeof ProductsRoute
+  '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vision-worksheet': typeof VisionWorksheetRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/billing': typeof AuthenticatedBillingRoute
@@ -479,9 +500,12 @@ export interface FileRoutesByTo {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/newsletter': typeof NewsletterRoute
   '/products': typeof ProductsRoute
+  '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vision-worksheet': typeof VisionWorksheetRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/billing': typeof AuthenticatedBillingRoute
   '/copilot': typeof AuthenticatedCopilotRoute
@@ -542,9 +566,12 @@ export interface FileRoutesById {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/newsletter': typeof NewsletterRoute
   '/products': typeof ProductsRoute
+  '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vision-worksheet': typeof VisionWorksheetRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/billing': typeof AuthenticatedBillingRoute
@@ -607,9 +634,12 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/newsletter'
     | '/products'
+    | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/vision-worksheet'
     | '/achievements'
     | '/admin'
     | '/billing'
@@ -670,9 +700,12 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/newsletter'
     | '/products'
+    | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/vision-worksheet'
     | '/achievements'
     | '/billing'
     | '/copilot'
@@ -732,9 +765,12 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/newsletter'
     | '/products'
+    | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/vision-worksheet'
     | '/_authenticated/achievements'
     | '/_authenticated/admin'
     | '/_authenticated/billing'
@@ -797,9 +833,12 @@ export interface RootRouteChildren {
   FreeKitRoute: typeof FreeKitRoute
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
+  NewsletterRoute: typeof NewsletterRoute
   ProductsRoute: typeof ProductsRoute
+  PromptPackRoute: typeof PromptPackRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  VisionWorksheetRoute: typeof VisionWorksheetRoute
   CheckoutCancelledRoute: typeof CheckoutCancelledRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   StoreSlugRoute: typeof StoreSlugRoute
@@ -872,11 +911,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter': {
+      id: '/newsletter'
+      path: '/newsletter'
+      fullPath: '/newsletter'
+      preLoaderRoute: typeof NewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products': {
       id: '/products'
       path: '/products'
       fullPath: '/products'
       preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prompt-pack': {
+      id: '/prompt-pack'
+      path: '/prompt-pack'
+      fullPath: '/prompt-pack'
+      preLoaderRoute: typeof PromptPackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -891,6 +944,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vision-worksheet': {
+      id: '/vision-worksheet'
+      path: '/vision-worksheet'
+      fullPath: '/vision-worksheet'
+      preLoaderRoute: typeof VisionWorksheetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/achievements': {
@@ -1381,9 +1441,12 @@ const rootRouteChildren: RootRouteChildren = {
   FreeKitRoute: FreeKitRoute,
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
+  NewsletterRoute: NewsletterRoute,
   ProductsRoute: ProductsRoute,
+  PromptPackRoute: PromptPackRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  VisionWorksheetRoute: VisionWorksheetRoute,
   CheckoutCancelledRoute: CheckoutCancelledRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   StoreSlugRoute: StoreSlugRoute,
@@ -1393,13 +1456,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
