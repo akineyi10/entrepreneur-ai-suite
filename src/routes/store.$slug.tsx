@@ -115,8 +115,6 @@ function ProductDetailPage() {
       openCheckout({
         priceId: product.priceId as string,
         productSlug: product.slug,
-        ...(user?.email ? { customerEmail: user.email } : {}),
-        ...(userId ? { userId } : {}),
         returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}&product=${product.slug}`,
       });
       return;
