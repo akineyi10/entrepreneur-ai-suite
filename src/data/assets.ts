@@ -30,6 +30,8 @@ export interface Asset {
   related: string[];
   createdAt: string;
   updatedAt: string;
+  /** True when the premium body content is withheld (no entitlement). */
+  locked?: boolean;
 }
 
 export const ASSET_TYPES: AssetType[] = [
