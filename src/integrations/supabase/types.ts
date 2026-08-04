@@ -365,6 +365,39 @@ export type Database = {
           },
         ]
       }
+      feedback: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          message: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind?: string
+          message: string
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          message?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       notes: {
         Row: {
           body: string
@@ -388,6 +421,39 @@ export type Database = {
           id?: string
           title?: string
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          body: string
+          category: string
+          created_at: string
+          id: string
+          link: string | null
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        Insert: {
+          body?: string
+          category?: string
+          created_at?: string
+          id?: string
+          link?: string | null
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          category?: string
+          created_at?: string
+          id?: string
+          link?: string | null
+          read_at?: string | null
+          title?: string
           user_id?: string
         }
         Relationships: []
@@ -594,33 +660,72 @@ export type Database = {
           business_stage: string | null
           created_at: string
           email: string | null
+          experience_level: string | null
           full_name: string | null
           id: string
           industry: string | null
+          learning_pace: string
+          marketing_emails: boolean
+          notify_achievements: boolean
+          notify_milestones: boolean
+          notify_new_assets: boolean
+          notify_product_updates: boolean
+          notify_recommendations: boolean
+          onboarding_completed_at: string | null
           primary_goal: string | null
+          role_label: string | null
+          theme: string
+          time_zone: string | null
           updated_at: string
+          weekly_review_emails: boolean
         }
         Insert: {
           business_name?: string | null
           business_stage?: string | null
           created_at?: string
           email?: string | null
+          experience_level?: string | null
           full_name?: string | null
           id: string
           industry?: string | null
+          learning_pace?: string
+          marketing_emails?: boolean
+          notify_achievements?: boolean
+          notify_milestones?: boolean
+          notify_new_assets?: boolean
+          notify_product_updates?: boolean
+          notify_recommendations?: boolean
+          onboarding_completed_at?: string | null
           primary_goal?: string | null
+          role_label?: string | null
+          theme?: string
+          time_zone?: string | null
           updated_at?: string
+          weekly_review_emails?: boolean
         }
         Update: {
           business_name?: string | null
           business_stage?: string | null
           created_at?: string
           email?: string | null
+          experience_level?: string | null
           full_name?: string | null
           id?: string
           industry?: string | null
+          learning_pace?: string
+          marketing_emails?: boolean
+          notify_achievements?: boolean
+          notify_milestones?: boolean
+          notify_new_assets?: boolean
+          notify_product_updates?: boolean
+          notify_recommendations?: boolean
+          onboarding_completed_at?: string | null
           primary_goal?: string | null
+          role_label?: string | null
+          theme?: string
+          time_zone?: string | null
           updated_at?: string
+          weekly_review_emails?: boolean
         }
         Relationships: []
       }
@@ -748,6 +853,24 @@ export type Database = {
           },
         ]
       }
+      user_achievements: {
+        Row: {
+          achievement_id: string
+          earned_at: string
+          user_id: string
+        }
+        Insert: {
+          achievement_id: string
+          earned_at?: string
+          user_id: string
+        }
+        Update: {
+          achievement_id?: string
+          earned_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_goals: {
         Row: {
           goal_id: string
@@ -820,6 +943,48 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      weekly_reviews: {
+        Row: {
+          assets_completed: number
+          created_at: string
+          emailed_at: string | null
+          goals_achieved: number
+          health_score: number
+          id: string
+          next_step: string
+          systems_started: number
+          updated_at: string
+          user_id: string
+          week_start: string
+        }
+        Insert: {
+          assets_completed?: number
+          created_at?: string
+          emailed_at?: string | null
+          goals_achieved?: number
+          health_score?: number
+          id?: string
+          next_step?: string
+          systems_started?: number
+          updated_at?: string
+          user_id: string
+          week_start: string
+        }
+        Update: {
+          assets_completed?: number
+          created_at?: string
+          emailed_at?: string | null
+          goals_achieved?: number
+          health_score?: number
+          id?: string
+          next_step?: string
+          systems_started?: number
+          updated_at?: string
+          user_id?: string
+          week_start?: string
         }
         Relationships: []
       }

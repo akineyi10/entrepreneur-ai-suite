@@ -12,6 +12,19 @@ export interface Profile {
   industry: string | null;
   business_stage: string | null;
   primary_goal: string | null;
+  role_label: string | null;
+  experience_level: string | null;
+  time_zone: string | null;
+  theme: string;
+  learning_pace: string;
+  onboarding_completed_at: string | null;
+  marketing_emails: boolean;
+  weekly_review_emails: boolean;
+  notify_product_updates: boolean;
+  notify_new_assets: boolean;
+  notify_milestones: boolean;
+  notify_achievements: boolean;
+  notify_recommendations: boolean;
 }
 
 interface AuthValue {
@@ -71,7 +84,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     queryFn: async (): Promise<Profile | null> => {
       const { data, error } = await supabase
         .from("profiles")
-        .select("id,email,full_name,business_name,industry,business_stage,primary_goal")
+        .select(
+          "id,email,full_name,business_name,industry,business_stage,primary_goal,role_label,experience_level,time_zone,theme,learning_pace,onboarding_completed_at,marketing_emails,weekly_review_emails,notify_product_updates,notify_new_assets,notify_milestones,notify_achievements,notify_recommendations",
+        )
         .eq("id", userId!)
         .maybeSingle();
       if (error) throw error;
