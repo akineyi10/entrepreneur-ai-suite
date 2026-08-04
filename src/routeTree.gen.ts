@@ -19,6 +19,7 @@ import { Route as FreeKitRouteImport } from './routes/free-kit'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProductsRouteImport } from './routes/products'
+import { Route as PromptPackRouteImport } from './routes/prompt-pack'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
@@ -119,6 +120,11 @@ const LoginRoute = LoginRouteImport.update({
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PromptPackRoute = PromptPackRouteImport.update({
+  id: '/prompt-pack',
+  path: '/prompt-pack',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -417,6 +423,7 @@ export interface FileRoutesByFullPath {
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
+  '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
@@ -480,6 +487,7 @@ export interface FileRoutesByTo {
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
+  '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
@@ -543,6 +551,7 @@ export interface FileRoutesById {
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/products': typeof ProductsRoute
+  '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
@@ -608,6 +617,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/login'
     | '/products'
+    | '/prompt-pack'
     | '/register'
     | '/reset-password'
     | '/achievements'
@@ -671,6 +681,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/login'
     | '/products'
+    | '/prompt-pack'
     | '/register'
     | '/reset-password'
     | '/achievements'
@@ -733,6 +744,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/login'
     | '/products'
+    | '/prompt-pack'
     | '/register'
     | '/reset-password'
     | '/_authenticated/achievements'
@@ -798,6 +810,7 @@ export interface RootRouteChildren {
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
   ProductsRoute: typeof ProductsRoute
+  PromptPackRoute: typeof PromptPackRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   CheckoutCancelledRoute: typeof CheckoutCancelledRoute
@@ -877,6 +890,13 @@ declare module '@tanstack/react-router' {
       path: '/products'
       fullPath: '/products'
       preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prompt-pack': {
+      id: '/prompt-pack'
+      path: '/prompt-pack'
+      fullPath: '/prompt-pack'
+      preLoaderRoute: typeof PromptPackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -1382,6 +1402,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
   ProductsRoute: ProductsRoute,
+  PromptPackRoute: PromptPackRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   CheckoutCancelledRoute: CheckoutCancelledRoute,
