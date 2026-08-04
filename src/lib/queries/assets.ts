@@ -15,17 +15,22 @@ type AssetRow = {
   purpose: string;
   why_it_matters: string;
   when_to_use: string;
-  steps: string[];
-  ai_prompt: string;
-  example: string;
-  mistakes: string[];
+  steps?: string[] | null;
+  ai_prompt?: string | null;
+  example?: string | null;
+  mistakes?: string[] | null;
   related: string[];
   created_at: string;
   updated_at: string;
 };
 
+/**
+ * Premium body content (steps, ai_prompt, example, mistakes) is not readable
+ * from the browser — it is served by the entitlement-checked
+ * `get_asset_content` database function.
+ */
 const SELECT =
-  "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,steps,ai_prompt,example,mistakes,related,created_at,updated_at";
+  "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,related,created_at,updated_at";
 
 export function toAsset(row: AssetRow): Asset {
   return {
@@ -42,8 +47,8 @@ export function toAsset(row: AssetRow): Asset {
     whyItMatters: row.why_it_matters,
     whenToUse: row.when_to_use,
     steps: row.steps ?? [],
-    aiPrompt: row.ai_prompt,
-    example: row.example,
+    aiPrompt: row.ai_prompt ?? "",
+    example: row.example ?? "",
     mistakes: row.mistakes ?? [],
     related: row.related ?? [],
     createdAt: row.created_at.slice(0, 10),
@@ -72,7 +77,21 @@ export function assetQuery(assetId: string) {
         .eq("id", assetId)
         .maybeSingle();
       if (error) throw error;
-      return data ? toAsset(data as AssetRow) : null;
+      if (!data) return null;
+      const asset = toAsset(data as AssetRow);
+
+      const { data: content } = await supabase.rpc("get_asset_content", {
+        _asset_id: assetId,
+      });
+      const body = Array.isArray(content) ? content[0] : null;
+      if (!body) return { ...asset, locked: true };
+      return {
+        ...asset,
+        steps: body.steps ?? [],
+        aiPrompt: body.ai_prompt ?? "",
+        example: body.example ?? "",
+        mistakes: body.mistakes ?? [],
+      };
     },
   });
 }

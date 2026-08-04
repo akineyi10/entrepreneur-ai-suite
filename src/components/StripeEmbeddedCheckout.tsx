@@ -5,16 +5,12 @@ import { createCheckoutSession } from "@/utils/payments.functions";
 interface StripeEmbeddedCheckoutProps {
   priceId: string;
   productSlug: string;
-  customerEmail?: string | undefined;
-  userId?: string | undefined;
   returnUrl?: string | undefined;
 }
 
 export function StripeEmbeddedCheckout({
   priceId,
   productSlug,
-  customerEmail,
-  userId,
   returnUrl,
 }: StripeEmbeddedCheckoutProps) {
   const fetchClientSecret = async (): Promise<string> => {
@@ -22,8 +18,6 @@ export function StripeEmbeddedCheckout({
       data: {
         priceId,
         productSlug,
-        customerEmail,
-        userId,
         returnUrl: returnUrl || window.location.href,
         environment: getStripeEnvironment(),
       },

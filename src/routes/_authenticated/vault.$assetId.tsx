@@ -133,6 +133,18 @@ function AssetDetailPage() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="space-y-6">
+          {asset.locked && (
+            <section className="rounded-2xl border border-primary/30 bg-primary/5 p-6">
+              <h2 className="text-lg font-semibold text-ink">Premium content locked</h2>
+              <p className="mt-2 text-sm text-muted-foreground">
+                The step-by-step instructions, AI companion prompt, example, and common mistakes
+                for this asset are included with the product that contains it.
+              </p>
+              <Button asChild className="mt-4 rounded-xl">
+                <Link to="/store">Browse products</Link>
+              </Button>
+            </section>
+          )}
           <Block heading="Purpose">
             <p>{asset.purpose}</p>
           </Block>

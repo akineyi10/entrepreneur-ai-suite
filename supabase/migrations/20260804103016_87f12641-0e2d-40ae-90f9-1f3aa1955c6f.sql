@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.get_asset_content(text) FROM anon;
