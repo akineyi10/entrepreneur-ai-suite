@@ -18,6 +18,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FreeKitRouteImport } from './routes/free-kit'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PromptPackRouteImport } from './routes/prompt-pack'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -116,6 +117,11 @@ const LibraryRoute = LibraryRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsletterRoute = NewsletterRouteImport.update({
+  id: '/newsletter',
+  path: '/newsletter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductsRoute = ProductsRouteImport.update({
@@ -428,6 +434,7 @@ export interface FileRoutesByFullPath {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/newsletter': typeof NewsletterRoute
   '/products': typeof ProductsRoute
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
@@ -493,6 +500,7 @@ export interface FileRoutesByTo {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/newsletter': typeof NewsletterRoute
   '/products': typeof ProductsRoute
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
@@ -558,6 +566,7 @@ export interface FileRoutesById {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/newsletter': typeof NewsletterRoute
   '/products': typeof ProductsRoute
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
@@ -625,6 +634,7 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/newsletter'
     | '/products'
     | '/prompt-pack'
     | '/register'
@@ -690,6 +700,7 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/newsletter'
     | '/products'
     | '/prompt-pack'
     | '/register'
@@ -754,6 +765,7 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/newsletter'
     | '/products'
     | '/prompt-pack'
     | '/register'
@@ -821,6 +833,7 @@ export interface RootRouteChildren {
   FreeKitRoute: typeof FreeKitRoute
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
+  NewsletterRoute: typeof NewsletterRoute
   ProductsRoute: typeof ProductsRoute
   PromptPackRoute: typeof PromptPackRoute
   RegisterRoute: typeof RegisterRoute
@@ -896,6 +909,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newsletter': {
+      id: '/newsletter'
+      path: '/newsletter'
+      fullPath: '/newsletter'
+      preLoaderRoute: typeof NewsletterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/products': {
@@ -1421,6 +1441,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreeKitRoute: FreeKitRoute,
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
+  NewsletterRoute: NewsletterRoute,
   ProductsRoute: ProductsRoute,
   PromptPackRoute: PromptPackRoute,
   RegisterRoute: RegisterRoute,
