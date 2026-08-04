@@ -22,6 +22,7 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PromptPackRouteImport } from './routes/prompt-pack'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as VisionWorksheetRouteImport } from './routes/vision-worksheet'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticated/billing'
@@ -135,6 +136,11 @@ const RegisterRoute = RegisterRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisionWorksheetRoute = VisionWorksheetRouteImport.update({
+  id: '/vision-worksheet',
+  path: '/vision-worksheet',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAchievementsRoute =
@@ -426,6 +432,7 @@ export interface FileRoutesByFullPath {
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vision-worksheet': typeof VisionWorksheetRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/billing': typeof AuthenticatedBillingRoute
@@ -490,6 +497,7 @@ export interface FileRoutesByTo {
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vision-worksheet': typeof VisionWorksheetRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/billing': typeof AuthenticatedBillingRoute
   '/copilot': typeof AuthenticatedCopilotRoute
@@ -554,6 +562,7 @@ export interface FileRoutesById {
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/vision-worksheet': typeof VisionWorksheetRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/billing': typeof AuthenticatedBillingRoute
@@ -620,6 +629,7 @@ export interface FileRouteTypes {
     | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/vision-worksheet'
     | '/achievements'
     | '/admin'
     | '/billing'
@@ -684,6 +694,7 @@ export interface FileRouteTypes {
     | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/vision-worksheet'
     | '/achievements'
     | '/billing'
     | '/copilot'
@@ -747,6 +758,7 @@ export interface FileRouteTypes {
     | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/vision-worksheet'
     | '/_authenticated/achievements'
     | '/_authenticated/admin'
     | '/_authenticated/billing'
@@ -813,6 +825,7 @@ export interface RootRouteChildren {
   PromptPackRoute: typeof PromptPackRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  VisionWorksheetRoute: typeof VisionWorksheetRoute
   CheckoutCancelledRoute: typeof CheckoutCancelledRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   StoreSlugRoute: typeof StoreSlugRoute
@@ -911,6 +924,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vision-worksheet': {
+      id: '/vision-worksheet'
+      path: '/vision-worksheet'
+      fullPath: '/vision-worksheet'
+      preLoaderRoute: typeof VisionWorksheetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/achievements': {
@@ -1405,6 +1425,7 @@ const rootRouteChildren: RootRouteChildren = {
   PromptPackRoute: PromptPackRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  VisionWorksheetRoute: VisionWorksheetRoute,
   CheckoutCancelledRoute: CheckoutCancelledRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   StoreSlugRoute: StoreSlugRoute,
