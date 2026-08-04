@@ -89,6 +89,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
+      { property: "og:title", content: "AI Business Hub™ — Build a Smarter Business with AI" },
+      { name: "twitter:title", content: "AI Business Hub™ — Build a Smarter Business with AI" },
+      { property: "og:description", content: "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs." },
+      { name: "twitter:description", content: "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/edaa8b9c-8aa3-4cde-ad84-049904d45976/id-preview-8d8659bd--fbc9cb7c-d5e4-417c-8106-6aa99be3b742.lovable.app-1785765236685.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/edaa8b9c-8aa3-4cde-ad84-049904d45976/id-preview-8d8659bd--fbc9cb7c-d5e4-417c-8106-6aa99be3b742.lovable.app-1785765236685.png" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
