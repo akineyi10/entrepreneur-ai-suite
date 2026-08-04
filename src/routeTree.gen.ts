@@ -37,6 +37,7 @@ import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedPromptBuilderRouteImport } from './routes/_authenticated/prompt-builder'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
 import { Route as AuthenticatedUpdatesRouteImport } from './routes/_authenticated/updates'
+import { Route as AuthenticatedWeeklyReviewRouteImport } from './routes/_authenticated/weekly-review'
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as CheckoutCancelledRouteImport } from './routes/checkout.cancelled'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
@@ -211,6 +212,12 @@ const AuthenticatedUpdatesRoute = AuthenticatedUpdatesRouteImport.update({
   path: '/updates',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedWeeklyReviewRoute =
+  AuthenticatedWeeklyReviewRouteImport.update({
+    id: '/weekly-review',
+    path: '/weekly-review',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedWelcomeRoute = AuthenticatedWelcomeRouteImport.update({
   id: '/welcome',
   path: '/welcome',
@@ -415,6 +422,7 @@ export interface FileRoutesByFullPath {
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/search': typeof AuthenticatedSearchRoute
   '/updates': typeof AuthenticatedUpdatesRoute
+  '/weekly-review': typeof AuthenticatedWeeklyReviewRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -474,6 +482,7 @@ export interface FileRoutesByTo {
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/search': typeof AuthenticatedSearchRoute
   '/updates': typeof AuthenticatedUpdatesRoute
+  '/weekly-review': typeof AuthenticatedWeeklyReviewRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -535,6 +544,7 @@ export interface FileRoutesById {
   '/_authenticated/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
   '/_authenticated/updates': typeof AuthenticatedUpdatesRoute
+  '/_authenticated/weekly-review': typeof AuthenticatedWeeklyReviewRoute
   '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -597,6 +607,7 @@ export interface FileRouteTypes {
     | '/prompt-builder'
     | '/search'
     | '/updates'
+    | '/weekly-review'
     | '/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
@@ -656,6 +667,7 @@ export interface FileRouteTypes {
     | '/prompt-builder'
     | '/search'
     | '/updates'
+    | '/weekly-review'
     | '/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
@@ -716,6 +728,7 @@ export interface FileRouteTypes {
     | '/_authenticated/prompt-builder'
     | '/_authenticated/search'
     | '/_authenticated/updates'
+    | '/_authenticated/weekly-review'
     | '/_authenticated/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
@@ -965,6 +978,13 @@ declare module '@tanstack/react-router' {
       path: '/updates'
       fullPath: '/updates'
       preLoaderRoute: typeof AuthenticatedUpdatesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/weekly-review': {
+      id: '/_authenticated/weekly-review'
+      path: '/weekly-review'
+      fullPath: '/weekly-review'
+      preLoaderRoute: typeof AuthenticatedWeeklyReviewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/welcome': {
@@ -1270,6 +1290,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedPromptBuilderRoute: typeof AuthenticatedPromptBuilderRoute
   AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
   AuthenticatedUpdatesRoute: typeof AuthenticatedUpdatesRoute
+  AuthenticatedWeeklyReviewRoute: typeof AuthenticatedWeeklyReviewRoute
   AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
@@ -1295,6 +1316,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedPromptBuilderRoute: AuthenticatedPromptBuilderRoute,
   AuthenticatedSearchRoute: AuthenticatedSearchRoute,
   AuthenticatedUpdatesRoute: AuthenticatedUpdatesRoute,
+  AuthenticatedWeeklyReviewRoute: AuthenticatedWeeklyReviewRoute,
   AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
