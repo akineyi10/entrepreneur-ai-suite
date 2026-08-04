@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/use-auth";
 import { useSignOut } from "@/hooks/use-sign-out";
+import { NotificationBell } from "@/components/success/NotificationBell";
 import { AppNav } from "./AppSidebar";
 
 export function AppShell({
@@ -90,6 +91,7 @@ export function AppShell({
                 <h1 className="truncate text-lg font-semibold text-ink">{title}</h1>
                 <p className="truncate text-sm text-muted-foreground">{description}</p>
               </div>
+              <NotificationBell />
               {actions}
             </div>
           </header>

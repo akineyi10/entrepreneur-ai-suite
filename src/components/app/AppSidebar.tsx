@@ -26,6 +26,11 @@ import {
   Search,
   Rocket,
   CreditCard,
+  CalendarCheck,
+  Trophy,
+  Bell,
+  Sparkle,
+  LifeBuoy,
 } from "lucide-react";
 
 export interface NavItem {
@@ -37,6 +42,9 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { title: "Overview", to: "/dashboard", icon: LayoutDashboard },
+  { title: "7-Day Journey", to: "/journey", icon: CalendarCheck },
+  { title: "Achievements", to: "/achievements", icon: Trophy },
+  { title: "Weekly review", to: "/weekly-review", icon: PieChart },
   { title: "Search", to: "/search", icon: Search },
   { title: "AI Copilot", to: "/copilot", icon: Sparkles },
   { title: "Prompt Builder", to: "/prompt-builder", icon: Wand2 },
@@ -57,6 +65,10 @@ export const navItems: NavItem[] = [
   { title: "Downloads", to: "/downloads", icon: Download },
   { title: "Orders & licenses", to: "/orders", icon: Receipt },
   { title: "Billing", to: "/billing", icon: CreditCard },
+  { title: "Product updates", to: "/updates", icon: Sparkle },
+  { title: "Notifications", to: "/notifications", icon: Bell },
+  { title: "Success Center", to: "/help", icon: LifeBuoy },
+  { title: "Preferences", to: "/settings/profile", icon: UserCog },
   { title: "AI settings", to: "/settings/ai", icon: Settings2 },
   { title: "Getting started", to: "/welcome", icon: Rocket },
   { title: "Account", to: "/dashboard", search: { view: "account" }, icon: UserCog },

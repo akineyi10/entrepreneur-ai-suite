@@ -22,6 +22,9 @@ import { BusinessSnapshot } from "@/components/workspace/BusinessSnapshot";
 import { HealthScore } from "@/components/workspace/HealthScore";
 import { NotesPanel } from "@/components/workspace/NotesPanel";
 import { ProgressTracking } from "@/components/workspace/ProgressTracking";
+import { TodaysFocus } from "@/components/workspace/TodaysFocus";
+import { useAuth } from "@/hooks/use-auth";
+import { useAchievementEngine } from "@/lib/success/use-achievement-engine";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { assetCounts, assets } from "@/data/assets";
@@ -102,6 +105,10 @@ function DashboardPage() {
     { label: "Downloads (demo)", value: "6", icon: Download },
   ];
 
+  const { profile } = useAuth();
+  const { unlockedCount, total: totalBadges } = useAchievementEngine();
+  const onboarded = Boolean(profile?.onboarding_completed_at);
+
   return (
     <AppShell
       title="Welcome back, founder"
@@ -112,10 +119,48 @@ function DashboardPage() {
         </Button>
       }
     >
-      <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
-        <span className="size-1.5 rounded-full bg-sky" aria-hidden="true" />
-        Demo data — nothing here is connected to a live account
-      </p>
+      {onboarded ? null : (
+        <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-brand-soft/60 p-5 shadow-soft">
+          <div>
+            <h2 className="font-display text-base font-semibold text-ink">
+              Personalise your workspace
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Three quick questions and we'll sequence your roadmap, journey and recommendations.
+            </p>
+          </div>
+          <Button asChild className="rounded-xl">
+            <Link to="/onboarding">
+              Start onboarding
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        </section>
+      )}
+
+      <div className="mb-8">
+        <TodaysFocus />
+      </div>
+
+      <section
+        aria-labelledby="badges-heading"
+        className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-background p-5 shadow-soft"
+      >
+        <div>
+          <h2 id="badges-heading" className="font-display text-base font-semibold text-ink">
+            Achievements
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {unlockedCount} of {totalBadges} badges earned so far.
+          </p>
+        </div>
+        <Button asChild variant="outline" className="rounded-xl">
+          <Link to="/achievements">
+            View achievements
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </Button>
+      </section>
 
       <section aria-labelledby="stats-heading">
         <h2 id="stats-heading" className="sr-only">
