@@ -35,6 +35,7 @@ import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedPromptBuilderRouteImport } from './routes/_authenticated/prompt-builder'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
+import { Route as AuthenticatedUpdatesRouteImport } from './routes/_authenticated/updates'
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as CheckoutCancelledRouteImport } from './routes/checkout.cancelled'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
@@ -196,6 +197,11 @@ const AuthenticatedPromptBuilderRoute =
 const AuthenticatedSearchRoute = AuthenticatedSearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedUpdatesRoute = AuthenticatedUpdatesRouteImport.update({
+  id: '/updates',
+  path: '/updates',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedWelcomeRoute = AuthenticatedWelcomeRouteImport.update({
@@ -400,6 +406,7 @@ export interface FileRoutesByFullPath {
   '/orders': typeof AuthenticatedOrdersRoute
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/search': typeof AuthenticatedSearchRoute
+  '/updates': typeof AuthenticatedUpdatesRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -457,6 +464,7 @@ export interface FileRoutesByTo {
   '/orders': typeof AuthenticatedOrdersRoute
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/search': typeof AuthenticatedSearchRoute
+  '/updates': typeof AuthenticatedUpdatesRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -516,6 +524,7 @@ export interface FileRoutesById {
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
+  '/_authenticated/updates': typeof AuthenticatedUpdatesRoute
   '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
@@ -576,6 +585,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/prompt-builder'
     | '/search'
+    | '/updates'
     | '/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
@@ -633,6 +643,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/prompt-builder'
     | '/search'
+    | '/updates'
     | '/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
@@ -691,6 +702,7 @@ export interface FileRouteTypes {
     | '/_authenticated/orders'
     | '/_authenticated/prompt-builder'
     | '/_authenticated/search'
+    | '/_authenticated/updates'
     | '/_authenticated/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
@@ -926,6 +938,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof AuthenticatedSearchRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/updates': {
+      id: '/_authenticated/updates'
+      path: '/updates'
+      fullPath: '/updates'
+      preLoaderRoute: typeof AuthenticatedUpdatesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/welcome': {
@@ -1229,6 +1248,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedPromptBuilderRoute: typeof AuthenticatedPromptBuilderRoute
   AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
+  AuthenticatedUpdatesRoute: typeof AuthenticatedUpdatesRoute
   AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
@@ -1252,6 +1272,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedPromptBuilderRoute: AuthenticatedPromptBuilderRoute,
   AuthenticatedSearchRoute: AuthenticatedSearchRoute,
+  AuthenticatedUpdatesRoute: AuthenticatedUpdatesRoute,
   AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
