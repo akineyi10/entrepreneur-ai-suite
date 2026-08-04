@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 
 type CheckoutSessionResult = { clientSecret: string } | { error: string };
@@ -37,12 +38,11 @@ async function resolveOrCreateCustomer(
 }
 
 export const createCheckoutSession = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator(
     (data: {
       priceId: string;
       productSlug: string;
-      customerEmail?: string | undefined;
-      userId?: string | undefined;
       returnUrl: string;
       environment: StripeEnv;
     }) => {
@@ -51,8 +51,12 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       return data;
     },
   )
-  .handler(async ({ data }): Promise<CheckoutSessionResult> => {
+  .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
+      // Identity always comes from the verified session, never from the client.
+      const userId = context.userId;
+      const customerEmail =
+        typeof context.claims["email"] === "string" ? context.claims["email"] : undefined;
       const stripe = createStripeClient(data.environment);
 
       const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
@@ -60,13 +64,10 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       const stripePrice = prices.data[0];
       if (!stripePrice) throw new Error("Price not found");
 
-      const customerId =
-        data.customerEmail || data.userId
-          ? await resolveOrCreateCustomer(stripe, {
-              email: data.customerEmail,
-              userId: data.userId,
-            })
-          : undefined;
+      const customerId = await resolveOrCreateCustomer(stripe, {
+        email: customerEmail,
+        userId,
+      });
 
       const productId =
         typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id;
@@ -81,7 +82,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         payment_intent_data: { description: product.name },
         managed_payments: { enabled: true },
         metadata: {
-          ...(data.userId && { userId: data.userId }),
+          userId,
           productSlug: data.productSlug,
           priceId: data.priceId,
           managed_payments: "true",
