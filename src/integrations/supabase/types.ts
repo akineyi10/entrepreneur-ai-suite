@@ -828,6 +828,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_asset_content: {
+        Args: { _asset_id: string }
+        Returns: {
+          ai_prompt: string
+          example: string
+          mistakes: string[]
+          steps: string[]
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
