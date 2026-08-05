@@ -7,6 +7,8 @@ import { EmptyState, LoadingBlock } from "@/components/state/DataStates";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { StatusBadge } from "@/components/vault/StatusBadge";
+import { Highlight } from "@/components/vault/Highlight";
+import { assetMetaLine, readingTime } from "@/lib/content/asset-experience";
 import { assetsQuery } from "@/lib/queries/assets";
 import { productsQuery } from "@/lib/queries/commerce";
 import { systemsQuery } from "@/lib/queries/systems";
@@ -30,22 +32,23 @@ export const Route = createFileRoute("/_authenticated/search")({
 const KINDS = ["All", "Assets", "Products", "Business systems"] as const;
 type Kind = (typeof KINDS)[number];
 
-function hitLink(hit: SearchHit) {
+function hitLink(hit: SearchHit, query: string) {
+  const label = <Highlight text={hit.title} query={query} />;
   if (hit.kind === "asset")
     return (
       <Link to="/vault/$assetId" params={{ assetId: hit.id }} className="hover:underline">
-        {hit.title}
+        {label}
       </Link>
     );
   if (hit.kind === "product")
     return (
       <Link to="/store/$slug" params={{ slug: hit.id }} className="hover:underline">
-        {hit.title}
+        {label}
       </Link>
     );
   return (
     <Link to="/business-systems" className="hover:underline">
-      {hit.title}
+      {label}
     </Link>
   );
 }
@@ -78,6 +81,11 @@ function SearchPage() {
     const wanted = kind === "Assets" ? "asset" : kind === "Products" ? "product" : "system";
     return all.filter((h) => h.kind === wanted);
   }, [q, kind, category, pool, systems.data, products.data]);
+
+  const suggestions = useMemo(
+    () => [...new Set(pool.flatMap((a) => a.tags))].slice(0, 12),
+    [pool],
+  );
 
   const assetById = useMemo(() => new Map(pool.map((a) => [a.id, a])), [pool]);
   const grouped = useMemo(() => {
@@ -169,10 +177,32 @@ function SearchPage() {
             description="Type a keyword to search assets, products, business systems and categories at once."
           />
         ) : hits.length === 0 ? (
-          <EmptyState
-            title="No matches"
-            description="Try a broader keyword, switch the result type back to All, or clear the category filter."
-          />
+          <div className="space-y-4">
+            <EmptyState
+              title="No matches"
+              description="Try a broader keyword, switch the result type back to All, or clear the category filter."
+            />
+            {suggestions.length > 0 && (
+              <div className="rounded-2xl border border-border bg-background p-5 shadow-soft">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  Popular searches
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {suggestions.map((tag) => (
+                    <li key={tag}>
+                      <button
+                        type="button"
+                        onClick={() => setQ(tag)}
+                        className="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:border-primary/40 hover:text-ink"
+                      >
+                        {tag}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
         ) : (
           <div className="space-y-6" aria-live="polite">
             <p className="text-sm text-muted-foreground">
@@ -199,8 +229,15 @@ function SearchPage() {
                           {asset && <StatusBadge status={asset.status} />}
                           {asset && <span>{asset.category}</span>}
                         </div>
-                        <p className="mt-2 text-sm font-semibold text-ink">{hitLink(hit)}</p>
-                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{hit.subtitle}</p>
+                        <p className="mt-2 text-sm font-semibold text-ink">{hitLink(hit, q)}</p>
+                        <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                          <Highlight text={hit.subtitle} query={q} />
+                        </p>
+                        {asset && (
+                          <p className="mt-2 text-[0.7rem] text-muted-foreground">
+                            {assetMetaLine(asset)} · {readingTime(asset)}
+                          </p>
+                        )}
                       </li>
                     );
                   })}
