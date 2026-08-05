@@ -4,7 +4,7 @@ import { AppShell } from "@/components/app/AppShell";
 import { EmptyState } from "@/components/state/DataStates";
 import { Button } from "@/components/ui/button";
 import { LevelBadge, ProgressBar } from "@/components/academy/AcademyPrimitives";
-import { courseById, formatDuration, pathsForCourse } from "@/data/academy";
+import { courseById, formatDuration, pathsForCourse, type Course } from "@/data/academy";
 import { useAcademy } from "@/lib/academy/progress";
 
 export const Route = createFileRoute("/_authenticated/academy/courses/$courseId")({
@@ -59,7 +59,7 @@ function CourseNotFound() {
 }
 
 function CourseDetail() {
-  const { course } = Route.useLoaderData();
+  const { course } = Route.useLoaderData() as { course: Course };
   const { enroll, progressFor, state } = useAcademy();
   const progress = progressFor(course);
   const enrolled = state.enrolled.includes(course.id);
