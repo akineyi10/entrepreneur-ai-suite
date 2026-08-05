@@ -1,9 +1,21 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarClock } from "lucide-react";
+import { toast } from "sonner";
 import { ErrorState, LoadingBlock } from "@/components/state/DataStates";
 import { MetricCard, Panel, RankedList } from "@/components/admin/OpsPrimitives";
 import { assetStatusBreakdownQuery, publishingActivityQuery } from "@/lib/queries/admin";
+import { assetsQuery } from "@/lib/queries/assets";
+import { StatusBadge } from "@/components/vault/StatusBadge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ASSET_STATUSES, type AssetStatus } from "@/data/assets";
+import {
+  useRecordAssetVersion,
+  useSetAssetOwnership,
+  useSetAssetStatus,
+} from "@/lib/queries/asset-admin";
 
 export const Route = createFileRoute("/_authenticated/admin/publishing")({
   component: PublishingOps,
@@ -18,6 +30,40 @@ const SCHEDULE = [
 function PublishingOps() {
   const breakdown = useQuery(assetStatusBreakdownQuery);
   const activity = useQuery(publishingActivityQuery);
+  const assets = useQuery(assetsQuery);
+  const setStatus = useSetAssetStatus();
+  const setOwnership = useSetAssetOwnership();
+  const recordVersion = useRecordAssetVersion();
+  const [reviewer, setReviewer] = useState("");
+
+  const queue = useMemo(
+    () =>
+      (assets.data ?? [])
+        .filter((a) => a.status === "Draft" || a.status === "In Review" || a.status === "Approved")
+        .sort((a, b) => ASSET_STATUSES.indexOf(b.status) - ASSET_STATUSES.indexOf(a.status))
+        .slice(0, 15),
+    [assets.data],
+  );
+
+  const advance = (id: string, next: AssetStatus, version: string, author: string) => {
+    setStatus.mutate(
+      { id, status: next },
+      {
+        onSuccess: () => {
+          toast.success(`${id} → ${next}`);
+          if (next === "Published") {
+            recordVersion.mutate({
+              assetId: id,
+              version,
+              changeSummary: `Published ${id} at v${version}`,
+              author,
+            });
+          }
+        },
+        onError: (e) => toast.error("Update failed", { description: (e as Error).message }),
+      },
+    );
+  };
 
   if (breakdown.isLoading) return <LoadingBlock label="Loading publishing operations" />;
   if (breakdown.error) return <ErrorState onRetry={() => void breakdown.refetch()} />;
@@ -75,6 +121,102 @@ function PublishingOps() {
           </ul>
         </Panel>
       </div>
+
+      <Panel
+        title="Publish queue"
+        description="Draft → In Review → Approved → Published. Assign a reviewer, then advance the state."
+        source="live"
+      >
+        <div className="mb-4 max-w-xs">
+          <Input
+            value={reviewer}
+            onChange={(e) => setReviewer(e.target.value)}
+            placeholder="Reviewer name to assign"
+            aria-label="Reviewer name to assign"
+            className="rounded-xl"
+          />
+        </div>
+        {assets.isLoading ? (
+          <LoadingBlock label="Loading publish queue" />
+        ) : queue.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Nothing waiting — every asset is published.</p>
+        ) : (
+          <ul className="space-y-2">
+            {queue.map((asset) => {
+              const next: AssetStatus =
+                asset.status === "Draft"
+                  ? "In Review"
+                  : asset.status === "In Review"
+                    ? "Approved"
+                    : "Published";
+              return (
+                <li
+                  key={asset.id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-3"
+                >
+                  <div className="min-w-0">
+                    <Link
+                      to="/vault/$assetId"
+                      params={{ assetId: asset.id }}
+                      className="text-sm font-medium text-primary hover:underline"
+                    >
+                      {asset.id} · {asset.title}
+                    </Link>
+                    <p className="text-xs text-muted-foreground">
+                      v{asset.version} · Author {asset.author ?? "Unassigned"} · Reviewer{" "}
+                      {asset.reviewer ?? "Unassigned"}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <StatusBadge status={asset.status} />
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="rounded-lg"
+                      disabled={!reviewer.trim() || setOwnership.isPending}
+                      onClick={() =>
+                        setOwnership.mutate(
+                          { id: asset.id, reviewer: reviewer.trim() },
+                          {
+                            onSuccess: () => toast.success(`Reviewer set for ${asset.id}`),
+                            onError: (e) =>
+                              toast.error("Update failed", { description: (e as Error).message }),
+                          },
+                        )
+                      }
+                    >
+                      Assign reviewer
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="rounded-lg"
+                      disabled={setStatus.isPending}
+                      onClick={() =>
+                        advance(asset.id, next, asset.version, asset.author ?? "Content team")
+                      }
+                    >
+                      Move to {next}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="rounded-lg"
+                      onClick={() =>
+                        setStatus.mutate(
+                          { id: asset.id, status: "Archived" },
+                          { onSuccess: () => toast.success(`${asset.id} archived`) },
+                        )
+                      }
+                    >
+                      Archive
+                    </Button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 }
