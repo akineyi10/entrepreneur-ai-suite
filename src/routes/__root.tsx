@@ -109,6 +109,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "AI Business Hub",
+              url: "https://www.aibusinesshubcom.com",
+              description:
+                "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs.",
+            },
+            {
+              "@type": "WebSite",
+              name: "AI Business Hub",
+              url: "https://www.aibusinesshubcom.com",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: {
+                  "@type": "EntryPoint",
+                  urlTemplate: "https://www.aibusinesshubcom.com/store?q={search_term_string}",
+                },
+                "query-input": "required name=search_term_string",
+              },
+            },
+          ],
+        }),
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,

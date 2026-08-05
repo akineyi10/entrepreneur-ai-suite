@@ -1,0 +1,81 @@
+import { createFileRoute } from "@tanstack/react-router";
+import type {} from "@tanstack/react-start";
+import { createClient } from "@supabase/supabase-js";
+
+const BASE_URL = "https://www.aibusinesshubcom.com";
+
+interface SitemapEntry {
+  path: string;
+  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
+  priority?: string;
+}
+
+const STATIC_ENTRIES: SitemapEntry[] = [
+  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/store", changefreq: "weekly", priority: "0.9" },
+  { path: "/products", changefreq: "weekly", priority: "0.8" },
+  { path: "/library", changefreq: "weekly", priority: "0.8" },
+  { path: "/business-systems", changefreq: "weekly", priority: "0.8" },
+  { path: "/free-kit", changefreq: "monthly", priority: "0.7" },
+  { path: "/prompt-pack", changefreq: "monthly", priority: "0.7" },
+  { path: "/vision-worksheet", changefreq: "monthly", priority: "0.7" },
+  { path: "/newsletter", changefreq: "monthly", priority: "0.6" },
+  { path: "/about", changefreq: "monthly", priority: "0.6" },
+  { path: "/contact", changefreq: "monthly", priority: "0.5" },
+  { path: "/login", changefreq: "yearly", priority: "0.3" },
+  { path: "/register", changefreq: "yearly", priority: "0.3" },
+];
+
+async function productPaths(): Promise<SitemapEntry[]> {
+  try {
+    const url = process.env['VITE_SUPABASE_URL'];
+    const key = process.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
+    if (!url || !key) return [];
+    const supabase = createClient(url, key, { auth: { persistSession: false } });
+    const { data, error } = await supabase.from("products").select("slug").order("sort_order");
+    if (error || !data) return [];
+    return data.map((row) => ({
+      path: `/store/${row.slug}`,
+      changefreq: "weekly" as const,
+      priority: "0.8",
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export const Route = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: async () => {
+        const entries = [...STATIC_ENTRIES, ...(await productPaths())];
+
+        const urls = entries.map((e) =>
+          [
+            `  <url>`,
+            `    <loc>${BASE_URL}${e.path}</loc>`,
+            e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
+            e.priority ? `    <priority>${e.priority}</priority>` : null,
+            `  </url>`,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        );
+
+        const xml = [
+          `<?xml version="1.0" encoding="UTF-8"?>`,
+          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+          ...urls,
+          `</urlset>`,
+        ].join("\n");
+
+        return new Response(xml, {
+          headers: {
+            "Content-Type": "application/xml",
+            "Cache-Control": "public, max-age=3600",
+          },
+        });
+      },
+    },
+  },
+});

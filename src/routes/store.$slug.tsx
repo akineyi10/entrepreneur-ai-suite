@@ -20,20 +20,66 @@ import { paymentsConfigured } from "@/lib/stripe";
 import { assetsQuery } from "@/lib/queries/assets";
 import { productReleasesQuery, productsQuery, useEntitlements } from "@/lib/queries/commerce";
 
+const SITE_URL = "https://www.aibusinesshubcom.com";
+
+function clampDescription(text: string) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= 158) return clean;
+  return `${clean.slice(0, 155).trimEnd()}…`;
+}
+
 export const Route = createFileRoute("/store/$slug")({
-  head: () => ({
-    meta: [
-      { title: "Product — AI Business Hub™ Store" },
-      { name: "description", content: "Product details, included assets, and version history." },
-      { property: "og:title", content: "Product — AI Business Hub™ Store" },
-      {
-        property: "og:description",
-        content: "Product details, included assets, and version history.",
-      },
-      { property: "og:type", content: "product" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  loader: ({ context, params }) =>
+    context.queryClient
+      .ensureQueryData(productsQuery)
+      .then((products) => products.find((p) => p.slug === params.slug) ?? null)
+      .catch(() => null),
+  head: ({ params, loaderData }) => {
+    const product = loaderData ?? null;
+    const name = product?.title ?? "Product";
+    const title = `${name} — AI Business Hub™`.slice(0, 60);
+    const description = clampDescription(
+      product
+        ? `${product.summary || product.subtitle} Included assets, version ${product.version}, and lifetime 1.x updates.`
+        : "Product details, included assets, and version history from the AI Business Hub store.",
+    );
+    const url = `${SITE_URL}/store/${params.slug}`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "product" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: product
+        ? [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Product",
+                name: product.title,
+                description: clampDescription(product.summary || product.subtitle),
+                category: product.category,
+                brand: { "@type": "Brand", name: "AI Business Hub" },
+                url,
+                offers: {
+                  "@type": "Offer",
+                  price: ((product.priceCents ?? 0) / 100).toFixed(2),
+                  priceCurrency: "USD",
+                  availability: "https://schema.org/InStock",
+                  url,
+                },
+              }),
+            },
+          ]
+        : [],
+    };
+  },
   component: ProductDetailPage,
 });
 
