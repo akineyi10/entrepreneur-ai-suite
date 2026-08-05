@@ -37,11 +37,11 @@ export interface Asset {
   createdAt: string;
   updatedAt: string;
   /** Stored metadata — falls back to derived values when absent. */
-  difficulty?: AssetDifficulty;
-  estimatedMinutes?: number;
-  featured?: boolean;
+  difficulty?: AssetDifficulty | undefined;
+  estimatedMinutes?: number | undefined;
+  featured?: boolean | undefined;
   downloadUrl?: string | null;
-  sortOrder?: number;
+  sortOrder?: number | undefined;
   /** True when the premium body content is withheld (no entitlement). */
   locked?: boolean;
 }
