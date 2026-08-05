@@ -76,6 +76,7 @@ import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authent
 import { Route as ResourcesCategoryCategorySlugRouteImport } from './routes/resources.category.$categorySlug'
 import { Route as AuthenticatedAcademyCoursesIndexRouteImport } from './routes/_authenticated/academy.courses.index'
 import { Route as AuthenticatedAcademyCoursesCourseIdRouteImport } from './routes/_authenticated/academy.courses.$courseId'
+import { Route as AuthenticatedAcademyLearnCourseIdRouteImport } from './routes/_authenticated/academy.learn.$courseId'
 import { Route as AuthenticatedAcademyPathsIndexRouteImport } from './routes/_authenticated/academy.paths.index'
 import { Route as AuthenticatedAcademyPathsSlugRouteImport } from './routes/_authenticated/academy.paths.$slug'
 import { Route as AuthenticatedAdminAnalyticsIndexRouteImport } from './routes/_authenticated/admin.analytics.index'
@@ -442,6 +443,12 @@ const AuthenticatedAcademyCoursesCourseIdRoute =
     path: '/academy/courses/$courseId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAcademyLearnCourseIdRoute =
+  AuthenticatedAcademyLearnCourseIdRouteImport.update({
+    id: '/academy/learn/$courseId',
+    path: '/academy/learn/$courseId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAcademyPathsIndexRoute =
   AuthenticatedAcademyPathsIndexRouteImport.update({
     id: '/academy/paths/',
@@ -551,6 +558,7 @@ export interface FileRoutesByFullPath {
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
   '/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
+  '/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
   '/academy/paths/$slug': typeof AuthenticatedAcademyPathsSlugRoute
   '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
@@ -624,6 +632,7 @@ export interface FileRoutesByTo {
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
   '/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
+  '/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
   '/academy/paths/$slug': typeof AuthenticatedAcademyPathsSlugRoute
   '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
@@ -701,6 +710,7 @@ export interface FileRoutesById {
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
   '/_authenticated/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
+  '/_authenticated/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
   '/_authenticated/academy/paths/$slug': typeof AuthenticatedAcademyPathsSlugRoute
   '/_authenticated/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/_authenticated/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
@@ -778,6 +788,7 @@ export interface FileRouteTypes {
     | '/collections/'
     | '/vault/'
     | '/academy/courses/$courseId'
+    | '/academy/learn/$courseId'
     | '/academy/paths/$slug'
     | '/admin/analytics/assets'
     | '/admin/analytics/content'
@@ -851,6 +862,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/vault'
     | '/academy/courses/$courseId'
+    | '/academy/learn/$courseId'
     | '/academy/paths/$slug'
     | '/admin/analytics/assets'
     | '/admin/analytics/content'
@@ -927,6 +939,7 @@ export interface FileRouteTypes {
     | '/_authenticated/collections/'
     | '/_authenticated/vault/'
     | '/_authenticated/academy/courses/$courseId'
+    | '/_authenticated/academy/learn/$courseId'
     | '/_authenticated/academy/paths/$slug'
     | '/_authenticated/admin/analytics/assets'
     | '/_authenticated/admin/analytics/content'
@@ -1435,6 +1448,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAcademyCoursesCourseIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/academy/learn/$courseId': {
+      id: '/_authenticated/academy/learn/$courseId'
+      path: '/academy/learn/$courseId'
+      fullPath: '/academy/learn/$courseId'
+      preLoaderRoute: typeof AuthenticatedAcademyLearnCourseIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/academy/paths/': {
       id: '/_authenticated/academy/paths/'
       path: '/academy/paths'
@@ -1581,6 +1601,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
   AuthenticatedVaultIndexRoute: typeof AuthenticatedVaultIndexRoute
   AuthenticatedAcademyCoursesCourseIdRoute: typeof AuthenticatedAcademyCoursesCourseIdRoute
+  AuthenticatedAcademyLearnCourseIdRoute: typeof AuthenticatedAcademyLearnCourseIdRoute
   AuthenticatedAcademyPathsSlugRoute: typeof AuthenticatedAcademyPathsSlugRoute
   AuthenticatedAcademyCoursesIndexRoute: typeof AuthenticatedAcademyCoursesIndexRoute
   AuthenticatedAcademyPathsIndexRoute: typeof AuthenticatedAcademyPathsIndexRoute
@@ -1615,6 +1636,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedVaultIndexRoute: AuthenticatedVaultIndexRoute,
   AuthenticatedAcademyCoursesCourseIdRoute:
     AuthenticatedAcademyCoursesCourseIdRoute,
+  AuthenticatedAcademyLearnCourseIdRoute:
+    AuthenticatedAcademyLearnCourseIdRoute,
   AuthenticatedAcademyPathsSlugRoute: AuthenticatedAcademyPathsSlugRoute,
   AuthenticatedAcademyCoursesIndexRoute: AuthenticatedAcademyCoursesIndexRoute,
   AuthenticatedAcademyPathsIndexRoute: AuthenticatedAcademyPathsIndexRoute,
