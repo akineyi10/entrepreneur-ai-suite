@@ -12,6 +12,7 @@ import {
   IMPORT_ENTITIES,
   LIVE_IMPORT_ENTITIES,
   sampleImportPayload,
+  sampleCsvPayload,
   validateImport,
   type ImportEntity,
 } from "@/lib/content/import-schema";
@@ -56,18 +57,28 @@ function AdminImport() {
           <div>
             <h2 className="font-display text-base font-semibold text-ink">Content import manager</h2>
             <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-              Paste a JSON array of records, review the validation report, then commit the batch.
+              Paste a JSON array or a CSV sheet export, review the validation report, then commit
+              the batch.
               Every record moves through the Draft → Review → Published → Archived workflow.
             </p>
           </div>
-          <Button
-            variant="outline"
-            className="rounded-xl"
-            onClick={() => setRaw(sampleImportPayload(entity))}
-          >
-            <FileJson className="size-4" aria-hidden="true" />
-            Load sample payload
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant="outline"
+              className="rounded-xl"
+              onClick={() => setRaw(sampleImportPayload(entity))}
+            >
+              <FileJson className="size-4" aria-hidden="true" />
+              Sample JSON
+            </Button>
+            <Button
+              variant="outline"
+              className="rounded-xl"
+              onClick={() => setRaw(sampleCsvPayload(entity))}
+            >
+              Sample CSV
+            </Button>
+          </div>
         </div>
 
         <fieldset className="mt-5">
@@ -101,7 +112,7 @@ function AdminImport() {
 
         <div className="mt-5">
           <Label htmlFor="import-payload" className="text-sm">
-            Import payload (JSON array)
+            Import payload (JSON array or CSV)
           </Label>
           <Textarea
             id="import-payload"
@@ -109,7 +120,7 @@ function AdminImport() {
             onChange={(e) => setRaw(e.target.value)}
             rows={12}
             spellCheck={false}
-            placeholder='[{ "id": "FW-011", "title": "…", "type": "Framework", … }]'
+            placeholder='[{ "id": "FW-011", "title": "…", "type": "Framework", … }]  — or paste CSV with a header row'
             className="mt-2 rounded-xl font-mono text-xs"
           />
         </div>
