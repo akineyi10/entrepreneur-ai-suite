@@ -55,11 +55,71 @@ export function useSetAssetStatus() {
   const invalidate = useInvalidateAssets();
   return useMutation({
     mutationFn: async ({ id, status }: { id: string; status: AssetStatus }) => {
-      const { error } = await supabase.from("assets").update({ status }).eq("id", id);
+      const patch: { status: AssetStatus; published_at?: string } = { status };
+      if (status === "Published") patch.published_at = new Date().toISOString();
+      const { error } = await supabase.from("assets").update(patch).eq("id", id);
       if (error) throw error;
       return status;
     },
     onSuccess: invalidate,
+  });
+}
+
+/** Assign the author and reviewer that own an asset in the publishing workflow. */
+export function useSetAssetOwnership() {
+  const invalidate = useInvalidateAssets();
+  return useMutation({
+    mutationFn: async ({
+      id,
+      author,
+      reviewer,
+    }: {
+      id: string;
+      author?: string;
+      reviewer?: string | null;
+    }) => {
+      const patch: { author_label?: string; reviewer_label?: string | null } = {};
+      if (author !== undefined) patch.author_label = author;
+      if (reviewer !== undefined) patch.reviewer_label = reviewer;
+      const { error } = await supabase.from("assets").update(patch).eq("id", id);
+      if (error) throw error;
+      return id;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Append a version-history entry for an asset (admin only — enforced by RLS). */
+export function useRecordAssetVersion() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (entry: {
+      assetId: string;
+      version: string;
+      changeSummary: string;
+      author: string;
+    }) => {
+      const { error } = await supabase.from("asset_versions").insert({
+        asset_id: entry.assetId,
+        version: entry.version,
+        released_on: new Date().toISOString().slice(0, 10),
+        change_summary: entry.changeSummary,
+        author_label: entry.author,
+      });
+      if (error) throw error;
+      const { error: bumpError } = await supabase
+        .from("assets")
+        .update({ version: entry.version })
+        .eq("id", entry.assetId);
+      if (bumpError) throw bumpError;
+      return entry.version;
+    },
+    onSuccess: (_v, entry) => {
+      void queryClient.invalidateQueries({ queryKey: ["assets"] });
+      void queryClient.invalidateQueries({ queryKey: ["asset", entry.assetId] });
+      void queryClient.invalidateQueries({ queryKey: ["asset-versions", entry.assetId] });
+      void queryClient.invalidateQueries({ queryKey: ["publishing-activity"] });
+    },
   });
 }
 

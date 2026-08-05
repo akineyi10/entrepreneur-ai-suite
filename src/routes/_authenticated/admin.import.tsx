@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, FileJson, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,7 @@ import {
   type ImportEntity,
 } from "@/lib/content/import-schema";
 import { cn } from "@/lib/utils";
+import { assetsQuery } from "@/lib/queries/assets";
 
 export const Route = createFileRoute("/_authenticated/admin/import")({
   component: AdminImport,
@@ -26,8 +27,10 @@ function AdminImport() {
   const queryClient = useQueryClient();
   const [entity, setEntity] = useState<ImportEntity>("Frameworks");
   const [raw, setRaw] = useState("");
+  const existing = useQuery(assetsQuery);
+  const knownIds = useMemo(() => (existing.data ?? []).map((a) => a.id), [existing.data]);
 
-  const report = useMemo(() => validateImport(raw, entity), [raw, entity]);
+  const report = useMemo(() => validateImport(raw, entity, knownIds), [raw, entity, knownIds]);
   const canWrite = LIVE_IMPORT_ENTITIES.includes(entity);
   const importable = report.rows.map((r) => r.row).filter((r): r is NonNullable<typeof r> => Boolean(r));
 

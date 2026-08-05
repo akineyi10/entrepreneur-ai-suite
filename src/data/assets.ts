@@ -42,6 +42,10 @@ export interface Asset {
   featured?: boolean | undefined;
   downloadUrl?: string | null;
   sortOrder?: number | undefined;
+  /** Publishing workflow metadata. */
+  author?: string | undefined;
+  reviewer?: string | null;
+  publishedAt?: string | null;
   /** True when the premium body content is withheld (no entitlement). */
   locked?: boolean;
 }
