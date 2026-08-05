@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import type { Asset, AssetStatus, AssetType } from "@/data/assets";
+import type { Asset, AssetDifficulty, AssetStatus, AssetType } from "@/data/assets";
 
 type AssetRow = {
   id: string;
@@ -22,6 +22,11 @@ type AssetRow = {
   related: string[];
   created_at: string;
   updated_at: string;
+  difficulty?: string | null;
+  estimated_minutes?: number | null;
+  featured?: boolean | null;
+  download_url?: string | null;
+  sort_order?: number | null;
 };
 
 /**
@@ -30,7 +35,7 @@ type AssetRow = {
  * `get_asset_content` database function.
  */
 const SELECT =
-  "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,related,created_at,updated_at";
+  "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,related,created_at,updated_at,difficulty,estimated_minutes,featured,download_url,sort_order";
 
 export function toAsset(row: AssetRow): Asset {
   return {
@@ -53,6 +58,11 @@ export function toAsset(row: AssetRow): Asset {
     related: row.related ?? [],
     createdAt: row.created_at.slice(0, 10),
     updatedAt: row.updated_at.slice(0, 10),
+    difficulty: (row.difficulty as AssetDifficulty | null) ?? undefined,
+    estimatedMinutes: row.estimated_minutes ?? undefined,
+    featured: row.featured ?? false,
+    downloadUrl: row.download_url ?? null,
+    sortOrder: row.sort_order ?? 0,
   };
 }
 

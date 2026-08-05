@@ -5,7 +5,13 @@ export type AssetType =
   | "Diagram"
   | "Template"
   | "Dashboard"
-  | "Case Study";
+  | "Case Study"
+  | "Business System"
+  | "Course"
+  | "Download";
+
+/** Effort level shown on cards and used as a vault filter. */
+export type AssetDifficulty = "Beginner" | "Intermediate" | "Advanced";
 
 /** Publishing workflow states. */
 export type AssetStatus = "Draft" | "In Review" | "Approved" | "Published" | "Archived";
@@ -30,6 +36,12 @@ export interface Asset {
   related: string[];
   createdAt: string;
   updatedAt: string;
+  /** Stored metadata — falls back to derived values when absent. */
+  difficulty?: AssetDifficulty | undefined;
+  estimatedMinutes?: number | undefined;
+  featured?: boolean | undefined;
+  downloadUrl?: string | null;
+  sortOrder?: number | undefined;
   /** True when the premium body content is withheld (no entitlement). */
   locked?: boolean;
 }
@@ -42,6 +54,9 @@ export const ASSET_TYPES: AssetType[] = [
   "Template",
   "Dashboard",
   "Case Study",
+  "Business System",
+  "Course",
+  "Download",
 ];
 
 /** Plural collection label for each asset type. */
@@ -53,6 +68,9 @@ export const ASSET_TYPE_LABELS: Record<AssetType, string> = {
   Template: "Templates",
   Dashboard: "Dashboards",
   "Case Study": "Case Studies",
+  "Business System": "Business Systems",
+  Course: "Courses",
+  Download: "Downloads",
 };
 
 export const ASSET_STATUSES: AssetStatus[] = [

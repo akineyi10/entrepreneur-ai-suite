@@ -1,6 +1,6 @@
-import { ASSET_TYPES, assets, type Asset, type AssetType } from "./assets";
+import { ASSET_TYPES, assets, type Asset, type AssetDifficulty, type AssetType } from "./assets";
 
-export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
+export type Difficulty = AssetDifficulty;
 
 export const DIFFICULTIES: Difficulty[] = ["Beginner", "Intermediate", "Advanced"];
 
@@ -13,6 +13,9 @@ const baseMinutes: Record<AssetType, number> = {
   Template: 20,
   Dashboard: 25,
   "Case Study": 12,
+  "Business System": 60,
+  Course: 90,
+  Download: 5,
 };
 
 function seq(id: string): number {
@@ -21,11 +24,13 @@ function seq(id: string): number {
 }
 
 export function difficultyOf(asset: Asset): Difficulty {
+  if (asset.difficulty) return asset.difficulty;
   const i = (seq(asset.id) + (asset.type === "Framework" ? 1 : 0)) % 3;
   return DIFFICULTIES[i] as Difficulty;
 }
 
 export function estimatedMinutes(asset: Asset): number {
+  if (asset.estimatedMinutes && asset.estimatedMinutes > 0) return asset.estimatedMinutes;
   return (baseMinutes[asset.type] ?? 20) + (seq(asset.id) % 3) * 5;
 }
 

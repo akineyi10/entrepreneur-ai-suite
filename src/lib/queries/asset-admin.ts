@@ -1,0 +1,88 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import type { AssetDifficulty, AssetStatus, AssetType } from "@/data/assets";
+
+/** Writable shape of an asset record used by the Asset Manager and bulk import. */
+export interface AssetWrite {
+  id: string;
+  title: string;
+  subtitle: string;
+  type: AssetType;
+  category: string;
+  version: string;
+  status: AssetStatus;
+  tags: string[];
+  summary: string;
+  purpose: string;
+  why_it_matters: string;
+  when_to_use: string;
+  steps: string[];
+  ai_prompt: string;
+  example: string;
+  mistakes: string[];
+  related: string[];
+  difficulty: AssetDifficulty;
+  estimated_minutes: number;
+  featured: boolean;
+  download_url: string | null;
+  sort_order: number;
+}
+
+function useInvalidateAssets() {
+  const queryClient = useQueryClient();
+  return () => {
+    void queryClient.invalidateQueries({ queryKey: ["assets"] });
+    void queryClient.invalidateQueries({ queryKey: ["asset"] });
+    void queryClient.invalidateQueries({ queryKey: ["collections"] });
+  };
+}
+
+/** Create or update one asset (admin only — enforced by RLS). */
+export function useUpsertAsset() {
+  const invalidate = useInvalidateAssets();
+  return useMutation({
+    mutationFn: async (rows: AssetWrite | AssetWrite[]) => {
+      const list = Array.isArray(rows) ? rows : [rows];
+      const { error } = await supabase.from("assets").upsert(list, { onConflict: "id" });
+      if (error) throw error;
+      return list.length;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export function useSetAssetStatus() {
+  const invalidate = useInvalidateAssets();
+  return useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: AssetStatus }) => {
+      const { error } = await supabase.from("assets").update({ status }).eq("id", id);
+      if (error) throw error;
+      return status;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export function useSetAssetFeatured() {
+  const invalidate = useInvalidateAssets();
+  return useMutation({
+    mutationFn: async ({ id, featured }: { id: string; featured: boolean }) => {
+      const { error } = await supabase.from("assets").update({ featured }).eq("id", id);
+      if (error) throw error;
+      return featured;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+export function useDeleteAsset() {
+  const invalidate = useInvalidateAssets();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("assets").delete().eq("id", id);
+      if (error) throw error;
+      return id;
+    },
+    onSuccess: invalidate,
+  });
+}

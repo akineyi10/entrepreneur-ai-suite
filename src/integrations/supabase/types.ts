@@ -57,11 +57,16 @@ export type Database = {
           ai_prompt: string
           category: string
           created_at: string
+          difficulty: string
+          download_url: string | null
+          estimated_minutes: number
           example: string
+          featured: boolean
           id: string
           mistakes: string[]
           purpose: string
           related: string[]
+          sort_order: number
           status: string
           steps: string[]
           subtitle: string
@@ -78,11 +83,16 @@ export type Database = {
           ai_prompt?: string
           category: string
           created_at?: string
+          difficulty?: string
+          download_url?: string | null
+          estimated_minutes?: number
           example?: string
+          featured?: boolean
           id: string
           mistakes?: string[]
           purpose?: string
           related?: string[]
+          sort_order?: number
           status?: string
           steps?: string[]
           subtitle?: string
@@ -99,11 +109,16 @@ export type Database = {
           ai_prompt?: string
           category?: string
           created_at?: string
+          difficulty?: string
+          download_url?: string | null
+          estimated_minutes?: number
           example?: string
+          featured?: boolean
           id?: string
           mistakes?: string[]
           purpose?: string
           related?: string[]
+          sort_order?: number
           status?: string
           steps?: string[]
           subtitle?: string
