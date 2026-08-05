@@ -5,6 +5,7 @@ import type { AssetDifficulty, AssetStatus, AssetType } from "@/data/assets";
 /** Writable shape of an asset record used by the Asset Manager and bulk import. */
 export interface AssetWrite {
   id: string;
+  slug: string;
   title: string;
   subtitle: string;
   type: AssetType;
@@ -13,6 +14,7 @@ export interface AssetWrite {
   status: AssetStatus;
   tags: string[];
   summary: string;
+  description?: string;
   purpose: string;
   why_it_matters: string;
   when_to_use: string;
@@ -26,6 +28,12 @@ export interface AssetWrite {
   featured: boolean;
   download_url: string | null;
   sort_order: number;
+  collection_slug?: string | null;
+  thumbnail_url?: string | null;
+  hero_image_url?: string | null;
+  seo_title?: string | null;
+  seo_description?: string | null;
+  visibility?: string;
 }
 
 function useInvalidateAssets() {
@@ -142,6 +150,36 @@ export function useDeleteAsset() {
       const { error } = await supabase.from("assets").delete().eq("id", id);
       if (error) throw error;
       return id;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Bulk publish / archive / draft a set of assets (admin only — enforced by RLS). */
+export function useBulkSetStatus() {
+  const invalidate = useInvalidateAssets();
+  return useMutation({
+    mutationFn: async ({ ids, status }: { ids: string[]; status: AssetStatus }) => {
+      if (ids.length === 0) return 0;
+      const patch: { status: AssetStatus; published_at?: string } = { status };
+      if (status === "Published") patch.published_at = new Date().toISOString();
+      const { error } = await supabase.from("assets").update(patch).in("id", ids);
+      if (error) throw error;
+      return ids.length;
+    },
+    onSuccess: invalidate,
+  });
+}
+
+/** Bulk delete assets (admin only — enforced by RLS). */
+export function useBulkDeleteAssets() {
+  const invalidate = useInvalidateAssets();
+  return useMutation({
+    mutationFn: async (ids: string[]) => {
+      if (ids.length === 0) return 0;
+      const { error } = await supabase.from("assets").delete().in("id", ids);
+      if (error) throw error;
+      return ids.length;
     },
     onSuccess: invalidate,
   });
