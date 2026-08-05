@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
+import { resourceArticles, resourceCategories, categorySlug } from "@/data/resources";
 
 const BASE_URL = "https://www.aibusinesshubcom.com";
 
@@ -16,6 +17,7 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/products", changefreq: "weekly", priority: "0.8" },
   { path: "/library", changefreq: "weekly", priority: "0.8" },
   { path: "/business-systems", changefreq: "weekly", priority: "0.8" },
+  { path: "/resources", changefreq: "weekly", priority: "0.8" },
   { path: "/free-kit", changefreq: "monthly", priority: "0.7" },
   { path: "/prompt-pack", changefreq: "monthly", priority: "0.7" },
   { path: "/vision-worksheet", changefreq: "monthly", priority: "0.7" },
@@ -48,7 +50,19 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const entries = [...STATIC_ENTRIES, ...(await productPaths())];
+        const resourceEntries: SitemapEntry[] = [
+          ...resourceArticles.map((a) => ({
+            path: `/resources/${a.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.7",
+          })),
+          ...resourceCategories.map((c) => ({
+            path: `/resources/category/${categorySlug(c)}`,
+            changefreq: "monthly" as const,
+            priority: "0.6",
+          })),
+        ];
+        const entries = [...STATIC_ENTRIES, ...resourceEntries, ...(await productPaths())];
 
         const urls = entries.map((e) =>
           [

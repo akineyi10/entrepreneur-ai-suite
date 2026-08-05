@@ -11,6 +11,7 @@ const links = [
   { label: "Business Systems", to: "/business-systems" },
   { label: "Library", to: "/library" },
   { label: "Store", to: "/store" },
+  { label: "Resources", to: "/resources" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ] as const;

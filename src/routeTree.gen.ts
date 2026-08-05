@@ -46,6 +46,8 @@ import { Route as AuthenticatedWeeklyReviewRouteImport } from './routes/_authent
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as CheckoutCancelledRouteImport } from './routes/checkout.cancelled'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
+import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
+import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -70,6 +72,7 @@ import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authentic
 import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_authenticated/settings.profile'
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
 import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authenticated/vault.$assetId'
+import { Route as ResourcesCategoryCategorySlugRouteImport } from './routes/resources.category.$categorySlug'
 import { Route as AuthenticatedAdminAnalyticsIndexRouteImport } from './routes/_authenticated/admin.analytics.index'
 import { Route as AuthenticatedAdminAnalyticsAssetsRouteImport } from './routes/_authenticated/admin.analytics.assets'
 import { Route as AuthenticatedAdminAnalyticsContentRouteImport } from './routes/_authenticated/admin.analytics.content'
@@ -264,6 +267,16 @@ const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   path: '/checkout/return',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
+  id: '/resources/',
+  path: '/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesSlugRoute = ResourcesSlugRouteImport.update({
+  id: '/resources/$slug',
+  path: '/resources/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoreIndexRoute = StoreIndexRouteImport.update({
   id: '/store/',
   path: '/store/',
@@ -400,6 +413,12 @@ const AuthenticatedVaultAssetIdRoute =
     path: '/vault/$assetId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ResourcesCategoryCategorySlugRoute =
+  ResourcesCategoryCategorySlugRouteImport.update({
+    id: '/resources/category/$categorySlug',
+    path: '/resources/category/$categorySlug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAdminAnalyticsIndexRoute =
   AuthenticatedAdminAnalyticsIndexRouteImport.update({
     id: '/',
@@ -468,7 +487,9 @@ export interface FileRoutesByFullPath {
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/resources/$slug': typeof ResourcesSlugRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -489,6 +510,7 @@ export interface FileRoutesByFullPath {
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
+  '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
@@ -534,7 +556,9 @@ export interface FileRoutesByTo {
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/resources/$slug': typeof ResourcesSlugRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/resources': typeof ResourcesIndexRoute
   '/store': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -554,6 +578,7 @@ export interface FileRoutesByTo {
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
+  '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
@@ -602,7 +627,9 @@ export interface FileRoutesById {
   '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/resources/$slug': typeof ResourcesSlugRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -623,6 +650,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/_authenticated/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
+  '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
@@ -671,7 +699,9 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
+    | '/resources/$slug'
     | '/store/$slug'
+    | '/resources/'
     | '/store/'
     | '/admin/analytics'
     | '/admin/assets'
@@ -692,6 +722,7 @@ export interface FileRouteTypes {
     | '/settings/ai'
     | '/settings/profile'
     | '/vault/$assetId'
+    | '/resources/category/$categorySlug'
     | '/admin/'
     | '/collections/'
     | '/vault/'
@@ -737,7 +768,9 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
+    | '/resources/$slug'
     | '/store/$slug'
+    | '/resources'
     | '/store'
     | '/admin/assets'
     | '/admin/audit'
@@ -757,6 +790,7 @@ export interface FileRouteTypes {
     | '/settings/ai'
     | '/settings/profile'
     | '/vault/$assetId'
+    | '/resources/category/$categorySlug'
     | '/admin'
     | '/collections'
     | '/vault'
@@ -804,7 +838,9 @@ export interface FileRouteTypes {
     | '/_authenticated/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
+    | '/resources/$slug'
     | '/store/$slug'
+    | '/resources/'
     | '/store/'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/assets'
@@ -825,6 +861,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/ai'
     | '/_authenticated/settings/profile'
     | '/_authenticated/vault/$assetId'
+    | '/resources/category/$categorySlug'
     | '/_authenticated/admin/'
     | '/_authenticated/collections/'
     | '/_authenticated/vault/'
@@ -854,8 +891,11 @@ export interface RootRouteChildren {
   VisionWorksheetRoute: typeof VisionWorksheetRoute
   CheckoutCancelledRoute: typeof CheckoutCancelledRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
+  ResourcesSlugRoute: typeof ResourcesSlugRoute
   StoreSlugRoute: typeof StoreSlugRoute
+  ResourcesIndexRoute: typeof ResourcesIndexRoute
   StoreIndexRoute: typeof StoreIndexRoute
+  ResourcesCategoryCategorySlugRoute: typeof ResourcesCategoryCategorySlugRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -1120,6 +1160,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutReturnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resources/': {
+      id: '/resources/'
+      path: '/resources'
+      fullPath: '/resources/'
+      preLoaderRoute: typeof ResourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/$slug': {
+      id: '/resources/$slug'
+      path: '/resources/$slug'
+      fullPath: '/resources/$slug'
+      preLoaderRoute: typeof ResourcesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/store/': {
       id: '/store/'
       path: '/store'
@@ -1287,6 +1341,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/vault/$assetId'
       preLoaderRoute: typeof AuthenticatedVaultAssetIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/resources/category/$categorySlug': {
+      id: '/resources/category/$categorySlug'
+      path: '/resources/category/$categorySlug'
+      fullPath: '/resources/category/$categorySlug'
+      preLoaderRoute: typeof ResourcesCategoryCategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/analytics/': {
       id: '/_authenticated/admin/analytics/'
@@ -1470,8 +1531,11 @@ const rootRouteChildren: RootRouteChildren = {
   VisionWorksheetRoute: VisionWorksheetRoute,
   CheckoutCancelledRoute: CheckoutCancelledRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
+  ResourcesSlugRoute: ResourcesSlugRoute,
   StoreSlugRoute: StoreSlugRoute,
+  ResourcesIndexRoute: ResourcesIndexRoute,
   StoreIndexRoute: StoreIndexRoute,
+  ResourcesCategoryCategorySlugRoute: ResourcesCategoryCategorySlugRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
