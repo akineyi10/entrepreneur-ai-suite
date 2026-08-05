@@ -145,6 +145,50 @@ function PublishingOps() {
         description="Draft → In Review → Approved → Published. Assign a reviewer, then advance the state."
         source="live"
       >
+        <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-muted/40 p-3">
+          <span className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Bulk actions
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {ASSET_STATUSES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                aria-pressed={bulkStage === s}
+                onClick={() => setBulkStage(s)}
+                className={
+                  bulkStage === s
+                    ? "rounded-full border border-primary bg-primary px-3 py-1 text-xs font-medium text-primary-foreground"
+                    : "rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground hover:text-ink"
+                }
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+          <span className="text-xs text-muted-foreground" aria-live="polite">
+            {bulkTargets.length} asset{bulkTargets.length === 1 ? "" : "s"} selected
+          </span>
+          <div className="ml-auto flex gap-2">
+            <Button
+              size="sm"
+              className="rounded-lg"
+              disabled={bulkTargets.length === 0 || bulkStatus.isPending}
+              onClick={() => runBulk("Published")}
+            >
+              Publish all
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="rounded-lg"
+              disabled={bulkTargets.length === 0 || bulkStatus.isPending}
+              onClick={() => runBulk("Archived")}
+            >
+              Archive all
+            </Button>
+          </div>
+        </div>
         <div className="mb-4 max-w-xs">
           <Input
             value={reviewer}
