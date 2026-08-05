@@ -5,36 +5,23 @@ import {
   type AssetStatus,
   type AssetType,
 } from "@/data/assets";
+import { ASSET_ID_PATTERN, prefixMatchesType, typeForId } from "@/lib/content/asset-index";
+import {
+  ENTITY_TEMPLATES,
+  IMPORT_ENTITIES,
+  LIVE_IMPORT_ENTITIES,
+  csvTemplate,
+  jsonTemplate,
+  slugify,
+  type ImportEntity,
+} from "@/lib/content/import-templates";
 
-/** Entities the import manager understands. */
-export const IMPORT_ENTITIES = [
-  "Frameworks",
-  "Worksheets",
-  "Prompts",
-  "Templates",
-  "Diagrams",
-  "Business Systems",
-  "Products",
-] as const;
+export { IMPORT_ENTITIES, LIVE_IMPORT_ENTITIES, ENTITY_TEMPLATES, slugify };
+export type { ImportEntity };
 
-export type ImportEntity = (typeof IMPORT_ENTITIES)[number];
-
-/** Only assets have an admin write policy today; the rest validate as a dry run. */
-export const LIVE_IMPORT_ENTITIES: ImportEntity[] = [
-  "Frameworks",
-  "Worksheets",
-  "Prompts",
-  "Templates",
-  "Diagrams",
-];
-
-const ENTITY_TYPE: Partial<Record<ImportEntity, AssetType>> = {
-  Frameworks: "Framework",
-  Worksheets: "Worksheet",
-  Prompts: "Prompt",
-  Templates: "Template",
-  Diagrams: "Diagram",
-};
+/** Sample payload helpers kept for the Import Center buttons. */
+export const sampleImportPayload = jsonTemplate;
+export const sampleCsvPayload = csvTemplate;
 
 export interface AssetImportRow {
   id: string;
@@ -59,15 +46,20 @@ export interface AssetImportRow {
   featured: boolean;
   download_url: string | null;
   sort_order: number;
+  author_label: string;
+  reviewer_label: string | null;
 }
 
 export interface ValidatedRow {
   index: number;
   id: string;
   title: string;
+  slug: string;
   status: AssetStatus | string;
   errors: string[];
   warnings: string[];
+  /** Related IDs added automatically by the relationship engine. */
+  autoLinked: string[];
   row: AssetImportRow | null;
 }
 
@@ -76,12 +68,11 @@ export interface ValidationReport {
   validCount: number;
   errorCount: number;
   warningCount: number;
+  duplicateIds: string[];
   parseError: string | null;
+  format: "json" | "csv" | null;
 }
 
-import { ASSET_ID_PATTERN, prefixMatchesType, typeForId } from "@/lib/content/asset-index";
-
-const ID_PATTERN = ASSET_ID_PATTERN;
 const DIFFICULTIES: AssetDifficulty[] = ["Beginner", "Intermediate", "Advanced"];
 
 function asStringArray(value: unknown): string[] {
@@ -152,116 +143,130 @@ export function parseCsv(text: string): Record<string, string>[] {
   });
 }
 
-/** CSV header + example line matching the JSON sample. */
-export function sampleCsvPayload(entity: ImportEntity): string {
-  const type = ENTITY_TYPE[entity] ?? "Framework";
-  return [
-    "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,steps,ai_prompt,example,mistakes,related,difficulty,estimated_minutes,featured",
-    `FW-101,New ${type} title,${type} · Strategy,${type},Strategy,1.0,Draft,"strategy,launch",One sentence summary,What it is for,Why it matters,When to use it,"Step one,Step two",Prompt text,Worked example,"A common mistake","FW-001",Beginner,20,false`,
-  ].join("\n");
+/** Module number embedded in an ID such as `F-014` → 14. */
+function moduleNumber(id: string): string | null {
+  const match = /^[A-Z]{1,3}-(\d{3})$/.exec(id);
+  return match ? (match[1] ?? null) : null;
 }
 
-/** Example payload shown in the import manager. */
-export function sampleImportPayload(entity: ImportEntity): string {
-  const type = ENTITY_TYPE[entity] ?? "Framework";
-  const prefix =
-    type === "Worksheet"
-      ? "WS"
-      : type === "Prompt"
-        ? "PR"
-        : type === "Diagram"
-          ? "DG"
-          : type === "Template"
-            ? "TP"
-            : "FW";
-  return JSON.stringify(
-    [
-      {
-        id: `${prefix}-101`,
-        title: `New ${type} title`,
-        subtitle: `${type} · Strategy`,
-        type,
-        category: "Strategy",
-        version: "1.0",
-        status: "Draft",
-        tags: ["strategy", "launch"],
-        summary: "One sentence describing what this asset does for the member.",
-        purpose: "What the member should use it for.",
-        why_it_matters: "Why this matters to a business owner.",
-        when_to_use: "The moment this asset is the right tool.",
-        steps: ["Step one", "Step two", "Step three"],
-        ai_prompt: "You are a senior advisor. Context: [...]. Objective: [...].",
-        example: "A short worked example.",
-        mistakes: ["A common mistake"],
-        related: ["FW-001"],
-      },
-    ],
-    null,
-    2,
-  );
+/**
+ * Relationship engine: links the module chain
+ * Framework → Worksheet → Prompt Pack → Template → Diagram → Course
+ * by matching the numeric part of each permanent ID.
+ */
+export function autoLinkChain(
+  rows: ValidatedRow[],
+  knownIds: string[] = [],
+): void {
+  const chain = ["F", "W", "P", "T", "D", "C"];
+  const universe = new Set<string>([
+    ...knownIds.map((i) => i.toUpperCase()),
+    ...rows.map((r) => r.id.toUpperCase()),
+  ]);
+
+  for (const entry of rows) {
+    if (!entry.row) continue;
+    const number = moduleNumber(entry.row.id);
+    if (!number) continue;
+    const self = entry.row.id;
+    const existing = new Set(entry.row.related.map((r) => r.toUpperCase()));
+    const added: string[] = [];
+    for (const prefix of chain) {
+      const candidate = `${prefix}-${number}`;
+      if (candidate === self || existing.has(candidate)) continue;
+      if (!universe.has(candidate)) continue;
+      existing.add(candidate);
+      added.push(candidate);
+    }
+    if (added.length > 0) {
+      entry.row.related = [...entry.row.related.map((r) => r.toUpperCase()), ...added];
+      entry.autoLinked = added;
+      entry.warnings = entry.warnings.filter((w) => w !== "No Knowledge Graph links");
+    }
+  }
 }
 
-/** Parses and validates a pasted JSON or CSV payload for a bulk import. */
+export interface ValidateOptions {
+  /** IDs already present in the vault, used for relationship validation. */
+  knownIds?: string[];
+  /** Automatically link the module chain by matching ID numbers. */
+  autoLink?: boolean;
+}
+
+/** Parses and validates a JSON or CSV payload for a bulk import. */
 export function validateImport(
   raw: string,
   entity: ImportEntity,
-  knownIds: string[] = [],
+  options: ValidateOptions = {},
 ): ValidationReport {
+  const { knownIds = [], autoLink = true } = options;
   const empty: ValidationReport = {
     rows: [],
     validCount: 0,
     errorCount: 0,
     warningCount: 0,
+    duplicateIds: [],
     parseError: null,
+    format: null,
   };
   if (!raw.trim()) return empty;
 
   const trimmed = raw.trim();
   let parsed: unknown;
+  let format: "json" | "csv";
   if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+    format = "json";
     try {
       parsed = JSON.parse(trimmed);
     } catch (e) {
-      return { ...empty, parseError: (e as Error).message };
+      return { ...empty, parseError: (e as Error).message, format };
     }
     if (!Array.isArray(parsed)) {
-      return { ...empty, parseError: "The payload must be a JSON array of records." };
+      return { ...empty, parseError: "The payload must be a JSON array of records.", format };
     }
   } else {
+    format = "csv";
     try {
       parsed = parseCsv(trimmed);
     } catch (e) {
-      return { ...empty, parseError: `CSV parse failed: ${(e as Error).message}` };
+      return { ...empty, parseError: `CSV parse failed: ${(e as Error).message}`, format };
     }
     if (!Array.isArray(parsed) || parsed.length === 0) {
-      return { ...empty, parseError: "No CSV data rows found below the header." };
+      return { ...empty, parseError: "No CSV data rows found below the header.", format };
     }
   }
 
-  const expectedType = ENTITY_TYPE[entity];
+  const template = ENTITY_TEMPLATES[entity];
+  const expectedType = template.assetType;
   const seen = new Set<string>();
-  const known = new Set(knownIds);
+  const duplicates = new Set<string>();
+  const known = new Set(knownIds.map((i) => i.toUpperCase()));
 
-  const rows: ValidatedRow[] = parsed.map((item, index) => {
+  const rows: ValidatedRow[] = (parsed as unknown[]).map((item, index) => {
     const errors: string[] = [];
     const warnings: string[] = [];
     const record = (item ?? {}) as Record<string, unknown>;
 
     const id = str(record["id"]).toUpperCase();
     const title = str(record["title"]);
-    const type = str(record["type"]) as AssetType;
+    const type = (str(record["type"]) || (expectedType ?? "")) as AssetType;
     const status = (str(record["status"]) || "Draft") as AssetStatus;
     const category = str(record["category"]);
     const summary = str(record["summary"]);
 
     if (!id) errors.push("Missing id");
-    else if (!ID_PATTERN.test(id)) errors.push("id must look like FW-011");
-    else if (seen.has(id)) errors.push("Duplicate id in this payload");
-    seen.add(id);
+    else if (!ASSET_ID_PATTERN.test(id)) errors.push("id must look like F-011");
+    else if (seen.has(id)) {
+      errors.push("Duplicate id in this payload");
+      duplicates.add(id);
+    }
+    if (id) seen.add(id);
 
-    if (!title) errors.push("Missing title");
-    if (!category) errors.push("Missing category");
-    if (!summary) errors.push("Missing summary");
+    for (const field of template.required) {
+      if (field === "id" || field === "type") continue;
+      if (!str(record[field])) errors.push(`Missing ${field.replace(/_/g, " ")}`);
+    }
+
     if (!ASSET_TYPES.includes(type)) errors.push(`type must be one of ${ASSET_TYPES.join(", ")}`);
     else if (expectedType && type !== expectedType)
       errors.push(`Expected type ${expectedType} for ${entity}`);
@@ -275,20 +280,20 @@ export function validateImport(
 
     const steps = asStringArray(record["steps"]);
     const tags = asStringArray(record["tags"]);
-    const related = asStringArray(record["related"]);
+    const related = asStringArray(record["related"]).map((r) => r.toUpperCase());
     const mistakes = asStringArray(record["mistakes"]);
     const aiPrompt = str(record["ai_prompt"] ?? record["aiPrompt"]);
 
-    if (id && ID_PATTERN.test(id) && ASSET_TYPES.includes(type) && !prefixMatchesType(id, type))
+    if (id && ASSET_ID_PATTERN.test(id) && ASSET_TYPES.includes(type) && !prefixMatchesType(id, type))
       errors.push(`id prefix expects type ${typeForId(id)}`);
 
-    for (const rel of related) {
-      const target = rel.toUpperCase();
-      if (!ID_PATTERN.test(target)) errors.push(`Related id "${rel}" is not a valid asset ID`);
-      else if (!known.has(target) && !seen.has(target) && known.size > 0)
+    for (const target of related) {
+      if (!ASSET_ID_PATTERN.test(target)) errors.push(`Related id "${target}" is not a valid asset ID`);
+      else if (known.size > 0 && !known.has(target) && !seen.has(target))
         warnings.push(`Related id ${target} is not in the index yet`);
     }
 
+    if (known.has(id)) warnings.push("Existing record — will be overwritten");
     if (steps.length === 0) warnings.push("No steps — members see an empty instructions block");
     if (tags.length === 0) warnings.push("No tags — harder to find in search");
     if (related.length === 0) warnings.push("No Knowledge Graph links");
@@ -299,9 +304,11 @@ export function validateImport(
       index,
       id: id || `row ${index + 1}`,
       title: title || "—",
+      slug: slugify(title || id || `row-${index + 1}`),
       status,
       errors,
       warnings,
+      autoLinked: [],
       row: ok
         ? {
             id,
@@ -326,16 +333,22 @@ export function validateImport(
             featured: bool(record["featured"]),
             download_url: str(record["download_url"] ?? record["downloadUrl"]) || null,
             sort_order: num(record["sort_order"] ?? record["sortOrder"], 0),
+            author_label: str(record["author_label"] ?? record["author"]) || "AI Business Hub",
+            reviewer_label: str(record["reviewer_label"] ?? record["reviewer"]) || null,
           }
         : null,
     };
   });
+
+  if (autoLink) autoLinkChain(rows, knownIds);
 
   return {
     rows,
     validCount: rows.filter((r) => r.errors.length === 0).length,
     errorCount: rows.reduce((n, r) => n + r.errors.length, 0),
     warningCount: rows.reduce((n, r) => n + r.warnings.length, 0),
+    duplicateIds: [...duplicates],
     parseError: null,
+    format,
   };
 }
