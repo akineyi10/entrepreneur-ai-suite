@@ -352,11 +352,53 @@ function VaultPage() {
       {assetsResult.isLoading ? (
         <LoadingBlock label="Loading the vault" />
       ) : assetsResult.error ? (
-        <ErrorState onRetry={() => void assetsResult.refetch()} />
+        <ErrorState
+          onRetry={() => void assetsResult.refetch()}
+          action={
+            <Button variant="ghost" asChild className="rounded-xl">
+              <Link to="/dashboard">Back to dashboard</Link>
+            </Button>
+          }
+        />
+      ) : assets.length === 0 ? (
+        <EmptyState
+          title="No assets published yet"
+          description="The vault is ready but nothing has been published. Publish approved assets or bulk import a collection to fill it."
+          action={
+            <>
+              <Button asChild className="rounded-xl">
+                <Link to="/admin/import">Import assets</Link>
+              </Button>
+              <Button variant="outline" asChild className="ml-3 rounded-xl">
+                <Link to="/admin/publishing">Review publishing queue</Link>
+              </Button>
+            </>
+          }
+        />
       ) : results.length === 0 ? (
         <EmptyState
           title="No assets match those filters"
           description="Try a different keyword or clear the filters to see the full vault."
+          action={
+            <Button
+              variant="outline"
+              className="rounded-xl"
+              onClick={() =>
+                setSearch({
+                  q: undefined,
+                  type: undefined,
+                  status: undefined,
+                  category: undefined,
+                  view: undefined,
+                  difficulty: undefined,
+                  collection: undefined,
+                  tag: undefined,
+                })
+              }
+            >
+              Clear filters
+            </Button>
+          }
         />
       ) : (
         <div className="mt-4 grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
