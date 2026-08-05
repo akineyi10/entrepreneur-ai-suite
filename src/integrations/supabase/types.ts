@@ -422,6 +422,63 @@ export type Database = {
         }
         Relationships: []
       }
+      import_jobs: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          entity: string
+          error_message: string | null
+          failed_rows: number
+          filename: string | null
+          finished_at: string | null
+          id: string
+          imported_rows: number
+          report: Json
+          source_format: string
+          started_at: string
+          status: string
+          total_rows: number
+          updated_at: string
+          valid_rows: number
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          entity: string
+          error_message?: string | null
+          failed_rows?: number
+          filename?: string | null
+          finished_at?: string | null
+          id?: string
+          imported_rows?: number
+          report?: Json
+          source_format?: string
+          started_at?: string
+          status?: string
+          total_rows?: number
+          updated_at?: string
+          valid_rows?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          entity?: string
+          error_message?: string | null
+          failed_rows?: number
+          filename?: string | null
+          finished_at?: string | null
+          id?: string
+          imported_rows?: number
+          report?: Json
+          source_format?: string
+          started_at?: string
+          status?: string
+          total_rows?: number
+          updated_at?: string
+          valid_rows?: number
+        }
+        Relationships: []
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
