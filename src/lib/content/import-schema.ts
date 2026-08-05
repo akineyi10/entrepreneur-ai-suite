@@ -79,7 +79,9 @@ export interface ValidationReport {
   parseError: string | null;
 }
 
-const ID_PATTERN = /^[A-Z]{1,3}-\d{3}$/;
+import { ASSET_ID_PATTERN, prefixMatchesType, typeForId } from "@/lib/content/asset-index";
+
+const ID_PATTERN = ASSET_ID_PATTERN;
 const DIFFICULTIES: AssetDifficulty[] = ["Beginner", "Intermediate", "Advanced"];
 
 function asStringArray(value: unknown): string[] {
@@ -200,7 +202,11 @@ export function sampleImportPayload(entity: ImportEntity): string {
 }
 
 /** Parses and validates a pasted JSON or CSV payload for a bulk import. */
-export function validateImport(raw: string, entity: ImportEntity): ValidationReport {
+export function validateImport(
+  raw: string,
+  entity: ImportEntity,
+  knownIds: string[] = [],
+): ValidationReport {
   const empty: ValidationReport = {
     rows: [],
     validCount: 0,
@@ -234,6 +240,7 @@ export function validateImport(raw: string, entity: ImportEntity): ValidationRep
 
   const expectedType = ENTITY_TYPE[entity];
   const seen = new Set<string>();
+  const known = new Set(knownIds);
 
   const rows: ValidatedRow[] = parsed.map((item, index) => {
     const errors: string[] = [];
@@ -271,6 +278,16 @@ export function validateImport(raw: string, entity: ImportEntity): ValidationRep
     const related = asStringArray(record["related"]);
     const mistakes = asStringArray(record["mistakes"]);
     const aiPrompt = str(record["ai_prompt"] ?? record["aiPrompt"]);
+
+    if (id && ID_PATTERN.test(id) && ASSET_TYPES.includes(type) && !prefixMatchesType(id, type))
+      errors.push(`id prefix expects type ${typeForId(id)}`);
+
+    for (const rel of related) {
+      const target = rel.toUpperCase();
+      if (!ID_PATTERN.test(target)) errors.push(`Related id "${rel}" is not a valid asset ID`);
+      else if (!known.has(target) && !seen.has(target) && known.size > 0)
+        warnings.push(`Related id ${target} is not in the index yet`);
+    }
 
     if (steps.length === 0) warnings.push("No steps — members see an empty instructions block");
     if (tags.length === 0) warnings.push("No tags — harder to find in search");
