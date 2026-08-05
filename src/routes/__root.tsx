@@ -86,6 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs.",
       },
       { name: "author", content: "AI Business Hub" },
+      {
+        name: "google-site-verification",
+        content: "UfuOlrKbjdKXNfHQleLTzVgGy1sMPmUm4lsaSGDYMGw",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
