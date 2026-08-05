@@ -27,6 +27,9 @@ type AssetRow = {
   featured?: boolean | null;
   download_url?: string | null;
   sort_order?: number | null;
+  author_label?: string | null;
+  reviewer_label?: string | null;
+  published_at?: string | null;
 };
 
 /**
@@ -35,7 +38,7 @@ type AssetRow = {
  * `get_asset_content` database function.
  */
 const SELECT =
-  "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,related,created_at,updated_at,difficulty,estimated_minutes,featured,download_url,sort_order";
+  "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,related,created_at,updated_at,difficulty,estimated_minutes,featured,download_url,sort_order,author_label,reviewer_label,published_at";
 
 export function toAsset(row: AssetRow): Asset {
   return {
@@ -63,6 +66,9 @@ export function toAsset(row: AssetRow): Asset {
     featured: row.featured ?? false,
     downloadUrl: row.download_url ?? null,
     sortOrder: row.sort_order ?? 0,
+    author: row.author_label ?? undefined,
+    reviewer: row.reviewer_label ?? null,
+    publishedAt: row.published_at ? row.published_at.slice(0, 10) : null,
   };
 }
 
