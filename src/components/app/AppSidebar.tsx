@@ -33,6 +33,8 @@ import {
   Bell,
   Sparkle,
   LifeBuoy,
+  ShoppingCart,
+  KeyRound,
 } from "lucide-react";
 
 export interface NavItem {
@@ -69,7 +71,10 @@ export const navItems: NavItem[] = [
   { title: "Favorites", to: "/vault", search: { view: "favorites" }, icon: Star },
   { title: "My Library", to: "/my-library", icon: Library },
   { title: "Downloads", to: "/downloads", icon: Download },
+  { title: "Cart", to: "/cart", icon: ShoppingCart },
   { title: "Orders & licenses", to: "/orders", icon: Receipt },
+  { title: "Licences", to: "/licenses", icon: KeyRound },
+  { title: "Membership", to: "/subscription", icon: CreditCard },
   { title: "Billing", to: "/billing", icon: CreditCard },
   { title: "Product updates", to: "/updates", icon: Sparkle },
   { title: "Notifications", to: "/notifications", icon: Bell },

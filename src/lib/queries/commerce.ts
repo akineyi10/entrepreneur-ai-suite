@@ -26,6 +26,9 @@ export interface Product {
   faqs: ProductFaq[];
   collectionSlug: string | null;
   assetIds: string[];
+  productType: "one_time" | "subscription" | "bundle";
+  recurringInterval: string | null;
+  bundleProductSlugs: string[];
 }
 
 export interface ProductRelease {
@@ -62,7 +65,7 @@ export interface DownloadRecord {
 }
 
 const PRODUCT_SELECT =
-  "slug,title,subtitle,summary,overview,category,version,access_type,price_label,price_id,price_cents,cover_accent,highlights,faqs,collection_slug,sort_order,product_assets(asset_id,position)";
+  "slug,title,subtitle,summary,overview,category,version,access_type,price_label,price_id,price_cents,cover_accent,highlights,faqs,collection_slug,sort_order,product_type,recurring_interval,bundle_product_slugs,product_assets(asset_id,position)";
 
 type ProductRow = {
   slug: string;
@@ -80,6 +83,9 @@ type ProductRow = {
   highlights: string[] | null;
   faqs: unknown;
   collection_slug: string | null;
+  product_type: string | null;
+  recurring_interval: string | null;
+  bundle_product_slugs: string[] | null;
   product_assets: { asset_id: string; position: number }[] | null;
 };
 
@@ -104,6 +110,11 @@ function toProduct(row: ProductRow): Product {
     assetIds: [...(row.product_assets ?? [])]
       .sort((a, b) => a.position - b.position)
       .map((p) => p.asset_id),
+    productType: (row.product_type === "subscription" || row.product_type === "bundle"
+      ? row.product_type
+      : "one_time") as Product["productType"],
+    recurringInterval: row.recurring_interval ?? null,
+    bundleProductSlugs: row.bundle_product_slugs ?? [],
   };
 }
 

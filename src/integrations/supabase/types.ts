@@ -217,6 +217,41 @@ export type Database = {
         }
         Relationships: []
       }
+      cart_items: {
+        Row: {
+          created_at: string
+          id: string
+          product_slug: string
+          quantity: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          product_slug: string
+          quantity?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          product_slug?: string
+          quantity?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_product_slug_fkey"
+            columns: ["product_slug"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       collection_assets: {
         Row: {
           asset_id: string
@@ -479,6 +514,62 @@ export type Database = {
         }
         Relationships: []
       }
+      licenses: {
+        Row: {
+          activations: number
+          created_at: string
+          expires_at: string | null
+          id: string
+          issued_at: string
+          license_key: string
+          license_type: string
+          order_id: string | null
+          product_slug: string
+          seats: number
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          activations?: number
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          issued_at?: string
+          license_key: string
+          license_type?: string
+          order_id?: string | null
+          product_slug: string
+          seats?: number
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          activations?: number
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          issued_at?: string
+          license_key?: string
+          license_type?: string
+          order_id?: string | null
+          product_slug?: string
+          seats?: number
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "licenses_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_subscribers: {
         Row: {
           created_at: string
@@ -699,9 +790,54 @@ export type Database = {
           },
         ]
       }
+      product_reviews: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          product_slug: string
+          rating: number
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          product_slug: string
+          rating: number
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          product_slug?: string
+          rating?: number
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_reviews_product_slug_fkey"
+            columns: ["product_slug"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       products: {
         Row: {
           access_type: string
+          bundle_product_slugs: string[]
           category: string
           collection_slug: string | null
           cover_accent: string
@@ -712,6 +848,8 @@ export type Database = {
           price_cents: number | null
           price_id: string | null
           price_label: string
+          product_type: string
+          recurring_interval: string | null
           slug: string
           sort_order: number
           subtitle: string
@@ -722,6 +860,7 @@ export type Database = {
         }
         Insert: {
           access_type?: string
+          bundle_product_slugs?: string[]
           category?: string
           collection_slug?: string | null
           cover_accent?: string
@@ -732,6 +871,8 @@ export type Database = {
           price_cents?: number | null
           price_id?: string | null
           price_label?: string
+          product_type?: string
+          recurring_interval?: string | null
           slug: string
           sort_order?: number
           subtitle?: string
@@ -742,6 +883,7 @@ export type Database = {
         }
         Update: {
           access_type?: string
+          bundle_product_slugs?: string[]
           category?: string
           collection_slug?: string | null
           cover_accent?: string
@@ -752,6 +894,8 @@ export type Database = {
           price_cents?: number | null
           price_id?: string | null
           price_label?: string
+          product_type?: string
+          recurring_interval?: string | null
           slug?: string
           sort_order?: number
           subtitle?: string
@@ -960,6 +1104,102 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      subscription_plans: {
+        Row: {
+          active: boolean
+          created_at: string
+          currency: string
+          features: string[]
+          name: string
+          price_cents: number
+          price_id: string | null
+          recurring_interval: string | null
+          sort_order: number
+          tagline: string
+          tier: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          currency?: string
+          features?: string[]
+          name: string
+          price_cents?: number
+          price_id?: string | null
+          recurring_interval?: string | null
+          sort_order?: number
+          tagline?: string
+          tier: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          currency?: string
+          features?: string[]
+          name?: string
+          price_cents?: number
+          price_id?: string | null
+          recurring_interval?: string | null
+          sort_order?: number
+          tagline?: string
+          tier?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string | null
+          environment: string
+          id: string
+          plan_tier: string
+          price_id: string
+          product_id: string | null
+          status: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          plan_tier?: string
+          price_id?: string
+          product_id?: string | null
+          status?: string
+          stripe_customer_id: string
+          stripe_subscription_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          environment?: string
+          id?: string
+          plan_tier?: string
+          price_id?: string
+          product_id?: string | null
+          status?: string
+          stripe_customer_id?: string
+          stripe_subscription_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       user_achievements: {
         Row: {

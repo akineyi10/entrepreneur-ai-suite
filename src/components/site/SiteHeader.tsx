@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Sparkles, X } from "lucide-react";
+import { Menu, ShoppingCart, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useSignOut } from "@/hooks/use-sign-out";
+import { useCart } from "@/lib/queries/cart";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -11,6 +12,7 @@ const links = [
   { label: "Business Systems", to: "/business-systems" },
   { label: "Library", to: "/library" },
   { label: "Store", to: "/store" },
+  { label: "Pricing", to: "/pricing" },
   { label: "Resources", to: "/resources" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
@@ -22,6 +24,7 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { session, displayName } = useAuth();
   const signOut = useSignOut();
+  const { count } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -71,6 +74,16 @@ export function SiteHeader() {
         <div className="hidden items-center gap-2 lg:flex">
           {session ? (
             <>
+              <Button variant="ghost" asChild className="relative text-ink">
+                <Link to="/cart" aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}>
+                  <ShoppingCart className="size-4.5" aria-hidden="true" />
+                  {count > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 flex size-4.5 items-center justify-center rounded-full bg-primary text-[0.62rem] font-semibold text-primary-foreground">
+                      {count}
+                    </span>
+                  )}
+                </Link>
+              </Button>
               <Button variant="ghost" asChild className="text-ink">
                 <Link to="/dashboard">{displayName}'s workspace</Link>
               </Button>
