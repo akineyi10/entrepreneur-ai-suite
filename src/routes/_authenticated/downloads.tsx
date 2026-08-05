@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Check, Download } from "lucide-react";
 import { toast } from "sonner";
+import { track } from "@/lib/analytics";
 import { AppShell } from "@/components/app/AppShell";
 import { EmptyState, ErrorState, LoadingBlock } from "@/components/state/DataStates";
 import { StatusBadge } from "@/components/vault/StatusBadge";
@@ -109,6 +110,7 @@ function DownloadCenter() {
                           version: product.version,
                         }),
                       );
+                      track("asset_download", { product: product.slug, count: items.length });
                       toast.success(`${product.title} queued`, {
                         description: "Demo delivery — files are served once storage is connected.",
                       });

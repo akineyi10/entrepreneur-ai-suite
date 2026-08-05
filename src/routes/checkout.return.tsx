@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { productsQuery } from "@/lib/queries/commerce";
+import { track } from "@/lib/analytics";
 
 export const Route = createFileRoute("/checkout/return")({
   head: () => ({
@@ -50,6 +52,15 @@ function CheckoutReturnPage() {
     (p) => p.slug === (order.data?.product_slug ?? productSlug),
   );
   const settled = Boolean(order.data);
+
+  useEffect(() => {
+    if (!order.data) return;
+    track("purchase", {
+      product: order.data.product_slug,
+      order_ref: order.data.order_ref,
+      amount: order.data.amount_label,
+    });
+  }, [order.data]);
 
   return (
     <PageShell>

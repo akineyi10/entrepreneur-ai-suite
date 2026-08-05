@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/use-auth";
+import { trackPageView } from "@/lib/analytics";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -97,8 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "AI Business Hub™ — Build a Smarter Business with AI" },
       { property: "og:description", content: "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs." },
       { name: "twitter:description", content: "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/edaa8b9c-8aa3-4cde-ad84-049904d45976/id-preview-8d8659bd--fbc9cb7c-d5e4-417c-8106-6aa99be3b742.lovable.app-1785765236685.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/edaa8b9c-8aa3-4cde-ad84-049904d45976/id-preview-8d8659bd--fbc9cb7c-d5e4-417c-8106-6aa99be3b742.lovable.app-1785765236685.png" },
+      { property: "og:image", content: "https://www.aibusinesshubcom.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://www.aibusinesshubcom.com/og-image.jpg" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -166,6 +167,14 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    trackPageView(window.location.pathname + window.location.search, document.title);
+    return router.subscribe("onResolved", ({ toLocation }) => {
+      trackPageView(toLocation.href, document.title);
+    });
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>

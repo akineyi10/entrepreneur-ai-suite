@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Check, History, Lock, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import { track } from "@/lib/analytics";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { ProductCard } from "@/components/store/ProductCard";
 import { StatusBadge } from "@/components/vault/StatusBadge";
@@ -157,6 +158,7 @@ function ProductDetailPage() {
   const canBuy = isPaid && Boolean(product.priceId) && paymentsConfigured();
 
   const startPurchase = () => {
+    track("checkout_start", { product: product.slug, price: product.priceLabel });
     if (canBuy) {
       openCheckout({
         priceId: product.priceId as string,

@@ -1,9 +1,16 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { useCatalogStats } from "@/lib/queries/catalog";
 import { HeroDashboard } from "./HeroDashboard";
 
 export function Hero() {
+  const stats = useCatalogStats();
+  const strip = [
+    { label: "Assets in the vault", value: stats.assets },
+    { label: "Business systems", value: stats.systems },
+    { label: "Product bundles", value: stats.products },
+  ];
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div
@@ -35,6 +42,19 @@ export function Hero() {
               <Link to="/library">Explore the Library</Link>
             </Button>
           </div>
+
+          {!stats.isLoading && stats.assets > 0 && (
+            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+              {strip.map((s) => (
+                <div key={s.label}>
+                  <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                    {s.label}
+                  </dt>
+                  <dd className="mt-1 font-display text-2xl font-semibold text-ink">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
 
         <div className="relative animate-rise [animation-delay:120ms]">

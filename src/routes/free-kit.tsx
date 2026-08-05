@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { LoadingBlock } from "@/components/state/DataStates";
 import { useAuth } from "@/hooks/use-auth";
 import { productsQuery, useEntitlements } from "@/lib/queries/commerce";
+import { useLeadCapture } from "@/lib/queries/newsletter";
+import { track } from "@/lib/analytics";
 
 const KIT_SLUG = "quickstart-kit";
 const title = "Free AI Business QuickStart Kit™ — AI Business Hub™";
@@ -33,6 +35,7 @@ function FreeKitPage() {
   const { userId } = useAuth();
   const products = useQuery(productsQuery);
   const { slugs, acquire } = useEntitlements();
+  const subscribe = useLeadCapture();
   const [email, setEmail] = useState("");
   const [claimed, setClaimed] = useState(false);
 
@@ -43,9 +46,10 @@ function FreeKitPage() {
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!email.trim() || !kit) return;
+    subscribe.mutate({ email, source: "free-kit", userId });
     if (!userId) {
       toast.info("Create a free account", {
-        description: "Your kit is added to My Library as soon as you're signed in.",
+        description: "We've saved your email — the kit lands in My Library once you're signed in.",
       });
       return;
     }
@@ -58,7 +62,10 @@ function FreeKitPage() {
         version: kit.version,
       },
       {
-        onSuccess: () => setClaimed(true),
+        onSuccess: () => {
+          setClaimed(true);
+          track("asset_download", { product: kit.slug, source: "free-kit" });
+        },
         onError: (err) =>
           toast.error("Could not claim the kit", { description: (err as Error).message }),
       },

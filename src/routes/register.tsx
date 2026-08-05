@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { track } from "@/lib/analytics";
 import { AuthLayout } from "@/components/site/AuthCard";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -53,6 +54,7 @@ function RegisterPage() {
           toast.error("Could not create your account", { description: error.message });
           return;
         }
+        track("sign_up", { method: "email" });
         if (data.session) {
           toast.success("Workspace created", { description: "Opening your dashboard." });
           void navigate({ to: "/welcome" });

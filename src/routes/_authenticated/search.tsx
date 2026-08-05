@@ -12,6 +12,7 @@ import { productsQuery } from "@/lib/queries/commerce";
 import { systemsQuery } from "@/lib/queries/systems";
 import { searchEverything, type SearchHit } from "@/lib/ai/search";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics";
 
 export const Route = createFileRoute("/_authenticated/search")({
   validateSearch: (s: Record<string, unknown>) => ({
@@ -110,6 +111,7 @@ function SearchPage() {
               value={q}
               autoFocus
               onChange={(e) => setQ(e.target.value)}
+              onBlur={() => q.trim() && track("search", { query: q.trim(), surface: "global" })}
               placeholder="pricing, onboarding, content calendar…"
               className="h-12 rounded-xl pl-10"
             />
