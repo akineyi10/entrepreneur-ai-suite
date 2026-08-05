@@ -93,7 +93,7 @@ function FilterChip({
 
 function VaultPage() {
   const search = Route.useSearch();
-  const navigate = useNavigate({ from: "/vault" });
+  const navigate = useNavigate({ from: "/vault/" });
   const { ids: favorites, toggle } = useFavorites();
   const assetsResult = useQuery(assetsQuery);
   const collectionsResult = useQuery(collectionsQuery);

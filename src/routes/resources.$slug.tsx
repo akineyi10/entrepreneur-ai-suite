@@ -78,7 +78,7 @@ export const Route = createFileRoute("/resources/$slug")({
       <div className="container-page py-40 text-center">
         <h1 className="text-2xl font-semibold text-ink">Resource not found</h1>
         <Button asChild className="mt-6">
-          <Link to="/resources">Back to resources</Link>
+          <Link to="/resources" search={{ q: "", kind: "All" }}>Back to resources</Link>
         </Button>
       </div>
     </PageShell>
@@ -94,7 +94,7 @@ function ArticlePage() {
     <PageShell>
       <article className="container-page max-w-3xl pt-32 pb-16 sm:pt-40">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-          <Link to="/resources" className="hover:text-primary">
+          <Link to="/resources" search={{ q: "", kind: "All" }} className="hover:text-primary">
             Resources
           </Link>
           <span className="px-2">/</span>

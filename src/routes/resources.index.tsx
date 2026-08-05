@@ -64,7 +64,7 @@ export const Route = createFileRoute("/resources/")({
 
 function ResourcesIndex() {
   const { q, kind } = Route.useSearch();
-  const navigate = useNavigate({ from: "/resources" });
+  const navigate = useNavigate({ from: "/resources/" });
 
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();

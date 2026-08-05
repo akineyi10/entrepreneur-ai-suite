@@ -94,7 +94,7 @@ export function SiteHeader() {
           ) : (
             <>
               <Button variant="ghost" asChild className="text-ink">
-                <Link to="/login">Sign In</Link>
+                <Link to="/login" search={{ redirect: undefined }}>Sign In</Link>
               </Button>
               <Button asChild className="rounded-xl shadow-soft">
                 <Link to="/register">Get Started</Link>
@@ -148,7 +148,7 @@ export function SiteHeader() {
               ) : (
                 <>
                   <Button variant="outline" asChild className="flex-1 rounded-xl">
-                    <Link to="/login">Sign In</Link>
+                    <Link to="/login" search={{ redirect: undefined }}>Sign In</Link>
                   </Button>
                   <Button asChild className="flex-1 rounded-xl">
                     <Link to="/register">Get Started</Link>

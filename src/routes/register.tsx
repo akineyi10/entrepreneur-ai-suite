@@ -67,7 +67,7 @@ function RegisterPage() {
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/login" className="rounded-md font-medium text-primary hover:underline">
+          <Link to="/login" search={{ redirect: undefined }} className="rounded-md font-medium text-primary hover:underline">
             Sign in
           </Link>
         </>
