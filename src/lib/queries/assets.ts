@@ -4,6 +4,7 @@ import type { Asset, AssetDifficulty, AssetStatus, AssetType } from "@/data/asse
 
 type AssetRow = {
   id: string;
+  slug?: string | null;
   title: string;
   subtitle: string;
   type: string;
@@ -12,6 +13,7 @@ type AssetRow = {
   status: string;
   tags: string[];
   summary: string;
+  description?: string | null;
   purpose: string;
   why_it_matters: string;
   when_to_use: string;
@@ -30,6 +32,12 @@ type AssetRow = {
   author_label?: string | null;
   reviewer_label?: string | null;
   published_at?: string | null;
+  collection_slug?: string | null;
+  thumbnail_url?: string | null;
+  hero_image_url?: string | null;
+  seo_title?: string | null;
+  seo_description?: string | null;
+  visibility?: string | null;
 };
 
 /**
@@ -38,11 +46,12 @@ type AssetRow = {
  * `get_asset_content` database function.
  */
 const SELECT =
-  "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,related,created_at,updated_at,difficulty,estimated_minutes,featured,download_url,sort_order,author_label,reviewer_label,published_at";
+  "id,slug,title,subtitle,type,category,version,status,tags,summary,description,purpose,why_it_matters,when_to_use,related,created_at,updated_at,difficulty,estimated_minutes,featured,download_url,sort_order,author_label,reviewer_label,published_at,collection_slug,thumbnail_url,hero_image_url,seo_title,seo_description,visibility";
 
 export function toAsset(row: AssetRow): Asset {
   return {
     id: row.id,
+    slug: row.slug ?? undefined,
     title: row.title,
     subtitle: row.subtitle,
     type: row.type as AssetType,
@@ -51,6 +60,7 @@ export function toAsset(row: AssetRow): Asset {
     status: row.status as AssetStatus,
     tags: row.tags ?? [],
     summary: row.summary,
+    description: row.description || row.summary,
     purpose: row.purpose,
     whyItMatters: row.why_it_matters,
     whenToUse: row.when_to_use,
@@ -69,6 +79,12 @@ export function toAsset(row: AssetRow): Asset {
     author: row.author_label ?? undefined,
     reviewer: row.reviewer_label ?? null,
     publishedAt: row.published_at ? row.published_at.slice(0, 10) : null,
+    collectionSlug: row.collection_slug ?? null,
+    thumbnailUrl: row.thumbnail_url ?? null,
+    heroImageUrl: row.hero_image_url ?? null,
+    seoTitle: row.seo_title ?? null,
+    seoDescription: row.seo_description ?? null,
+    visibility: row.visibility ?? "public",
   };
 }
 
