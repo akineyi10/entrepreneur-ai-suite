@@ -59,9 +59,14 @@ function AdminImport() {
   const refreshCatalog = useRefreshCatalog();
 
   const knownIds = useMemo(() => (existing.data ?? []).map((a) => a.id), [existing.data]);
+  const knownSlugs = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const a of existing.data ?? []) if (a.slug) map[a.slug] = a.id;
+    return map;
+  }, [existing.data]);
   const report = useMemo(
-    () => validateImport(raw, entity, { knownIds, autoLink: true }),
-    [raw, entity, knownIds],
+    () => validateImport(raw, entity, { knownIds, knownSlugs, autoLink: true }),
+    [raw, entity, knownIds, knownSlugs],
   );
 
   const template = ENTITY_TEMPLATES[entity];
@@ -231,7 +236,8 @@ function AdminImport() {
           </Button>
           <span className="text-xs text-muted-foreground" aria-live="polite">
             {report.rows.length} parsed · {report.validCount} valid · {report.errorCount} errors ·{" "}
-            {report.warningCount} warnings · {report.duplicateIds.length} duplicate IDs
+            {report.warningCount} warnings · {report.duplicateIds.length} duplicate IDs ·{" "}
+            {report.duplicateSlugs.length} duplicate slugs
           </span>
           {autoLinkedCount > 0 && (
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">

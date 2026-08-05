@@ -3,7 +3,7 @@ import type { AssetImportRow } from "@/lib/content/import-schema";
 
 /** Columns readable by an admin session (premium body columns are withheld). */
 const SNAPSHOT_SELECT =
-  "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,related,difficulty,estimated_minutes,featured,download_url,sort_order,author_label,reviewer_label,published_at";
+  "id,slug,title,subtitle,type,category,version,status,tags,summary,description,purpose,why_it_matters,when_to_use,related,difficulty,estimated_minutes,featured,download_url,sort_order,author_label,reviewer_label,published_at,collection_slug,thumbnail_url,hero_image_url,seo_title,seo_description,visibility";
 
 export type ImportPhase = "idle" | "snapshot" | "writing" | "rollback" | "done" | "failed";
 
@@ -127,12 +127,40 @@ export async function runAssetImport({
     message: "Import complete.",
   });
 
+  await distributeToCollections(payload);
+
   return {
     imported: processed,
     failed: 0,
     rolledBack: false,
     error: null,
   };
+}
+
+/**
+ * Content Population Engine: an imported asset that names a collection is
+ * automatically added to that collection so every collection page, library
+ * view and search facet picks it up without a second manual step.
+ */
+async function distributeToCollections(rows: AssetImportRow[]) {
+  const links = rows
+    .filter((r) => Boolean(r.collection_slug))
+    .map((r, i) => ({
+      collection_slug: r.collection_slug as string,
+      asset_id: r.id,
+      position: r.sort_order || i + 1,
+    }));
+  if (links.length === 0) return;
+  const { data: collections } = await supabase.from("collections").select("slug");
+  const valid = new Set((collections ?? []).map((c) => c.slug));
+  const known = links.filter((l) => valid.has(l.collection_slug));
+  for (const chunk of chunkList(known, 200)) {
+    if (chunk.length > 0) {
+      await supabase
+        .from("collection_assets")
+        .upsert(chunk, { onConflict: "collection_slug,asset_id" });
+    }
+  }
 }
 
 /** Restores pre-import state: deletes new rows, reverts overwritten ones. */

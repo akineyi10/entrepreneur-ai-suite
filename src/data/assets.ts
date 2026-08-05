@@ -18,6 +18,8 @@ export type AssetStatus = "Draft" | "In Review" | "Approved" | "Published" | "Ar
 
 export interface Asset {
   id: string;
+  /** Permanent URL-safe handle, unique across the catalogue. */
+  slug?: string | undefined;
   title: string;
   subtitle: string;
   type: AssetType;
@@ -26,6 +28,8 @@ export interface Asset {
   status: AssetStatus;
   tags: string[];
   summary: string;
+  /** Long-form description shown on the detail page. Falls back to summary. */
+  description?: string | undefined;
   purpose: string;
   whyItMatters: string;
   whenToUse: string;
@@ -46,6 +50,13 @@ export interface Asset {
   author?: string | undefined;
   reviewer?: string | null;
   publishedAt?: string | null;
+  /** Catalogue placement and presentation. */
+  collectionSlug?: string | null;
+  thumbnailUrl?: string | null;
+  heroImageUrl?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  visibility?: string | undefined;
   /** True when the premium body content is withheld (no entitlement). */
   locked?: boolean;
 }

@@ -22,10 +22,12 @@ import {
 } from "@/data/assets";
 import { DIFFICULTIES, difficultyOf, estimatedMinutes } from "@/data/asset-meta";
 import { useUpsertAsset, type AssetWrite } from "@/lib/queries/asset-admin";
+import { slugify } from "@/lib/content/import-templates";
 
 function blank(): AssetWrite {
   return {
     id: "",
+    slug: "",
     title: "",
     subtitle: "",
     type: "Framework",
@@ -54,6 +56,7 @@ function fromAsset(asset: Asset): AssetWrite {
   return {
     ...blank(),
     id: asset.id,
+    slug: slugify(`${asset.title} ${asset.id}`),
     title: asset.title,
     subtitle: asset.subtitle,
     type: asset.type,
@@ -112,7 +115,11 @@ export function AssetEditorDialog({
       return;
     }
     upsert.mutate(
-      { ...form, id: form.id.trim().toUpperCase() },
+      {
+        ...form,
+        id: form.id.trim().toUpperCase(),
+        slug: form.slug.trim() || slugify(`${form.title} ${form.id}`),
+      },
       {
         onSuccess: () => {
           toast.success(asset ? `${form.id} updated` : `${form.id} created`);

@@ -25,6 +25,7 @@ export const sampleCsvPayload = csvTemplate;
 
 export interface AssetImportRow {
   id: string;
+  slug: string;
   title: string;
   subtitle: string;
   type: AssetType;
@@ -33,6 +34,7 @@ export interface AssetImportRow {
   status: AssetStatus;
   tags: string[];
   summary: string;
+  description: string;
   purpose: string;
   why_it_matters: string;
   when_to_use: string;
@@ -48,6 +50,12 @@ export interface AssetImportRow {
   sort_order: number;
   author_label: string;
   reviewer_label: string | null;
+  collection_slug: string | null;
+  thumbnail_url: string | null;
+  hero_image_url: string | null;
+  seo_title: string | null;
+  seo_description: string | null;
+  visibility: string;
 }
 
 export interface ValidatedRow {
@@ -69,6 +77,7 @@ export interface ValidationReport {
   errorCount: number;
   warningCount: number;
   duplicateIds: string[];
+  duplicateSlugs: string[];
   parseError: string | null;
   format: "json" | "csv" | null;
 }
@@ -189,6 +198,8 @@ export function autoLinkChain(
 export interface ValidateOptions {
   /** IDs already present in the vault, used for relationship validation. */
   knownIds?: string[];
+  /** Slugs already present in the vault, used for duplicate slug detection. */
+  knownSlugs?: Record<string, string>;
   /** Automatically link the module chain by matching ID numbers. */
   autoLink?: boolean;
 }
@@ -199,13 +210,14 @@ export function validateImport(
   entity: ImportEntity,
   options: ValidateOptions = {},
 ): ValidationReport {
-  const { knownIds = [], autoLink = true } = options;
+  const { knownIds = [], knownSlugs = {}, autoLink = true } = options;
   const empty: ValidationReport = {
     rows: [],
     validCount: 0,
     errorCount: 0,
     warningCount: 0,
     duplicateIds: [],
+    duplicateSlugs: [],
     parseError: null,
     format: null,
   };
@@ -240,6 +252,8 @@ export function validateImport(
   const expectedType = template.assetType;
   const seen = new Set<string>();
   const duplicates = new Set<string>();
+  const seenSlugs = new Set<string>();
+  const duplicateSlugs = new Set<string>();
   const known = new Set(knownIds.map((i) => i.toUpperCase()));
 
   const rows: ValidatedRow[] = (parsed as unknown[]).map((item, index) => {
@@ -253,6 +267,7 @@ export function validateImport(
     const status = (str(record["status"]) || "Draft") as AssetStatus;
     const category = str(record["category"]);
     const summary = str(record["summary"]);
+    const slug = slugify(str(record["slug"]) || title || id || `row-${index + 1}`);
 
     if (!id) errors.push("Missing id");
     else if (!ASSET_ID_PATTERN.test(id)) errors.push("id must look like F-011");
@@ -261,6 +276,16 @@ export function validateImport(
       duplicates.add(id);
     }
     if (id) seen.add(id);
+
+    if (!slug) errors.push("Could not derive a slug");
+    else if (seenSlugs.has(slug)) {
+      errors.push(`Duplicate slug "${slug}" in this payload`);
+      duplicateSlugs.add(slug);
+    } else if (knownSlugs[slug] && knownSlugs[slug] !== id) {
+      errors.push(`Slug "${slug}" already belongs to ${knownSlugs[slug]}`);
+      duplicateSlugs.add(slug);
+    }
+    if (slug) seenSlugs.add(slug);
 
     for (const field of template.required) {
       if (field === "id" || field === "type") continue;
@@ -304,7 +329,7 @@ export function validateImport(
       index,
       id: id || `row ${index + 1}`,
       title: title || "—",
-      slug: slugify(title || id || `row-${index + 1}`),
+      slug,
       status,
       errors,
       warnings,
@@ -312,6 +337,7 @@ export function validateImport(
       row: ok
         ? {
             id,
+            slug,
             title,
             subtitle: str(record["subtitle"]) || `${type} · ${category}`,
             type,
@@ -320,6 +346,7 @@ export function validateImport(
             status,
             tags,
             summary,
+            description: str(record["description"] ?? record["full_description"]) || summary,
             purpose: str(record["purpose"] ?? record["summary"]),
             why_it_matters: str(record["why_it_matters"] ?? record["whyItMatters"]),
             when_to_use: str(record["when_to_use"] ?? record["whenToUse"]),
@@ -335,6 +362,12 @@ export function validateImport(
             sort_order: num(record["sort_order"] ?? record["sortOrder"], 0),
             author_label: str(record["author_label"] ?? record["author"]) || "AI Business Hub",
             reviewer_label: str(record["reviewer_label"] ?? record["reviewer"]) || null,
+            collection_slug: str(record["collection_slug"] ?? record["collection"]) || null,
+            thumbnail_url: str(record["thumbnail_url"] ?? record["thumbnail"]) || null,
+            hero_image_url: str(record["hero_image_url"] ?? record["hero_image"]) || null,
+            seo_title: str(record["seo_title"]) || null,
+            seo_description: str(record["seo_description"]) || null,
+            visibility: str(record["visibility"]) || "public",
           }
         : null,
     };
@@ -348,6 +381,7 @@ export function validateImport(
     errorCount: rows.reduce((n, r) => n + r.errors.length, 0),
     warningCount: rows.reduce((n, r) => n + r.warnings.length, 0),
     duplicateIds: [...duplicates],
+    duplicateSlugs: [...duplicateSlugs],
     parseError: null,
     format,
   };

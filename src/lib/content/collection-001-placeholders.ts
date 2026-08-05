@@ -28,6 +28,7 @@ export function collection001Placeholders(): AssetImportRow[] {
       const title = `Module ${module} ${family.noun} (reserved)`;
       rows.push({
         id,
+        slug: slugify(`${title} ${id}`),
         title,
         subtitle: `${family.noun} · Business Foundations`,
         type: family.type,
@@ -36,6 +37,7 @@ export function collection001Placeholders(): AssetImportRow[] {
         status: "Draft",
         tags: ["collection-001", "business-foundations", slugify(family.noun)],
         summary: `Reserved slot for the Module ${module} ${family.noun.toLowerCase()} in Collection 001 — Business Foundations™.`,
+        description: `Reserved slot for the Module ${module} ${family.noun.toLowerCase()} in Collection 001 — Business Foundations™.`,
         purpose: "Placeholder record awaiting authored content.",
         why_it_matters: "Holds the permanent ID so relationships stay stable.",
         when_to_use: "Replaced when the authored content is imported.",
@@ -53,6 +55,12 @@ export function collection001Placeholders(): AssetImportRow[] {
         sort_order: module,
         author_label: "AI Business Hub",
         reviewer_label: null,
+        collection_slug: "business-foundations",
+        thumbnail_url: null,
+        hero_image_url: null,
+        seo_title: null,
+        seo_description: null,
+        visibility: "public",
       });
     }
   }

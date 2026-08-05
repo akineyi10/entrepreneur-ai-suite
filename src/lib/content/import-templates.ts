@@ -28,10 +28,12 @@ export interface EntityTemplate {
 
 const BASE_REQUIRED = ["id", "title", "type", "category", "summary"];
 const BASE_OPTIONAL = [
+  "slug",
   "subtitle",
   "version",
   "status",
   "tags",
+  "description",
   "purpose",
   "why_it_matters",
   "when_to_use",
@@ -47,6 +49,12 @@ const BASE_OPTIONAL = [
   "sort_order",
   "author_label",
   "reviewer_label",
+  "collection_slug",
+  "thumbnail_url",
+  "hero_image_url",
+  "seo_title",
+  "seo_description",
+  "visibility",
 ];
 
 export const ENTITY_TEMPLATES: Record<ImportEntity, EntityTemplate> = {
@@ -136,6 +144,7 @@ export function slugify(input: string): string {
 
 const TEMPLATE_COLUMNS = [
   "id",
+  "slug",
   "title",
   "subtitle",
   "type",
@@ -144,6 +153,7 @@ const TEMPLATE_COLUMNS = [
   "status",
   "tags",
   "summary",
+  "description",
   "purpose",
   "why_it_matters",
   "when_to_use",
@@ -157,6 +167,12 @@ const TEMPLATE_COLUMNS = [
   "featured",
   "download_url",
   "sort_order",
+  "collection_slug",
+  "thumbnail_url",
+  "hero_image_url",
+  "seo_title",
+  "seo_description",
+  "visibility",
 ];
 
 function exampleRecord(entity: ImportEntity) {
@@ -164,6 +180,7 @@ function exampleRecord(entity: ImportEntity) {
   const type = t.assetType ?? "Download";
   return {
     id: `${t.idPrefix}-001`,
+    slug: slugify(`Example ${type} ${t.idPrefix}-001`),
     title: `Example ${type}`,
     subtitle: `${type} · Foundations`,
     type,
@@ -172,6 +189,7 @@ function exampleRecord(entity: ImportEntity) {
     status: "Draft",
     tags: ["foundations", "collection-001"],
     summary: "One sentence describing what this asset does for the member.",
+    description: "The full description shown on the asset detail page.",
     purpose: "What the member should use it for.",
     why_it_matters: "Why this matters to a business owner.",
     when_to_use: "The moment this asset is the right tool.",
@@ -185,6 +203,12 @@ function exampleRecord(entity: ImportEntity) {
     featured: false,
     download_url: "",
     sort_order: 1,
+    collection_slug: "business-foundations",
+    thumbnail_url: "",
+    hero_image_url: "",
+    seo_title: `Example ${type} — AI Business Hub™`,
+    seo_description: "Search snippet shown in Google results for this asset.",
+    visibility: "public",
   } as Record<string, unknown>;
 }
 

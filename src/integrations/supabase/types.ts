@@ -57,28 +57,36 @@ export type Database = {
           ai_prompt: string
           author_label: string
           category: string
+          collection_slug: string | null
           created_at: string
+          description: string
           difficulty: string
           download_url: string | null
           estimated_minutes: number
           example: string
           featured: boolean
+          hero_image_url: string | null
           id: string
           mistakes: string[]
           published_at: string | null
           purpose: string
           related: string[]
           reviewer_label: string | null
+          seo_description: string | null
+          seo_title: string | null
+          slug: string
           sort_order: number
           status: string
           steps: string[]
           subtitle: string
           summary: string
           tags: string[]
+          thumbnail_url: string | null
           title: string
           type: string
           updated_at: string
           version: string
+          visibility: string
           when_to_use: string
           why_it_matters: string
         }
@@ -86,28 +94,36 @@ export type Database = {
           ai_prompt?: string
           author_label?: string
           category: string
+          collection_slug?: string | null
           created_at?: string
+          description?: string
           difficulty?: string
           download_url?: string | null
           estimated_minutes?: number
           example?: string
           featured?: boolean
+          hero_image_url?: string | null
           id: string
           mistakes?: string[]
           published_at?: string | null
           purpose?: string
           related?: string[]
           reviewer_label?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
+          slug: string
           sort_order?: number
           status?: string
           steps?: string[]
           subtitle?: string
           summary?: string
           tags?: string[]
+          thumbnail_url?: string | null
           title: string
           type: string
           updated_at?: string
           version?: string
+          visibility?: string
           when_to_use?: string
           why_it_matters?: string
         }
@@ -115,28 +131,36 @@ export type Database = {
           ai_prompt?: string
           author_label?: string
           category?: string
+          collection_slug?: string | null
           created_at?: string
+          description?: string
           difficulty?: string
           download_url?: string | null
           estimated_minutes?: number
           example?: string
           featured?: boolean
+          hero_image_url?: string | null
           id?: string
           mistakes?: string[]
           published_at?: string | null
           purpose?: string
           related?: string[]
           reviewer_label?: string | null
+          seo_description?: string | null
+          seo_title?: string | null
+          slug?: string
           sort_order?: number
           status?: string
           steps?: string[]
           subtitle?: string
           summary?: string
           tags?: string[]
+          thumbnail_url?: string | null
           title?: string
           type?: string
           updated_at?: string
           version?: string
+          visibility?: string
           when_to_use?: string
           why_it_matters?: string
         }
