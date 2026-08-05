@@ -20,6 +20,7 @@ import { DIFFICULTIES, difficultyOf } from "@/data/asset-meta";
 import { assetsQuery } from "@/lib/queries/assets";
 import { collectionsQuery } from "@/lib/queries/content";
 import { useFavorites } from "@/lib/queries/user-data";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const title = "Master Asset Vault — AI Business Hub™";
@@ -187,6 +188,7 @@ function VaultPage() {
             value={q}
             placeholder="Search by title, ID, tag, or keyword"
             onChange={(e) => setSearch({ q: e.target.value || undefined })}
+            onBlur={() => q.trim() && track("search", { query: q.trim(), surface: "vault" })}
             className="h-11 rounded-xl pl-10"
           />
         </div>

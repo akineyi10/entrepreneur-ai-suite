@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { track } from "@/lib/analytics";
 import { AuthLayout } from "@/components/site/AuthCard";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -54,6 +55,7 @@ function LoginPage() {
           toast.error("Could not sign in", { description: error.message });
           return;
         }
+        track("sign_in", { method: "email" });
         toast.success("Signed in", { description: "Opening your workspace." });
         void navigate({ to: safePath(search.redirect) });
       }}

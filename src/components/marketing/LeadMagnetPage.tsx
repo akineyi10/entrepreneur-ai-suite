@@ -9,6 +9,8 @@ import { Input } from "@/components/ui/input";
 import { LoadingBlock } from "@/components/state/DataStates";
 import { useAuth } from "@/hooks/use-auth";
 import { productsQuery, useEntitlements } from "@/lib/queries/commerce";
+import { useLeadCapture } from "@/lib/queries/newsletter";
+import { track } from "@/lib/analytics";
 import { emailSequences, type LeadMagnet } from "@/data/marketing";
 
 /**
@@ -19,6 +21,7 @@ export function LeadMagnetPage({ magnet }: { magnet: LeadMagnet }) {
   const { userId } = useAuth();
   const products = useQuery(productsQuery);
   const { slugs, acquire } = useEntitlements();
+  const subscribe = useLeadCapture();
   const [email, setEmail] = useState("");
   const [claimed, setClaimed] = useState(false);
 
@@ -30,9 +33,10 @@ export function LeadMagnetPage({ magnet }: { magnet: LeadMagnet }) {
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!email.trim() || !product) return;
+    subscribe.mutate({ email, source: magnet.productSlug, userId });
     if (!userId) {
       toast.info("Create a free account", {
-        description: "Your download is added to My Library as soon as you're signed in.",
+        description: "We've saved your email — your download unlocks once you're signed in.",
       });
       return;
     }
@@ -47,6 +51,7 @@ export function LeadMagnetPage({ magnet }: { magnet: LeadMagnet }) {
       {
         onSuccess: () => {
           setClaimed(true);
+          track("asset_download", { product: product.slug, source: "lead-magnet" });
           toast.success("Added to My Library", { description: product.title });
         },
         onError: (err) =>

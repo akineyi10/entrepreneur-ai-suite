@@ -7,6 +7,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
+import { useCatalogStats } from "@/lib/queries/catalog";
 
 const railItems = [
   { icon: Sparkles, label: "Overview", active: true },
@@ -17,12 +18,12 @@ const railItems = [
   { icon: Network, label: "Diagrams" },
 ];
 
-const tiles = [
-  { label: "Frameworks", value: "10", tone: "text-primary bg-primary/10" },
-  { label: "AI Prompts", value: "100", tone: "text-sky bg-sky/15" },
-  { label: "Worksheets", value: "25", tone: "text-success bg-success/12" },
-  { label: "Templates", value: "12", tone: "text-ink bg-ink/8" },
-];
+const tileConfig = [
+  { label: "Frameworks", type: "Framework", tone: "text-primary bg-primary/10" },
+  { label: "AI Prompts", type: "Prompt", tone: "text-sky bg-sky/15" },
+  { label: "Worksheets", type: "Worksheet", tone: "text-success bg-success/12" },
+  { label: "Templates", type: "Template", tone: "text-ink bg-ink/8" },
+] as const;
 
 const rows = [
   { id: "FW-001", title: "A.I.M. Framework™", type: "Framework" },
@@ -31,6 +32,11 @@ const rows = [
 ];
 
 export function HeroDashboard() {
+  const { byType } = useCatalogStats();
+  const tiles = tileConfig.map((t) => ({
+    ...t,
+    value: String(byType[t.type] ?? 0),
+  }));
   return (
     <div
       role="img"
