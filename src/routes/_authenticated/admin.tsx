@@ -23,6 +23,7 @@ const tabs = [
   { to: "/admin/assets", label: "Assets", exact: false },
   { to: "/admin/import", label: "Import", exact: false },
   { to: "/admin/launch", label: "Launch readiness", exact: false },
+  { to: "/admin/commerce", label: "Commerce", exact: false },
   { to: "/admin/products", label: "Products", exact: false },
   { to: "/admin/releases", label: "Releases", exact: false },
   { to: "/admin/entitlements", label: "Entitlements", exact: false },
