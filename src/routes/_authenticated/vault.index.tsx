@@ -19,7 +19,14 @@ import {
 import { DIFFICULTIES, difficultyOf } from "@/data/asset-meta";
 import { assetsQuery } from "@/lib/queries/assets";
 import { collectionsQuery } from "@/lib/queries/content";
-import { useFavorites } from "@/lib/queries/user-data";
+import { useFavorites, useProgress } from "@/lib/queries/user-data";
+import {
+  ASSET_SORTS,
+  completedAssetIds,
+  isAssetSort,
+  sortAssets,
+  type AssetSort,
+} from "@/lib/content/asset-experience";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +43,8 @@ interface VaultSearch {
   difficulty?: string | undefined;
   collection?: string | undefined;
   tag?: string | undefined;
+  sort?: AssetSort | undefined;
+  featured?: string | undefined;
 }
 
 export const Route = createFileRoute("/_authenticated/vault/")({
@@ -50,6 +59,8 @@ export const Route = createFileRoute("/_authenticated/vault/")({
       difficulty: str("difficulty"),
       collection: str("collection"),
       tag: str("tag"),
+      sort: isAssetSort(search['sort']) ? search['sort'] : undefined,
+      featured: str("featured"),
     };
   },
   head: () => ({
@@ -95,6 +106,9 @@ function VaultPage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/vault/" });
   const { ids: favorites, toggle } = useFavorites();
+  const { records } = useProgress();
+  const completed = useMemo(() => completedAssetIds(records), [records]);
+  const sort: AssetSort = search.sort ?? "recommended";
   const assetsResult = useQuery(assetsQuery);
   const collectionsResult = useQuery(collectionsQuery);
   const assets = useMemo(() => assetsResult.data ?? [], [assetsResult.data]);
@@ -127,7 +141,7 @@ function VaultPage() {
 
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return assets.filter((a) => {
+    const filtered = assets.filter((a) => {
       if (search.type && a.type !== (search.type as AssetType)) return false;
       if (search.status && a.status !== (search.status as AssetStatus)) return false;
       if (search.category && a.category !== search.category) return false;
@@ -135,12 +149,14 @@ function VaultPage() {
       if (search.tag && !a.tags.includes(search.tag)) return false;
       if (collectionIds && !collectionIds.has(a.id)) return false;
       if (onlyFavorites && !favorites.includes(a.id)) return false;
+      if (search.featured === "1" && !a.featured) return false;
       if (!needle) return true;
       return [a.id, a.title, a.subtitle, a.summary, a.category, a.type, ...a.tags]
         .join(" ")
         .toLowerCase()
         .includes(needle);
     });
+    return sortAssets(filtered, sort);
   }, [
     assets,
     q,
@@ -152,11 +168,21 @@ function VaultPage() {
     collectionIds,
     onlyFavorites,
     favorites,
+    search.featured,
+    sort,
   ]);
 
   const hasFilters =
     Boolean(
-      q || search.type || search.status || search.category || search.difficulty || search.tag || search.collection,
+      q ||
+        search.type ||
+        search.status ||
+        search.category ||
+        search.difficulty ||
+        search.tag ||
+        search.collection ||
+        search.featured ||
+        search.sort,
     ) || onlyFavorites;
 
   return (
@@ -336,6 +362,8 @@ function VaultPage() {
                 difficulty: undefined,
                 collection: undefined,
                 tag: undefined,
+                featured: undefined,
+                sort: undefined,
               })
             }
           >
@@ -345,7 +373,35 @@ function VaultPage() {
         )}
       </section>
 
-      <p aria-live="polite" className="mt-6 text-sm text-muted-foreground">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterChip
+            active={search.featured === "1"}
+            onClick={() => setSearch({ featured: search.featured === "1" ? undefined : "1" })}
+          >
+            Featured only
+          </FilterChip>
+        </div>
+        <div className="flex items-center gap-2">
+          <Label htmlFor="vault-sort" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            Sort
+          </Label>
+          <select
+            id="vault-sort"
+            value={sort}
+            onChange={(e) => setSearch({ sort: isAssetSort(e.target.value) ? e.target.value : undefined })}
+            className="h-11 rounded-xl border border-border bg-background px-3 text-sm text-ink"
+          >
+            {Object.entries(ASSET_SORTS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <p aria-live="polite" className="mt-4 text-sm text-muted-foreground">
         Showing {results.length} of {assets.length} assets
       </p>
 
@@ -393,6 +449,8 @@ function VaultPage() {
                   difficulty: undefined,
                   collection: undefined,
                   tag: undefined,
+                  featured: undefined,
+                  sort: undefined,
                 })
               }
             >
@@ -408,6 +466,7 @@ function VaultPage() {
               asset={asset}
               pool={assets}
               favorite={favorites.includes(asset.id)}
+              completed={completed.has(asset.id)}
               onToggleFavorite={(id) => {
                 toggle.mutate(id, {
                   onSuccess: (added) =>
