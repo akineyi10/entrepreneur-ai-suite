@@ -59,13 +59,15 @@ export function EmptyState({
 }
 
 export function ErrorState({
-  title = "Something went wrong",
-  description = "We couldn't load this data. Please try again.",
+  title = "We couldn't reach the vault",
+  description = "This is usually a temporary connection issue. Retry, or head back to your dashboard and try again in a moment.",
   onRetry,
+  action,
 }: {
   title?: string;
   description?: string;
   onRetry?: () => void;
+  action?: ReactNode;
 }) {
   return (
     <div role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/5 p-8 text-center">
@@ -76,10 +78,15 @@ export function ErrorState({
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
         {description}
       </p>
-      {onRetry ? (
-        <Button variant="outline" className="mt-5 rounded-xl" onClick={onRetry}>
-          Try again
-        </Button>
+      {onRetry || action ? (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          {onRetry ? (
+            <Button variant="outline" className="rounded-xl" onClick={onRetry}>
+              Try again
+            </Button>
+          ) : null}
+          {action}
+        </div>
       ) : null}
     </div>
   );
