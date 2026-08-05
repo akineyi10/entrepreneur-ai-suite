@@ -46,6 +46,7 @@ import { Route as AuthenticatedWeeklyReviewRouteImport } from './routes/_authent
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as CheckoutCancelledRouteImport } from './routes/checkout.cancelled'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
+import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -264,6 +265,11 @@ const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   path: '/checkout/return',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
+  id: '/resources/',
+  path: '/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoreIndexRoute = StoreIndexRouteImport.update({
   id: '/store/',
   path: '/store/',
@@ -469,6 +475,7 @@ export interface FileRoutesByFullPath {
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -535,6 +542,7 @@ export interface FileRoutesByTo {
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/resources': typeof ResourcesIndexRoute
   '/store': typeof StoreIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -603,6 +611,7 @@ export interface FileRoutesById {
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -672,6 +681,7 @@ export interface FileRouteTypes {
     | '/checkout/cancelled'
     | '/checkout/return'
     | '/store/$slug'
+    | '/resources/'
     | '/store/'
     | '/admin/analytics'
     | '/admin/assets'
@@ -738,6 +748,7 @@ export interface FileRouteTypes {
     | '/checkout/cancelled'
     | '/checkout/return'
     | '/store/$slug'
+    | '/resources'
     | '/store'
     | '/admin/assets'
     | '/admin/audit'
@@ -805,6 +816,7 @@ export interface FileRouteTypes {
     | '/checkout/cancelled'
     | '/checkout/return'
     | '/store/$slug'
+    | '/resources/'
     | '/store/'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/assets'
@@ -855,6 +867,7 @@ export interface RootRouteChildren {
   CheckoutCancelledRoute: typeof CheckoutCancelledRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   StoreSlugRoute: typeof StoreSlugRoute
+  ResourcesIndexRoute: typeof ResourcesIndexRoute
   StoreIndexRoute: typeof StoreIndexRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
@@ -1118,6 +1131,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout/return'
       fullPath: '/checkout/return'
       preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/': {
+      id: '/resources/'
+      path: '/resources'
+      fullPath: '/resources/'
+      preLoaderRoute: typeof ResourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/store/': {
@@ -1471,9 +1491,20 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutCancelledRoute: CheckoutCancelledRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   StoreSlugRoute: StoreSlugRoute,
+  ResourcesIndexRoute: ResourcesIndexRoute,
   StoreIndexRoute: StoreIndexRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
