@@ -10,6 +10,8 @@ import { estimatedMinutes } from "@/data/asset-meta";
 import { assetsQuery } from "@/lib/queries/assets";
 import { collectionsQuery } from "@/lib/queries/content";
 import { useFavorites, useProgress } from "@/lib/queries/user-data";
+import { AssetShelf } from "@/components/vault/AssetShelf";
+import { completedAssetIds, sortAssets } from "@/lib/content/asset-experience";
 
 export const Route = createFileRoute("/_authenticated/collections/$slug")({
   head: () => ({
@@ -51,9 +53,9 @@ function CollectionDetail() {
     .map((id) => pool.find((a) => a.id === id))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
-  const completedIds = new Set(
-    records.filter((r) => r.entity_type === "asset" && r.progress >= 100).map((r) => r.entity_id),
-  );
+  const completedIds = completedAssetIds(records);
+  const featured = items.filter((a) => a.featured).slice(0, 3);
+  const newest = sortAssets(items, "newest").slice(0, 3);
   const done = items.filter((a) => completedIds.has(a.id)).length;
   const pct = items.length ? Math.round((done / items.length) * 100) : 0;
   const minutes = items.reduce((sum, a) => sum + estimatedMinutes(a), 0);
@@ -102,6 +104,30 @@ function CollectionDetail() {
         </div>
       </section>
 
+      {items.length > 0 && (
+        <div className="mt-8 grid gap-6 xl:grid-cols-2">
+          <AssetShelf
+            id="collection-featured"
+            title="Start here"
+            description="Featured assets from this collection."
+            items={featured.length > 0 ? featured : items.slice(0, 3)}
+            completedIds={completedIds}
+            surface="collection-featured"
+            emptyTitle="Nothing featured yet"
+            emptyDescription="Featured assets from this collection will appear here."
+          />
+          <AssetShelf
+            id="collection-newest"
+            title="Newest additions"
+            items={newest}
+            completedIds={completedIds}
+            surface="collection-newest"
+            emptyTitle="No recent additions"
+            emptyDescription="New assets added to this collection show up here."
+          />
+        </div>
+      )}
+
       <h2 className="mt-8 font-display text-lg font-semibold text-ink">Included assets</h2>
       {items.length === 0 ? (
         <EmptyState
@@ -116,6 +142,7 @@ function CollectionDetail() {
               asset={asset}
               pool={pool}
               favorite={favorites.includes(asset.id)}
+              completed={completedIds.has(asset.id)}
               onToggleFavorite={(id) =>
                 toggle.mutate(id, {
                   onSuccess: (added) =>

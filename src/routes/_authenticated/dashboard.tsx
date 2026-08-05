@@ -14,6 +14,7 @@ import {
 import { AppShell } from "@/components/app/AppShell";
 import { InsightCards } from "@/components/ai/InsightCards";
 import { RecommendationGrid } from "@/components/ai/RecommendationGrid";
+import { AssetActivityWidgets } from "@/components/vault/AssetActivityWidgets";
 import { buildInsights, recommend } from "@/lib/ai/recommendations";
 import { useCopilotContext } from "@/lib/ai/use-copilot-context";
 import { AiCoachPanel } from "@/components/workspace/AiCoachPanel";
@@ -330,6 +331,13 @@ function DashboardPage() {
           </section>
         </div>
       </div>
+
+      <section aria-labelledby="asset-activity-heading" className="mt-8">
+        <h2 id="asset-activity-heading" className="sr-only">
+          Your assets
+        </h2>
+        <AssetActivityWidgets />
+      </section>
 
       <div className="mt-8 grid gap-6 xl:grid-cols-[1.35fr_1fr]">
         <section
