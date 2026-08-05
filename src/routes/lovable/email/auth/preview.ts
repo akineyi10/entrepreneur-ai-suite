@@ -18,7 +18,7 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "entrepreneur-ai-suite"
+const SITE_NAME = "AI Business Hub"
 const ROOT_DOMAIN = "aibusinesshubcom.com"
 
 // Sample data for preview mode ONLY (not used in actual email sending).

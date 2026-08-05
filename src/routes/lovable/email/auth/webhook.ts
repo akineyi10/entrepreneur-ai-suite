@@ -9,7 +9,7 @@ import { EmailChangeEmail } from '@/lib/email-templates/email-change'
 import { ReauthenticationEmail } from '@/lib/email-templates/reauthentication'
 
 // Configuration
-const SITE_NAME = "entrepreneur-ai-suite"
+const SITE_NAME = "AI Business Hub"
 const SENDER_DOMAIN = "notify.aibusinesshubcom.com"
 const ROOT_DOMAIN = "aibusinesshubcom.com"
 const FROM_DOMAIN = "aibusinesshubcom.com"
