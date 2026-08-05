@@ -111,8 +111,8 @@ export function AssetShelf({
             <li key={asset.id}>
               <AssetMiniCard
                 asset={asset}
-                completed={completedIds?.has(asset.id)}
-                surface={surface}
+                completed={completedIds?.has(asset.id) ?? false}
+                surface={surface ?? ""}
               />
             </li>
           ))}
