@@ -74,6 +74,7 @@ import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_auth
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
 import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authenticated/vault.$assetId'
 import { Route as ResourcesCategoryCategorySlugRouteImport } from './routes/resources.category.$categorySlug'
+import { Route as AuthenticatedAcademyPathsIndexRouteImport } from './routes/_authenticated/academy.paths.index'
 import { Route as AuthenticatedAdminAnalyticsIndexRouteImport } from './routes/_authenticated/admin.analytics.index'
 import { Route as AuthenticatedAdminAnalyticsAssetsRouteImport } from './routes/_authenticated/admin.analytics.assets'
 import { Route as AuthenticatedAdminAnalyticsContentRouteImport } from './routes/_authenticated/admin.analytics.content'
@@ -426,6 +427,12 @@ const ResourcesCategoryCategorySlugRoute =
     path: '/resources/category/$categorySlug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedAcademyPathsIndexRoute =
+  AuthenticatedAcademyPathsIndexRouteImport.update({
+    id: '/academy/paths/',
+    path: '/academy/paths/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminAnalyticsIndexRoute =
   AuthenticatedAdminAnalyticsIndexRouteImport.update({
     id: '/',
@@ -526,6 +533,7 @@ export interface FileRoutesByFullPath {
   '/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/academy/paths/': typeof AuthenticatedAcademyPathsIndexRoute
   '/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -595,6 +603,7 @@ export interface FileRoutesByTo {
   '/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/academy/paths': typeof AuthenticatedAcademyPathsIndexRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesById {
@@ -668,6 +677,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/_authenticated/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/_authenticated/academy/paths/': typeof AuthenticatedAcademyPathsIndexRoute
   '/_authenticated/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRouteTypes {
@@ -741,6 +751,7 @@ export interface FileRouteTypes {
     | '/admin/analytics/content'
     | '/admin/analytics/users'
     | '/api/public/payments/webhook'
+    | '/academy/paths/'
     | '/admin/analytics/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -810,6 +821,7 @@ export interface FileRouteTypes {
     | '/admin/analytics/content'
     | '/admin/analytics/users'
     | '/api/public/payments/webhook'
+    | '/academy/paths'
     | '/admin/analytics'
   id:
     | '__root__'
@@ -882,6 +894,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/analytics/content'
     | '/_authenticated/admin/analytics/users'
     | '/api/public/payments/webhook'
+    | '/_authenticated/academy/paths/'
     | '/_authenticated/admin/analytics/'
   fileRoutesById: FileRoutesById
 }
@@ -1369,6 +1382,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesCategoryCategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/academy/paths/': {
+      id: '/_authenticated/academy/paths/'
+      path: '/academy/paths'
+      fullPath: '/academy/paths/'
+      preLoaderRoute: typeof AuthenticatedAcademyPathsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/analytics/': {
       id: '/_authenticated/admin/analytics/'
       path: '/'
@@ -1500,6 +1520,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAcademyIndexRoute: typeof AuthenticatedAcademyIndexRoute
   AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
   AuthenticatedVaultIndexRoute: typeof AuthenticatedVaultIndexRoute
+  AuthenticatedAcademyPathsIndexRoute: typeof AuthenticatedAcademyPathsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -1529,6 +1550,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAcademyIndexRoute: AuthenticatedAcademyIndexRoute,
   AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
   AuthenticatedVaultIndexRoute: AuthenticatedVaultIndexRoute,
+  AuthenticatedAcademyPathsIndexRoute: AuthenticatedAcademyPathsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
