@@ -91,6 +91,7 @@ export function toAsset(row: AssetRow): Asset {
 export const assetsQuery = queryOptions({
   queryKey: ["assets"],
   staleTime: 5 * 60 * 1000,
+  retry: 2,
   queryFn: async (): Promise<Asset[]> => {
     const { data, error } = await supabase.from("assets").select(SELECT).order("id");
     if (error) throw error;
