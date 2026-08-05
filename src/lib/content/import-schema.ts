@@ -1,4 +1,10 @@
-import { ASSET_STATUSES, ASSET_TYPES, type AssetStatus, type AssetType } from "@/data/assets";
+import {
+  ASSET_STATUSES,
+  ASSET_TYPES,
+  type AssetDifficulty,
+  type AssetStatus,
+  type AssetType,
+} from "@/data/assets";
 
 /** Entities the import manager understands. */
 export const IMPORT_ENTITIES = [
@@ -48,6 +54,11 @@ export interface AssetImportRow {
   example: string;
   mistakes: string[];
   related: string[];
+  difficulty: AssetDifficulty;
+  estimated_minutes: number;
+  featured: boolean;
+  download_url: string | null;
+  sort_order: number;
 }
 
 export interface ValidatedRow {
@@ -68,7 +79,8 @@ export interface ValidationReport {
   parseError: string | null;
 }
 
-const ID_PATTERN = /^[A-Z]{2}-\d{3}$/;
+const ID_PATTERN = /^[A-Z]{1,3}-\d{3}$/;
+const DIFFICULTIES: AssetDifficulty[] = ["Beginner", "Intermediate", "Advanced"];
 
 function asStringArray(value: unknown): string[] {
   if (Array.isArray(value)) return value.map((v) => String(v).trim()).filter(Boolean);
@@ -82,6 +94,69 @@ function asStringArray(value: unknown): string[] {
 
 function str(value: unknown): string {
   return typeof value === "string" ? value.trim() : value == null ? "" : String(value);
+}
+
+function bool(value: unknown): boolean {
+  if (typeof value === "boolean") return value;
+  return ["true", "yes", "1"].includes(str(value).toLowerCase());
+}
+
+function num(value: unknown, fallback: number): number {
+  const n = Number(str(value));
+  return Number.isFinite(n) && str(value) !== "" ? n : fallback;
+}
+
+/** Minimal RFC4180 CSV parser (quotes, escaped quotes, embedded newlines). */
+export function parseCsv(text: string): Record<string, string>[] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else quoted = false;
+      } else field += ch;
+      continue;
+    }
+    if (ch === '"') quoted = true;
+    else if (ch === ",") {
+      row.push(field);
+      field = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i += 1;
+      row.push(field);
+      field = "";
+      if (row.some((c) => c.trim() !== "")) rows.push(row);
+      row = [];
+    } else field += ch;
+  }
+  row.push(field);
+  if (row.some((c) => c.trim() !== "")) rows.push(row);
+
+  const [header, ...body] = rows;
+  if (!header) return [];
+  const keys = header.map((h) => h.trim());
+  return body.map((cells) => {
+    const record: Record<string, string> = {};
+    keys.forEach((key, i) => {
+      record[key] = (cells[i] ?? "").trim();
+    });
+    return record;
+  });
+}
+
+/** CSV header + example line matching the JSON sample. */
+export function sampleCsvPayload(entity: ImportEntity): string {
+  const type = ENTITY_TYPE[entity] ?? "Framework";
+  return [
+    "id,title,subtitle,type,category,version,status,tags,summary,purpose,why_it_matters,when_to_use,steps,ai_prompt,example,mistakes,related,difficulty,estimated_minutes,featured",
+    `FW-101,New ${type} title,${type} · Strategy,${type},Strategy,1.0,Draft,"strategy,launch",One sentence summary,What it is for,Why it matters,When to use it,"Step one,Step two",Prompt text,Worked example,"A common mistake","FW-001",Beginner,20,false`,
+  ].join("\n");
 }
 
 /** Example payload shown in the import manager. */
@@ -124,7 +199,7 @@ export function sampleImportPayload(entity: ImportEntity): string {
   );
 }
 
-/** Parses and validates a pasted JSON payload for a bulk import. */
+/** Parses and validates a pasted JSON or CSV payload for a bulk import. */
 export function validateImport(raw: string, entity: ImportEntity): ValidationReport {
   const empty: ValidationReport = {
     rows: [],
@@ -135,14 +210,26 @@ export function validateImport(raw: string, entity: ImportEntity): ValidationRep
   };
   if (!raw.trim()) return empty;
 
+  const trimmed = raw.trim();
   let parsed: unknown;
-  try {
-    parsed = JSON.parse(raw);
-  } catch (e) {
-    return { ...empty, parseError: (e as Error).message };
-  }
-  if (!Array.isArray(parsed)) {
-    return { ...empty, parseError: "The payload must be a JSON array of records." };
+  if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch (e) {
+      return { ...empty, parseError: (e as Error).message };
+    }
+    if (!Array.isArray(parsed)) {
+      return { ...empty, parseError: "The payload must be a JSON array of records." };
+    }
+  } else {
+    try {
+      parsed = parseCsv(trimmed);
+    } catch (e) {
+      return { ...empty, parseError: `CSV parse failed: ${(e as Error).message}` };
+    }
+    if (!Array.isArray(parsed) || parsed.length === 0) {
+      return { ...empty, parseError: "No CSV data rows found below the header." };
+    }
   }
 
   const expectedType = ENTITY_TYPE[entity];
@@ -173,6 +260,11 @@ export function validateImport(raw: string, entity: ImportEntity): ValidationRep
       errors.push(`Expected type ${expectedType} for ${entity}`);
     if (!ASSET_STATUSES.includes(status))
       errors.push(`status must be one of ${ASSET_STATUSES.join(", ")}`);
+
+    const difficultyRaw = str(record["difficulty"]) as AssetDifficulty;
+    const difficulty = DIFFICULTIES.includes(difficultyRaw) ? difficultyRaw : "Beginner";
+    if (difficultyRaw && !DIFFICULTIES.includes(difficultyRaw))
+      warnings.push("Unknown difficulty — defaulted to Beginner");
 
     const steps = asStringArray(record["steps"]);
     const tags = asStringArray(record["tags"]);
@@ -212,6 +304,11 @@ export function validateImport(raw: string, entity: ImportEntity): ValidationRep
             example: str(record["example"]),
             mistakes,
             related,
+            difficulty,
+            estimated_minutes: num(record["estimated_minutes"] ?? record["estimatedMinutes"], 20),
+            featured: bool(record["featured"]),
+            download_url: str(record["download_url"] ?? record["downloadUrl"]) || null,
+            sort_order: num(record["sort_order"] ?? record["sortOrder"], 0),
           }
         : null,
     };
