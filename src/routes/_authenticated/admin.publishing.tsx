@@ -15,6 +15,7 @@ import {
   useRecordAssetVersion,
   useSetAssetOwnership,
   useSetAssetStatus,
+  useBulkSetStatus,
 } from "@/lib/queries/asset-admin";
 
 export const Route = createFileRoute("/_authenticated/admin/publishing")({
@@ -34,7 +35,24 @@ function PublishingOps() {
   const setStatus = useSetAssetStatus();
   const setOwnership = useSetAssetOwnership();
   const recordVersion = useRecordAssetVersion();
+  const bulkStatus = useBulkSetStatus();
   const [reviewer, setReviewer] = useState("");
+  const [bulkStage, setBulkStage] = useState<AssetStatus>("Approved");
+
+  const bulkTargets = useMemo(
+    () => (assets.data ?? []).filter((a) => a.status === bulkStage).map((a) => a.id),
+    [assets.data, bulkStage],
+  );
+
+  const runBulk = (status: AssetStatus) => {
+    bulkStatus.mutate(
+      { ids: bulkTargets, status },
+      {
+        onSuccess: (count) => toast.success(`${count} asset${count === 1 ? "" : "s"} → ${status}`),
+        onError: (e) => toast.error("Bulk update failed", { description: (e as Error).message }),
+      },
+    );
+  };
 
   const queue = useMemo(
     () =>
