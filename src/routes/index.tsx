@@ -9,7 +9,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { WhyHub } from "@/components/home/WhyHub";
 import { Newsletter } from "@/components/home/Newsletter";
 
-const title = "AI Business Hub™ — Build a Smarter Business with AI";
+const title = "AI Business Hub™ — Work Smarter, Build Faster, Grow";
 const description =
   "Practical AI systems, frameworks, prompts, worksheets, and templates to help entrepreneurs plan, launch, grow, and scale a business.";
 
@@ -21,8 +21,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.aibusinesshubcom.com/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/" }],
   }),
   component: Index,
 });

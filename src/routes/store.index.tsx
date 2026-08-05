@@ -23,6 +23,25 @@ export const Route = createFileRoute("/store/")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://www.aibusinesshubcom.com/store" },
+    ],
+    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/store" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "AI Business Hub™ Store",
+          description,
+          url: "https://www.aibusinesshubcom.com/store",
+          isPartOf: {
+            "@type": "WebSite",
+            name: "AI Business Hub",
+            url: "https://www.aibusinesshubcom.com",
+          },
+        }),
+      },
     ],
   }),
   component: StorePage,
