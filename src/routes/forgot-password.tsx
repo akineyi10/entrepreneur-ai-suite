@@ -57,7 +57,7 @@ function ForgotPasswordPage() {
       footer={
         <>
           Remembered it?{" "}
-          <Link to="/login" className="rounded-md font-medium text-primary hover:underline">
+          <Link to="/login" search={{ redirect: undefined }} className="rounded-md font-medium text-primary hover:underline">
             Back to sign in
           </Link>
         </>

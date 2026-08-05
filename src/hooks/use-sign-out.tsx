@@ -17,6 +17,6 @@ export function useSignOut() {
       return;
     }
     toast.success("Signed out");
-    void navigate({ to: "/login", replace: true });
+    void navigate({ to: "/login", search: { redirect: undefined }, replace: true });
   };
 }

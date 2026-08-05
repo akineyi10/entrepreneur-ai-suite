@@ -170,7 +170,7 @@ export function LeadMagnetPage({ magnet }: { magnet: LeadMagnet }) {
                 {!userId ? (
                   <p className="text-center text-xs text-muted-foreground">
                     Already have an account?{" "}
-                    <Link to="/login" className="font-medium text-primary hover:underline">
+                    <Link to="/login" search={{ redirect: undefined }} className="font-medium text-primary hover:underline">
                       Sign in
                     </Link>{" "}
                     or{" "}

@@ -52,7 +52,7 @@ export const Route = createFileRoute("/resources/category/$categorySlug")({
       <div className="container-page py-40 text-center">
         <h1 className="text-2xl font-semibold text-ink">Category not found</h1>
         <Button asChild className="mt-6">
-          <Link to="/resources">Back to resources</Link>
+          <Link to="/resources" search={{ q: "", kind: "All" }}>Back to resources</Link>
         </Button>
       </div>
     </PageShell>
@@ -71,7 +71,7 @@ function CategoryPage() {
         description={`Everything we've published on ${category.toLowerCase()} — written to be applied, not just read.`}
       >
         <Button asChild variant="outline">
-          <Link to="/resources">All resources</Link>
+          <Link to="/resources" search={{ q: "", kind: "All" }}>All resources</Link>
         </Button>
       </PageHeader>
 

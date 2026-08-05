@@ -1,19 +1,32 @@
+import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Copy, Download, Star, Target } from "lucide-react";
+import { ArrowLeft, Copy, Download, Share2, Star, Target } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { difficultyOf, estimatedTime } from "@/data/asset-meta";
 import type { Asset } from "@/data/assets";
+import { AssetProgress } from "@/components/vault/AssetProgress";
+import { AssetShelf } from "@/components/vault/AssetShelf";
+import { DownloadCenter } from "@/components/vault/DownloadCenter";
 import { KnowledgeGraph } from "@/components/vault/KnowledgeGraph";
 import { RelatedAssets } from "@/components/vault/RelatedAssets";
 import { RelatedContent } from "@/components/vault/RelatedContent";
+import { RichContent } from "@/components/vault/RichContent";
 import { StatusBadge } from "@/components/vault/StatusBadge";
 import { VersionHistory } from "@/components/vault/VersionHistory";
 import { learningObjectives } from "@/lib/content/asset-index";
+import {
+  assetShareUrl,
+  completedAssetIds,
+  isNewAsset,
+  readingTime,
+  recommendFromActivity,
+} from "@/lib/content/asset-experience";
+import { track } from "@/lib/analytics";
 import { collectionsQuery } from "@/lib/queries/content";
 import { systemsQuery } from "@/lib/queries/systems";
-import { useFavorites } from "@/lib/queries/user-data";
+import { useFavorites, useProgress, useRecentlyViewed } from "@/lib/queries/user-data";
 import { cn } from "@/lib/utils";
 
 function Block({ heading, children }: { heading: string; children: React.ReactNode }) {
@@ -30,16 +43,37 @@ export function AssetDetailActions({ asset }: { asset: Asset }) {
   const { ids: favorites, toggle } = useFavorites();
   const favorite = favorites.includes(asset.id);
 
+  const share = async () => {
+    const url = assetShareUrl(asset);
+    track("asset_share", { asset_id: asset.id });
+    try {
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share({ title: asset.title, text: asset.summary, url });
+        return;
+      }
+      await navigator.clipboard?.writeText(url);
+      toast.success("Link copied", { description: "Share it with your team." });
+    } catch {
+      // Sharing cancelled — nothing to report.
+    }
+  };
+
   return (
     <div className="flex items-center gap-2">
+      <Button variant="outline" className="rounded-xl" onClick={() => void share()}>
+        <Share2 className="size-4" aria-hidden="true" />
+        <span className="hidden sm:inline">Share</span>
+      </Button>
       <Button
         variant="outline"
         className="rounded-xl"
         aria-pressed={favorite}
         onClick={() =>
           toggle.mutate(asset.id, {
-            onSuccess: (added) =>
-              toast.success(added ? "Added to favorites" : "Removed from favorites"),
+            onSuccess: (added) => {
+              track("asset_favorite", { asset_id: asset.id, added });
+              toast.success(added ? "Added to favorites" : "Removed from favorites");
+            },
             onError: (err) =>
               toast.error("Could not update favorites", { description: (err as Error).message }),
           })
@@ -50,13 +84,14 @@ export function AssetDetailActions({ asset }: { asset: Asset }) {
       </Button>
       <Button
         className="rounded-xl"
-        onClick={() =>
-          asset.downloadUrl
+        onClick={() => {
+          track("asset_download", { asset_id: asset.id, surface: "detail-header" });
+          return asset.downloadUrl
             ? window.open(asset.downloadUrl, "_blank", "noopener")
-            : toast.success("Download queued", {
+            : toast.success("Download requested", {
                 description: "Demo behaviour — file delivery is not connected yet.",
-              })
-        }
+              });
+        }}
       >
         <Download className="size-4" aria-hidden="true" />
         <span className="hidden sm:inline">Download</span>
@@ -73,6 +108,20 @@ export function AssetDetailTemplate({ asset, pool }: { asset: Asset; pool: Asset
   const collections = useQuery(collectionsQuery);
   const systems = useQuery(systemsQuery);
   const objectives = learningObjectives(asset);
+  const { ids: favorites } = useFavorites();
+  const { items: recent, record } = useRecentlyViewed();
+  const { records } = useProgress();
+  const recordView = record.mutate;
+
+  useEffect(() => {
+    track("asset_view", { asset_id: asset.id, asset_type: asset.type });
+    recordView(asset.id);
+  }, [asset.id, asset.type, recordView]);
+
+  const recommended = recommendFromActivity(
+    { pool, favorites, recentIds: recent.map((r) => r.asset_id), progress: records },
+    4,
+  ).filter((a) => a.id !== asset.id);
 
   return (
     <>
@@ -97,6 +146,15 @@ export function AssetDetailTemplate({ asset, pool }: { asset: Asset; pool: Asset
         <span className="rounded-md border border-border px-2 py-1 text-muted-foreground">
           {difficultyOf(asset)} · {estimatedTime(asset)}
         </span>
+        <span className="rounded-md border border-border px-2 py-1 text-muted-foreground">
+          {readingTime(asset)}
+        </span>
+        {asset.featured && (
+          <span className="rounded-md bg-sky/15 px-2 py-1 font-medium text-sky">Featured</span>
+        )}
+        {isNewAsset(asset) && (
+          <span className="rounded-md bg-success/12 px-2 py-1 font-medium text-success">New</span>
+        )}
         <span className="text-muted-foreground">Updated {asset.updatedAt}</span>
         {asset.publishedAt && (
           <span className="text-muted-foreground">· Published {asset.publishedAt}</span>
@@ -118,6 +176,10 @@ export function AssetDetailTemplate({ asset, pool }: { asset: Asset; pool: Asset
               </Button>
             </section>
           )}
+
+          <Block heading="Executive summary">
+            <RichContent source={asset.description || asset.summary} />
+          </Block>
 
           <Block heading="Purpose">
             <p>{asset.purpose}</p>
@@ -180,9 +242,11 @@ export function AssetDetailTemplate({ asset, pool }: { asset: Asset; pool: Asset
 
           {asset.example && (
             <Block heading="Example">
-              <p>{asset.example}</p>
+              <RichContent source={asset.example} />
             </Block>
           )}
+
+          <AssetProgress asset={asset} />
 
           <KnowledgeGraph asset={asset} pool={pool} />
 
@@ -195,6 +259,17 @@ export function AssetDetailTemplate({ asset, pool }: { asset: Asset; pool: Asset
           />
 
           <VersionHistory assetId={asset.id} />
+
+          <AssetShelf
+            id="detail-recommended"
+            title="Recommended next"
+            description="Chosen from this asset's relationships and your recent activity."
+            items={recommended}
+            completedIds={completedAssetIds(records)}
+            surface="asset-detail-recommended"
+            emptyTitle="No suggestions yet"
+            emptyDescription="Favorite a few assets and we will line up the natural next steps."
+          />
         </div>
 
         <div className="space-y-6">
@@ -202,21 +277,7 @@ export function AssetDetailTemplate({ asset, pool }: { asset: Asset; pool: Asset
             <p>{asset.whenToUse}</p>
           </Block>
 
-          <Block heading="Downloads">
-            {asset.downloadUrl ? (
-              <a
-                href={asset.downloadUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-medium text-primary hover:border-primary/40"
-              >
-                <Download className="size-4" aria-hidden="true" />
-                Download {asset.type.toLowerCase()} file
-              </a>
-            ) : (
-              <p>No file attached to this asset yet.</p>
-            )}
-          </Block>
+          <DownloadCenter asset={asset} />
 
           {asset.mistakes.length > 0 && (
             <Block heading="Common mistakes">

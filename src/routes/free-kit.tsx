@@ -190,7 +190,7 @@ function FreeKitPage() {
                 {!userId && (
                   <p className="mt-4 text-center text-sm text-muted-foreground">
                     Already have an account?{" "}
-                    <Link to="/login" className="font-medium text-primary hover:underline">
+                    <Link to="/login" search={{ redirect: undefined }} className="font-medium text-primary hover:underline">
                       Sign in
                     </Link>{" "}
                     or{" "}
