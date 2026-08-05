@@ -194,7 +194,7 @@ function AssetIndexPage() {
                   key={asset.id}
                   className="flex items-start gap-3 rounded-xl border border-border p-3"
                 >
-                  <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
+                  <AlertTriangle className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                   <div className="min-w-0">
                     <Link
                       to="/vault/$assetId"
