@@ -33,6 +33,8 @@ import {
   Bell,
   Sparkle,
   LifeBuoy,
+  ShoppingCart,
+  KeyRound,
 } from "lucide-react";
 
 export interface NavItem {
