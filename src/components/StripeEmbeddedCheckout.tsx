@@ -1,27 +1,50 @@
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from "@stripe/react-stripe-js";
 import { getStripe, getStripeEnvironment } from "@/lib/stripe";
-import { createCheckoutSession } from "@/utils/payments.functions";
+import {
+  createCartCheckoutSession,
+  createCheckoutSession,
+  createSubscriptionCheckoutSession,
+} from "@/utils/payments.functions";
 
-interface StripeEmbeddedCheckoutProps {
-  priceId: string;
-  productSlug: string;
-  returnUrl?: string | undefined;
-}
+export type CheckoutIntent =
+  | { mode: "product"; priceId: string; productSlug: string; couponCode?: string | undefined }
+  | { mode: "cart"; couponCode?: string | undefined }
+  | { mode: "subscription"; planTier: string };
 
 export function StripeEmbeddedCheckout({
-  priceId,
-  productSlug,
+  intent,
   returnUrl,
-}: StripeEmbeddedCheckoutProps) {
+}: {
+  intent: CheckoutIntent;
+  returnUrl?: string | undefined;
+}) {
   const fetchClientSecret = async (): Promise<string> => {
-    const result = await createCheckoutSession({
-      data: {
-        priceId,
-        productSlug,
-        returnUrl: returnUrl || window.location.href,
-        environment: getStripeEnvironment(),
-      },
-    });
+    const environment = getStripeEnvironment();
+    const target = returnUrl || window.location.href;
+
+    const result =
+      intent.mode === "product"
+        ? await createCheckoutSession({
+            data: {
+              priceId: intent.priceId,
+              productSlug: intent.productSlug,
+              returnUrl: target,
+              environment,
+              ...(intent.couponCode ? { couponCode: intent.couponCode } : {}),
+            },
+          })
+        : intent.mode === "cart"
+          ? await createCartCheckoutSession({
+              data: {
+                returnUrl: target,
+                environment,
+                ...(intent.couponCode ? { couponCode: intent.couponCode } : {}),
+              },
+            })
+          : await createSubscriptionCheckoutSession({
+              data: { planTier: intent.planTier, returnUrl: target, environment },
+            });
+
     if ("error" in result) throw new Error(result.error);
     if (!result.clientSecret) throw new Error("Checkout could not be started.");
     return result.clientSecret;

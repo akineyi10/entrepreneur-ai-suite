@@ -1,9 +1,8 @@
 import { useCallback, useState } from "react";
-import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+import { StripeEmbeddedCheckout, type CheckoutIntent } from "@/components/StripeEmbeddedCheckout";
 
 interface CheckoutOptions {
-  priceId: string;
-  productSlug: string;
+  intent: CheckoutIntent;
   returnUrl?: string | undefined;
 }
 
@@ -21,7 +20,10 @@ export function useStripeCheckout() {
     setOptions(null);
   }, []);
 
-  const checkoutElement = isOpen && options ? <StripeEmbeddedCheckout {...options} /> : null;
+  const checkoutElement =
+    isOpen && options ? (
+      <StripeEmbeddedCheckout intent={options.intent} returnUrl={options.returnUrl} />
+    ) : null;
 
   return { openCheckout, closeCheckout, isOpen, checkoutElement };
 }

@@ -19,6 +19,7 @@ import { Route as FreeKitRouteImport } from './routes/free-kit'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PromptPackRouteImport } from './routes/prompt-pack'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -28,12 +29,15 @@ import { Route as VisionWorksheetRouteImport } from './routes/vision-worksheet'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticated/billing'
+import { Route as AuthenticatedCartRouteImport } from './routes/_authenticated/cart'
+import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
 import { Route as AuthenticatedCopilotRouteImport } from './routes/_authenticated/copilot'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDownloadsRouteImport } from './routes/_authenticated/downloads'
 import { Route as AuthenticatedGoalsRouteImport } from './routes/_authenticated/goals'
 import { Route as AuthenticatedHelpRouteImport } from './routes/_authenticated/help'
 import { Route as AuthenticatedJourneyRouteImport } from './routes/_authenticated/journey'
+import { Route as AuthenticatedLicensesRouteImport } from './routes/_authenticated/licenses'
 import { Route as AuthenticatedMyLibraryRouteImport } from './routes/_authenticated/my-library'
 import { Route as AuthenticatedNotesRouteImport } from './routes/_authenticated/notes'
 import { Route as AuthenticatedNotificationsRouteImport } from './routes/_authenticated/notifications'
@@ -41,6 +45,7 @@ import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authentic
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedPromptBuilderRouteImport } from './routes/_authenticated/prompt-builder'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
+import { Route as AuthenticatedSubscriptionRouteImport } from './routes/_authenticated/subscription'
 import { Route as AuthenticatedUpdatesRouteImport } from './routes/_authenticated/updates'
 import { Route as AuthenticatedWeeklyReviewRouteImport } from './routes/_authenticated/weekly-review'
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
@@ -142,6 +147,11 @@ const NewsletterRoute = NewsletterRouteImport.update({
   path: '/newsletter',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsRoute = ProductsRouteImport.update({
   id: '/products',
   path: '/products',
@@ -188,6 +198,16 @@ const AuthenticatedBillingRoute = AuthenticatedBillingRouteImport.update({
   path: '/billing',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCartRoute = AuthenticatedCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCheckoutRoute = AuthenticatedCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedCopilotRoute = AuthenticatedCopilotRouteImport.update({
   id: '/copilot',
   path: '/copilot',
@@ -216,6 +236,11 @@ const AuthenticatedHelpRoute = AuthenticatedHelpRouteImport.update({
 const AuthenticatedJourneyRoute = AuthenticatedJourneyRouteImport.update({
   id: '/journey',
   path: '/journey',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLicensesRoute = AuthenticatedLicensesRouteImport.update({
+  id: '/licenses',
+  path: '/licenses',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedMyLibraryRoute = AuthenticatedMyLibraryRouteImport.update({
@@ -255,6 +280,12 @@ const AuthenticatedSearchRoute = AuthenticatedSearchRouteImport.update({
   path: '/search',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSubscriptionRoute =
+  AuthenticatedSubscriptionRouteImport.update({
+    id: '/subscription',
+    path: '/subscription',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedUpdatesRoute = AuthenticatedUpdatesRouteImport.update({
   id: '/updates',
   path: '/updates',
@@ -556,6 +587,7 @@ export interface FileRoutesByFullPath {
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
@@ -565,12 +597,15 @@ export interface FileRoutesByFullPath {
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/billing': typeof AuthenticatedBillingRoute
+  '/cart': typeof AuthenticatedCartRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
   '/copilot': typeof AuthenticatedCopilotRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/downloads': typeof AuthenticatedDownloadsRoute
   '/goals': typeof AuthenticatedGoalsRoute
   '/help': typeof AuthenticatedHelpRoute
   '/journey': typeof AuthenticatedJourneyRoute
+  '/licenses': typeof AuthenticatedLicensesRoute
   '/my-library': typeof AuthenticatedMyLibraryRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
@@ -578,6 +613,7 @@ export interface FileRoutesByFullPath {
   '/orders': typeof AuthenticatedOrdersRoute
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/search': typeof AuthenticatedSearchRoute
+  '/subscription': typeof AuthenticatedSubscriptionRoute
   '/updates': typeof AuthenticatedUpdatesRoute
   '/weekly-review': typeof AuthenticatedWeeklyReviewRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
@@ -640,6 +676,7 @@ export interface FileRoutesByTo {
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
@@ -648,12 +685,15 @@ export interface FileRoutesByTo {
   '/vision-worksheet': typeof VisionWorksheetRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/billing': typeof AuthenticatedBillingRoute
+  '/cart': typeof AuthenticatedCartRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
   '/copilot': typeof AuthenticatedCopilotRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/downloads': typeof AuthenticatedDownloadsRoute
   '/goals': typeof AuthenticatedGoalsRoute
   '/help': typeof AuthenticatedHelpRoute
   '/journey': typeof AuthenticatedJourneyRoute
+  '/licenses': typeof AuthenticatedLicensesRoute
   '/my-library': typeof AuthenticatedMyLibraryRoute
   '/notes': typeof AuthenticatedNotesRoute
   '/notifications': typeof AuthenticatedNotificationsRoute
@@ -661,6 +701,7 @@ export interface FileRoutesByTo {
   '/orders': typeof AuthenticatedOrdersRoute
   '/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/search': typeof AuthenticatedSearchRoute
+  '/subscription': typeof AuthenticatedSubscriptionRoute
   '/updates': typeof AuthenticatedUpdatesRoute
   '/weekly-review': typeof AuthenticatedWeeklyReviewRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
@@ -724,6 +765,7 @@ export interface FileRoutesById {
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/newsletter': typeof NewsletterRoute
+  '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
@@ -733,12 +775,15 @@ export interface FileRoutesById {
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/billing': typeof AuthenticatedBillingRoute
+  '/_authenticated/cart': typeof AuthenticatedCartRoute
+  '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
   '/_authenticated/copilot': typeof AuthenticatedCopilotRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/downloads': typeof AuthenticatedDownloadsRoute
   '/_authenticated/goals': typeof AuthenticatedGoalsRoute
   '/_authenticated/help': typeof AuthenticatedHelpRoute
   '/_authenticated/journey': typeof AuthenticatedJourneyRoute
+  '/_authenticated/licenses': typeof AuthenticatedLicensesRoute
   '/_authenticated/my-library': typeof AuthenticatedMyLibraryRoute
   '/_authenticated/notes': typeof AuthenticatedNotesRoute
   '/_authenticated/notifications': typeof AuthenticatedNotificationsRoute
@@ -746,6 +791,7 @@ export interface FileRoutesById {
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/prompt-builder': typeof AuthenticatedPromptBuilderRoute
   '/_authenticated/search': typeof AuthenticatedSearchRoute
+  '/_authenticated/subscription': typeof AuthenticatedSubscriptionRoute
   '/_authenticated/updates': typeof AuthenticatedUpdatesRoute
   '/_authenticated/weekly-review': typeof AuthenticatedWeeklyReviewRoute
   '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
@@ -810,6 +856,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/login'
     | '/newsletter'
+    | '/pricing'
     | '/products'
     | '/prompt-pack'
     | '/register'
@@ -819,12 +866,15 @@ export interface FileRouteTypes {
     | '/achievements'
     | '/admin'
     | '/billing'
+    | '/cart'
+    | '/checkout'
     | '/copilot'
     | '/dashboard'
     | '/downloads'
     | '/goals'
     | '/help'
     | '/journey'
+    | '/licenses'
     | '/my-library'
     | '/notes'
     | '/notifications'
@@ -832,6 +882,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/prompt-builder'
     | '/search'
+    | '/subscription'
     | '/updates'
     | '/weekly-review'
     | '/welcome'
@@ -894,6 +945,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/login'
     | '/newsletter'
+    | '/pricing'
     | '/products'
     | '/prompt-pack'
     | '/register'
@@ -902,12 +954,15 @@ export interface FileRouteTypes {
     | '/vision-worksheet'
     | '/achievements'
     | '/billing'
+    | '/cart'
+    | '/checkout'
     | '/copilot'
     | '/dashboard'
     | '/downloads'
     | '/goals'
     | '/help'
     | '/journey'
+    | '/licenses'
     | '/my-library'
     | '/notes'
     | '/notifications'
@@ -915,6 +970,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/prompt-builder'
     | '/search'
+    | '/subscription'
     | '/updates'
     | '/weekly-review'
     | '/welcome'
@@ -977,6 +1033,7 @@ export interface FileRouteTypes {
     | '/library'
     | '/login'
     | '/newsletter'
+    | '/pricing'
     | '/products'
     | '/prompt-pack'
     | '/register'
@@ -986,12 +1043,15 @@ export interface FileRouteTypes {
     | '/_authenticated/achievements'
     | '/_authenticated/admin'
     | '/_authenticated/billing'
+    | '/_authenticated/cart'
+    | '/_authenticated/checkout'
     | '/_authenticated/copilot'
     | '/_authenticated/dashboard'
     | '/_authenticated/downloads'
     | '/_authenticated/goals'
     | '/_authenticated/help'
     | '/_authenticated/journey'
+    | '/_authenticated/licenses'
     | '/_authenticated/my-library'
     | '/_authenticated/notes'
     | '/_authenticated/notifications'
@@ -999,6 +1059,7 @@ export interface FileRouteTypes {
     | '/_authenticated/orders'
     | '/_authenticated/prompt-builder'
     | '/_authenticated/search'
+    | '/_authenticated/subscription'
     | '/_authenticated/updates'
     | '/_authenticated/weekly-review'
     | '/_authenticated/welcome'
@@ -1063,6 +1124,7 @@ export interface RootRouteChildren {
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
   NewsletterRoute: typeof NewsletterRoute
+  PricingRoute: typeof PricingRoute
   ProductsRoute: typeof ProductsRoute
   PromptPackRoute: typeof PromptPackRoute
   RegisterRoute: typeof RegisterRoute
@@ -1153,6 +1215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewsletterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products': {
       id: '/products'
       path: '/products'
@@ -1216,6 +1285,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBillingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/cart': {
+      id: '/_authenticated/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof AuthenticatedCartRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/checkout': {
+      id: '/_authenticated/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof AuthenticatedCheckoutRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/copilot': {
       id: '/_authenticated/copilot'
       path: '/copilot'
@@ -1256,6 +1339,13 @@ declare module '@tanstack/react-router' {
       path: '/journey'
       fullPath: '/journey'
       preLoaderRoute: typeof AuthenticatedJourneyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/licenses': {
+      id: '/_authenticated/licenses'
+      path: '/licenses'
+      fullPath: '/licenses'
+      preLoaderRoute: typeof AuthenticatedLicensesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/my-library': {
@@ -1305,6 +1395,13 @@ declare module '@tanstack/react-router' {
       path: '/search'
       fullPath: '/search'
       preLoaderRoute: typeof AuthenticatedSearchRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/subscription': {
+      id: '/_authenticated/subscription'
+      path: '/subscription'
+      fullPath: '/subscription'
+      preLoaderRoute: typeof AuthenticatedSubscriptionRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/updates': {
@@ -1747,12 +1844,15 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAchievementsRoute: typeof AuthenticatedAchievementsRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedBillingRoute: typeof AuthenticatedBillingRoute
+  AuthenticatedCartRoute: typeof AuthenticatedCartRoute
+  AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
   AuthenticatedCopilotRoute: typeof AuthenticatedCopilotRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDownloadsRoute: typeof AuthenticatedDownloadsRoute
   AuthenticatedGoalsRoute: typeof AuthenticatedGoalsRoute
   AuthenticatedHelpRoute: typeof AuthenticatedHelpRoute
   AuthenticatedJourneyRoute: typeof AuthenticatedJourneyRoute
+  AuthenticatedLicensesRoute: typeof AuthenticatedLicensesRoute
   AuthenticatedMyLibraryRoute: typeof AuthenticatedMyLibraryRoute
   AuthenticatedNotesRoute: typeof AuthenticatedNotesRoute
   AuthenticatedNotificationsRoute: typeof AuthenticatedNotificationsRoute
@@ -1760,6 +1860,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedPromptBuilderRoute: typeof AuthenticatedPromptBuilderRoute
   AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
+  AuthenticatedSubscriptionRoute: typeof AuthenticatedSubscriptionRoute
   AuthenticatedUpdatesRoute: typeof AuthenticatedUpdatesRoute
   AuthenticatedWeeklyReviewRoute: typeof AuthenticatedWeeklyReviewRoute
   AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
@@ -1782,12 +1883,15 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAchievementsRoute: AuthenticatedAchievementsRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedBillingRoute: AuthenticatedBillingRoute,
+  AuthenticatedCartRoute: AuthenticatedCartRoute,
+  AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
   AuthenticatedCopilotRoute: AuthenticatedCopilotRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDownloadsRoute: AuthenticatedDownloadsRoute,
   AuthenticatedGoalsRoute: AuthenticatedGoalsRoute,
   AuthenticatedHelpRoute: AuthenticatedHelpRoute,
   AuthenticatedJourneyRoute: AuthenticatedJourneyRoute,
+  AuthenticatedLicensesRoute: AuthenticatedLicensesRoute,
   AuthenticatedMyLibraryRoute: AuthenticatedMyLibraryRoute,
   AuthenticatedNotesRoute: AuthenticatedNotesRoute,
   AuthenticatedNotificationsRoute: AuthenticatedNotificationsRoute,
@@ -1795,6 +1899,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedPromptBuilderRoute: AuthenticatedPromptBuilderRoute,
   AuthenticatedSearchRoute: AuthenticatedSearchRoute,
+  AuthenticatedSubscriptionRoute: AuthenticatedSubscriptionRoute,
   AuthenticatedUpdatesRoute: AuthenticatedUpdatesRoute,
   AuthenticatedWeeklyReviewRoute: AuthenticatedWeeklyReviewRoute,
   AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
@@ -1829,6 +1934,7 @@ const rootRouteChildren: RootRouteChildren = {
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
   NewsletterRoute: NewsletterRoute,
+  PricingRoute: PricingRoute,
   ProductsRoute: ProductsRoute,
   PromptPackRoute: PromptPackRoute,
   RegisterRoute: RegisterRoute,

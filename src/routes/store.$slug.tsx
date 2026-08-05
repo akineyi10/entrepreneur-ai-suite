@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Check, History, Lock, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, History, Lock, ShoppingCart, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { track } from "@/lib/analytics";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
@@ -20,6 +20,8 @@ import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { paymentsConfigured } from "@/lib/stripe";
 import { assetsQuery } from "@/lib/queries/assets";
 import { productReleasesQuery, productsQuery, useEntitlements } from "@/lib/queries/commerce";
+import { useCart } from "@/lib/queries/cart";
+import { ProductReviews } from "@/components/store/ProductReviews";
 
 const SITE_URL = "https://www.aibusinesshubcom.com";
 
@@ -101,6 +103,7 @@ function ProductDetailPage() {
   const { userId, user } = useAuth();
   const { slugs: owned, acquire } = useEntitlements();
   const { openCheckout, isOpen, checkoutElement } = useStripeCheckout();
+  const cart = useCart();
 
   if (products.isLoading)
     return (
@@ -144,9 +147,22 @@ function ProductDetailPage() {
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
   const preview = included.slice(0, 3);
   const isOwned = owned.includes(product.slug);
-  const relatedProducts = (products.data ?? [])
-    .filter((p) => p.slug !== product.slug && p.category === product.category)
-    .slice(0, 3);
+  const catalogue = products.data ?? [];
+  const bundled = product.bundleProductSlugs
+    .map((bs) => catalogue.find((p) => p.slug === bs))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const relatedProducts = catalogue
+    .filter((p) => p.slug !== product.slug && !owned.includes(p.slug))
+    .map((p) => ({
+      product: p,
+      score:
+        (p.category === product.category ? 3 : 0) +
+        (p.collectionSlug && p.collectionSlug === product.collectionSlug ? 2 : 0) +
+        (p.accessType === product.accessType ? 1 : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((r) => r.product);
 
   const cta = isOwned
     ? "In your library"
@@ -161,8 +177,7 @@ function ProductDetailPage() {
     track("checkout_start", { product: product.slug, price: product.priceLabel });
     if (canBuy) {
       openCheckout({
-        priceId: product.priceId as string,
-        productSlug: product.slug,
+        intent: { mode: "product", priceId: product.priceId as string, productSlug: product.slug },
         returnUrl: `${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}&product=${product.slug}`,
       });
       return;
@@ -210,6 +225,30 @@ function ProductDetailPage() {
             <Link to="/register">
               {product.accessType === "Free" ? "Create a free account" : `Get started · ${product.priceLabel}`}
             </Link>
+          </Button>
+        )}
+        {userId && !isOwned && isPaid && (
+          <Button
+            size="lg"
+            variant="outline"
+            className="rounded-xl px-7"
+            disabled={cart.add.isPending}
+            onClick={() =>
+              cart.add.mutate(
+                { productSlug: product.slug },
+                {
+                  onSuccess: () => {
+                    track("add_to_cart", { product: product.slug });
+                    toast.success("Added to cart", { description: product.title });
+                  },
+                  onError: (e) =>
+                    toast.error("Could not add to cart", { description: (e as Error).message }),
+                },
+              )
+            }
+          >
+            <ShoppingCart className="size-4" aria-hidden="true" />
+            Add to cart
           </Button>
         )}
         <Button size="lg" variant="outline" asChild className="rounded-xl px-7">
@@ -300,6 +339,27 @@ function ProductDetailPage() {
             )}
           </section>
 
+          {bundled.length > 0 && (
+            <Panel heading="Included in this bundle">
+              <ul className="space-y-3">
+                {bundled.map((b) => (
+                  <li key={b.slug} className="rounded-xl border border-border p-4">
+                    <Link
+                      to="/store/$slug"
+                      params={{ slug: b.slug }}
+                      className="text-sm font-semibold text-ink hover:text-primary"
+                    >
+                      {b.title}
+                    </Link>
+                    <p className="mt-1 text-xs text-muted-foreground">{b.subtitle}</p>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+
+          <ProductReviews productSlug={product.slug} canReview={isOwned} />
+
           <section className="rounded-2xl border border-border bg-background p-6 shadow-soft">
             <h2 className="font-display text-lg font-semibold text-ink">
               Frequently asked questions
@@ -345,6 +405,20 @@ function ProductDetailPage() {
               <div className="flex items-center justify-between gap-3">
                 <dt className="text-muted-foreground">Included assets</dt>
                 <dd className="font-medium text-ink">{included.length}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">Format</dt>
+                <dd className="font-medium text-ink">
+                  {product.productType === "bundle"
+                    ? "Bundle"
+                    : product.productType === "subscription"
+                      ? `Subscription (${product.recurringInterval ?? "monthly"})`
+                      : "One-time purchase"}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-muted-foreground">Licence</dt>
+                <dd className="font-medium text-ink">Personal, lifetime 1.x updates</dd>
               </div>
             </dl>
             <p className="mt-4 text-xs text-muted-foreground">
