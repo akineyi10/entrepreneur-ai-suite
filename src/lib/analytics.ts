@@ -16,6 +16,9 @@ export type AnalyticsEvent =
   | "sign_up"
   | "sign_in"
   | "checkout_start"
+  | "add_to_cart"
+  | "remove_from_cart"
+  | "subscription_start"
   | "purchase";
 
 type Props = Record<string, string | number | boolean | undefined>;
