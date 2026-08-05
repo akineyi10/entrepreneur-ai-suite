@@ -51,6 +51,7 @@ import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
 import { Route as AuthenticatedAcademyIndexRouteImport } from './routes/_authenticated/academy.index'
+import { Route as AuthenticatedAcademyDashboardRouteImport } from './routes/_authenticated/academy.dashboard'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authenticated/admin.analytics'
 import { Route as AuthenticatedAdminAssetsRouteImport } from './routes/_authenticated/admin.assets'
@@ -299,6 +300,12 @@ const AuthenticatedAcademyIndexRoute =
     path: '/academy/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAcademyDashboardRoute =
+  AuthenticatedAcademyDashboardRouteImport.update({
+    id: '/academy/dashboard',
+    path: '/academy/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -533,6 +540,7 @@ export interface FileRoutesByFullPath {
   '/store/$slug': typeof StoreSlugRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
+  '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -608,6 +616,7 @@ export interface FileRoutesByTo {
   '/store/$slug': typeof StoreSlugRoute
   '/resources': typeof ResourcesIndexRoute
   '/store': typeof StoreIndexRoute
+  '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
@@ -685,6 +694,7 @@ export interface FileRoutesById {
   '/store/$slug': typeof StoreSlugRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
+  '/_authenticated/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -763,6 +773,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources/'
     | '/store/'
+    | '/academy/dashboard'
     | '/admin/analytics'
     | '/admin/assets'
     | '/admin/audit'
@@ -838,6 +849,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources'
     | '/store'
+    | '/academy/dashboard'
     | '/admin/assets'
     | '/admin/audit'
     | '/admin/entitlements'
@@ -914,6 +926,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources/'
     | '/store/'
+    | '/_authenticated/academy/dashboard'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/assets'
     | '/_authenticated/admin/audit'
@@ -1273,6 +1286,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAcademyIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/academy/dashboard': {
+      id: '/_authenticated/academy/dashboard'
+      path: '/academy/dashboard'
+      fullPath: '/academy/dashboard'
+      preLoaderRoute: typeof AuthenticatedAcademyDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -1593,6 +1613,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedUpdatesRoute: typeof AuthenticatedUpdatesRoute
   AuthenticatedWeeklyReviewRoute: typeof AuthenticatedWeeklyReviewRoute
   AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
+  AuthenticatedAcademyDashboardRoute: typeof AuthenticatedAcademyDashboardRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
@@ -1627,6 +1648,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedUpdatesRoute: AuthenticatedUpdatesRoute,
   AuthenticatedWeeklyReviewRoute: AuthenticatedWeeklyReviewRoute,
   AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
+  AuthenticatedAcademyDashboardRoute: AuthenticatedAcademyDashboardRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
