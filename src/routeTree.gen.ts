@@ -50,6 +50,7 @@ import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
+import { Route as AuthenticatedAcademyIndexRouteImport } from './routes/_authenticated/academy.index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authenticated/admin.analytics'
 import { Route as AuthenticatedAdminAssetsRouteImport } from './routes/_authenticated/admin.assets'
@@ -287,6 +288,12 @@ const StoreSlugRoute = StoreSlugRouteImport.update({
   path: '/store/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAcademyIndexRoute =
+  AuthenticatedAcademyIndexRouteImport.update({
+    id: '/academy/',
+    path: '/academy/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -511,6 +518,7 @@ export interface FileRoutesByFullPath {
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
+  '/academy/': typeof AuthenticatedAcademyIndexRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
@@ -579,6 +587,7 @@ export interface FileRoutesByTo {
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
+  '/academy': typeof AuthenticatedAcademyIndexRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
@@ -651,6 +660,7 @@ export interface FileRoutesById {
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/_authenticated/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
+  '/_authenticated/academy/': typeof AuthenticatedAcademyIndexRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
@@ -723,6 +733,7 @@ export interface FileRouteTypes {
     | '/settings/profile'
     | '/vault/$assetId'
     | '/resources/category/$categorySlug'
+    | '/academy/'
     | '/admin/'
     | '/collections/'
     | '/vault/'
@@ -791,6 +802,7 @@ export interface FileRouteTypes {
     | '/settings/profile'
     | '/vault/$assetId'
     | '/resources/category/$categorySlug'
+    | '/academy'
     | '/admin'
     | '/collections'
     | '/vault'
@@ -862,6 +874,7 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/profile'
     | '/_authenticated/vault/$assetId'
     | '/resources/category/$categorySlug'
+    | '/_authenticated/academy/'
     | '/_authenticated/admin/'
     | '/_authenticated/collections/'
     | '/_authenticated/vault/'
@@ -1188,6 +1201,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/academy/': {
+      id: '/_authenticated/academy/'
+      path: '/academy'
+      fullPath: '/academy/'
+      preLoaderRoute: typeof AuthenticatedAcademyIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -1477,6 +1497,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
   AuthenticatedVaultAssetIdRoute: typeof AuthenticatedVaultAssetIdRoute
+  AuthenticatedAcademyIndexRoute: typeof AuthenticatedAcademyIndexRoute
   AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
   AuthenticatedVaultIndexRoute: typeof AuthenticatedVaultIndexRoute
 }
@@ -1505,6 +1526,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
   AuthenticatedVaultAssetIdRoute: AuthenticatedVaultAssetIdRoute,
+  AuthenticatedAcademyIndexRoute: AuthenticatedAcademyIndexRoute,
   AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
   AuthenticatedVaultIndexRoute: AuthenticatedVaultIndexRoute,
 }
