@@ -50,6 +50,8 @@ import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
+import { Route as AuthenticatedAcademyIndexRouteImport } from './routes/_authenticated/academy.index'
+import { Route as AuthenticatedAcademyDashboardRouteImport } from './routes/_authenticated/academy.dashboard'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAnalyticsRouteImport } from './routes/_authenticated/admin.analytics'
 import { Route as AuthenticatedAdminAssetsRouteImport } from './routes/_authenticated/admin.assets'
@@ -73,6 +75,15 @@ import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_auth
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
 import { Route as AuthenticatedVaultAssetIdRouteImport } from './routes/_authenticated/vault.$assetId'
 import { Route as ResourcesCategoryCategorySlugRouteImport } from './routes/resources.category.$categorySlug'
+import { Route as AuthenticatedAcademyCoursesIndexRouteImport } from './routes/_authenticated/academy.courses.index'
+import { Route as AuthenticatedAcademyCoursesCourseIdRouteImport } from './routes/_authenticated/academy.courses.$courseId'
+import { Route as AuthenticatedAcademyLearnCourseIdRouteImport } from './routes/_authenticated/academy.learn.$courseId'
+import { Route as AuthenticatedAcademyPathsIndexRouteImport } from './routes/_authenticated/academy.paths.index'
+import { Route as AuthenticatedAcademyPathsSlugRouteImport } from './routes/_authenticated/academy.paths.$slug'
+import { Route as AuthenticatedAdminAcademyCoursesRouteImport } from './routes/_authenticated/admin.academy.courses'
+import { Route as AuthenticatedAdminAcademyLessonsRouteImport } from './routes/_authenticated/admin.academy.lessons'
+import { Route as AuthenticatedAdminAcademyModulesRouteImport } from './routes/_authenticated/admin.academy.modules'
+import { Route as AuthenticatedAdminAcademyPathsRouteImport } from './routes/_authenticated/admin.academy.paths'
 import { Route as AuthenticatedAdminAnalyticsIndexRouteImport } from './routes/_authenticated/admin.analytics.index'
 import { Route as AuthenticatedAdminAnalyticsAssetsRouteImport } from './routes/_authenticated/admin.analytics.assets'
 import { Route as AuthenticatedAdminAnalyticsContentRouteImport } from './routes/_authenticated/admin.analytics.content'
@@ -287,6 +298,18 @@ const StoreSlugRoute = StoreSlugRouteImport.update({
   path: '/store/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAcademyIndexRoute =
+  AuthenticatedAcademyIndexRouteImport.update({
+    id: '/academy/',
+    path: '/academy/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAcademyDashboardRoute =
+  AuthenticatedAcademyDashboardRouteImport.update({
+    id: '/academy/dashboard',
+    path: '/academy/dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -419,6 +442,60 @@ const ResourcesCategoryCategorySlugRoute =
     path: '/resources/category/$categorySlug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedAcademyCoursesIndexRoute =
+  AuthenticatedAcademyCoursesIndexRouteImport.update({
+    id: '/academy/courses/',
+    path: '/academy/courses/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAcademyCoursesCourseIdRoute =
+  AuthenticatedAcademyCoursesCourseIdRouteImport.update({
+    id: '/academy/courses/$courseId',
+    path: '/academy/courses/$courseId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAcademyLearnCourseIdRoute =
+  AuthenticatedAcademyLearnCourseIdRouteImport.update({
+    id: '/academy/learn/$courseId',
+    path: '/academy/learn/$courseId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAcademyPathsIndexRoute =
+  AuthenticatedAcademyPathsIndexRouteImport.update({
+    id: '/academy/paths/',
+    path: '/academy/paths/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAcademyPathsSlugRoute =
+  AuthenticatedAcademyPathsSlugRouteImport.update({
+    id: '/academy/paths/$slug',
+    path: '/academy/paths/$slug',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminAcademyCoursesRoute =
+  AuthenticatedAdminAcademyCoursesRouteImport.update({
+    id: '/academy/courses',
+    path: '/academy/courses',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAcademyLessonsRoute =
+  AuthenticatedAdminAcademyLessonsRouteImport.update({
+    id: '/academy/lessons',
+    path: '/academy/lessons',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAcademyModulesRoute =
+  AuthenticatedAdminAcademyModulesRouteImport.update({
+    id: '/academy/modules',
+    path: '/academy/modules',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAcademyPathsRoute =
+  AuthenticatedAdminAcademyPathsRouteImport.update({
+    id: '/academy/paths',
+    path: '/academy/paths',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminAnalyticsIndexRoute =
   AuthenticatedAdminAnalyticsIndexRouteImport.update({
     id: '/',
@@ -491,6 +568,7 @@ export interface FileRoutesByFullPath {
   '/store/$slug': typeof StoreSlugRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
+  '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -511,13 +589,23 @@ export interface FileRoutesByFullPath {
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
+  '/academy/': typeof AuthenticatedAcademyIndexRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
+  '/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
+  '/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
+  '/academy/paths/$slug': typeof AuthenticatedAcademyPathsSlugRoute
+  '/admin/academy/courses': typeof AuthenticatedAdminAcademyCoursesRoute
+  '/admin/academy/lessons': typeof AuthenticatedAdminAcademyLessonsRoute
+  '/admin/academy/modules': typeof AuthenticatedAdminAcademyModulesRoute
+  '/admin/academy/paths': typeof AuthenticatedAdminAcademyPathsRoute
   '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/academy/courses/': typeof AuthenticatedAcademyCoursesIndexRoute
+  '/academy/paths/': typeof AuthenticatedAcademyPathsIndexRoute
   '/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -560,6 +648,7 @@ export interface FileRoutesByTo {
   '/store/$slug': typeof StoreSlugRoute
   '/resources': typeof ResourcesIndexRoute
   '/store': typeof StoreIndexRoute
+  '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/admin/audit': typeof AuthenticatedAdminAuditRoute
   '/admin/entitlements': typeof AuthenticatedAdminEntitlementsRoute
@@ -579,13 +668,23 @@ export interface FileRoutesByTo {
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
+  '/academy': typeof AuthenticatedAcademyIndexRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
+  '/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
+  '/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
+  '/academy/paths/$slug': typeof AuthenticatedAcademyPathsSlugRoute
+  '/admin/academy/courses': typeof AuthenticatedAdminAcademyCoursesRoute
+  '/admin/academy/lessons': typeof AuthenticatedAdminAcademyLessonsRoute
+  '/admin/academy/modules': typeof AuthenticatedAdminAcademyModulesRoute
+  '/admin/academy/paths': typeof AuthenticatedAdminAcademyPathsRoute
   '/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/academy/courses': typeof AuthenticatedAcademyCoursesIndexRoute
+  '/academy/paths': typeof AuthenticatedAcademyPathsIndexRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRoutesById {
@@ -631,6 +730,7 @@ export interface FileRoutesById {
   '/store/$slug': typeof StoreSlugRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
+  '/_authenticated/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/_authenticated/admin/assets': typeof AuthenticatedAdminAssetsRoute
   '/_authenticated/admin/audit': typeof AuthenticatedAdminAuditRoute
@@ -651,13 +751,23 @@ export interface FileRoutesById {
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/_authenticated/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
   '/resources/category/$categorySlug': typeof ResourcesCategoryCategorySlugRoute
+  '/_authenticated/academy/': typeof AuthenticatedAcademyIndexRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
+  '/_authenticated/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
+  '/_authenticated/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
+  '/_authenticated/academy/paths/$slug': typeof AuthenticatedAcademyPathsSlugRoute
+  '/_authenticated/admin/academy/courses': typeof AuthenticatedAdminAcademyCoursesRoute
+  '/_authenticated/admin/academy/lessons': typeof AuthenticatedAdminAcademyLessonsRoute
+  '/_authenticated/admin/academy/modules': typeof AuthenticatedAdminAcademyModulesRoute
+  '/_authenticated/admin/academy/paths': typeof AuthenticatedAdminAcademyPathsRoute
   '/_authenticated/admin/analytics/assets': typeof AuthenticatedAdminAnalyticsAssetsRoute
   '/_authenticated/admin/analytics/content': typeof AuthenticatedAdminAnalyticsContentRoute
   '/_authenticated/admin/analytics/users': typeof AuthenticatedAdminAnalyticsUsersRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
+  '/_authenticated/academy/courses/': typeof AuthenticatedAcademyCoursesIndexRoute
+  '/_authenticated/academy/paths/': typeof AuthenticatedAcademyPathsIndexRoute
   '/_authenticated/admin/analytics/': typeof AuthenticatedAdminAnalyticsIndexRoute
 }
 export interface FileRouteTypes {
@@ -703,6 +813,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources/'
     | '/store/'
+    | '/academy/dashboard'
     | '/admin/analytics'
     | '/admin/assets'
     | '/admin/audit'
@@ -723,13 +834,23 @@ export interface FileRouteTypes {
     | '/settings/profile'
     | '/vault/$assetId'
     | '/resources/category/$categorySlug'
+    | '/academy/'
     | '/admin/'
     | '/collections/'
     | '/vault/'
+    | '/academy/courses/$courseId'
+    | '/academy/learn/$courseId'
+    | '/academy/paths/$slug'
+    | '/admin/academy/courses'
+    | '/admin/academy/lessons'
+    | '/admin/academy/modules'
+    | '/admin/academy/paths'
     | '/admin/analytics/assets'
     | '/admin/analytics/content'
     | '/admin/analytics/users'
     | '/api/public/payments/webhook'
+    | '/academy/courses/'
+    | '/academy/paths/'
     | '/admin/analytics/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -772,6 +893,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources'
     | '/store'
+    | '/academy/dashboard'
     | '/admin/assets'
     | '/admin/audit'
     | '/admin/entitlements'
@@ -791,13 +913,23 @@ export interface FileRouteTypes {
     | '/settings/profile'
     | '/vault/$assetId'
     | '/resources/category/$categorySlug'
+    | '/academy'
     | '/admin'
     | '/collections'
     | '/vault'
+    | '/academy/courses/$courseId'
+    | '/academy/learn/$courseId'
+    | '/academy/paths/$slug'
+    | '/admin/academy/courses'
+    | '/admin/academy/lessons'
+    | '/admin/academy/modules'
+    | '/admin/academy/paths'
     | '/admin/analytics/assets'
     | '/admin/analytics/content'
     | '/admin/analytics/users'
     | '/api/public/payments/webhook'
+    | '/academy/courses'
+    | '/academy/paths'
     | '/admin/analytics'
   id:
     | '__root__'
@@ -842,6 +974,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources/'
     | '/store/'
+    | '/_authenticated/academy/dashboard'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/assets'
     | '/_authenticated/admin/audit'
@@ -862,13 +995,23 @@ export interface FileRouteTypes {
     | '/_authenticated/settings/profile'
     | '/_authenticated/vault/$assetId'
     | '/resources/category/$categorySlug'
+    | '/_authenticated/academy/'
     | '/_authenticated/admin/'
     | '/_authenticated/collections/'
     | '/_authenticated/vault/'
+    | '/_authenticated/academy/courses/$courseId'
+    | '/_authenticated/academy/learn/$courseId'
+    | '/_authenticated/academy/paths/$slug'
+    | '/_authenticated/admin/academy/courses'
+    | '/_authenticated/admin/academy/lessons'
+    | '/_authenticated/admin/academy/modules'
+    | '/_authenticated/admin/academy/paths'
     | '/_authenticated/admin/analytics/assets'
     | '/_authenticated/admin/analytics/content'
     | '/_authenticated/admin/analytics/users'
     | '/api/public/payments/webhook'
+    | '/_authenticated/academy/courses/'
+    | '/_authenticated/academy/paths/'
     | '/_authenticated/admin/analytics/'
   fileRoutesById: FileRoutesById
 }
@@ -1188,6 +1331,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StoreSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/academy/': {
+      id: '/_authenticated/academy/'
+      path: '/academy'
+      fullPath: '/academy/'
+      preLoaderRoute: typeof AuthenticatedAcademyIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/academy/dashboard': {
+      id: '/_authenticated/academy/dashboard'
+      path: '/academy/dashboard'
+      fullPath: '/academy/dashboard'
+      preLoaderRoute: typeof AuthenticatedAcademyDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -1349,6 +1506,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesCategoryCategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/academy/courses/': {
+      id: '/_authenticated/academy/courses/'
+      path: '/academy/courses'
+      fullPath: '/academy/courses/'
+      preLoaderRoute: typeof AuthenticatedAcademyCoursesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/academy/courses/$courseId': {
+      id: '/_authenticated/academy/courses/$courseId'
+      path: '/academy/courses/$courseId'
+      fullPath: '/academy/courses/$courseId'
+      preLoaderRoute: typeof AuthenticatedAcademyCoursesCourseIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/academy/learn/$courseId': {
+      id: '/_authenticated/academy/learn/$courseId'
+      path: '/academy/learn/$courseId'
+      fullPath: '/academy/learn/$courseId'
+      preLoaderRoute: typeof AuthenticatedAcademyLearnCourseIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/academy/paths/': {
+      id: '/_authenticated/academy/paths/'
+      path: '/academy/paths'
+      fullPath: '/academy/paths/'
+      preLoaderRoute: typeof AuthenticatedAcademyPathsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/academy/paths/$slug': {
+      id: '/_authenticated/academy/paths/$slug'
+      path: '/academy/paths/$slug'
+      fullPath: '/academy/paths/$slug'
+      preLoaderRoute: typeof AuthenticatedAcademyPathsSlugRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/academy/courses': {
+      id: '/_authenticated/admin/academy/courses'
+      path: '/academy/courses'
+      fullPath: '/admin/academy/courses'
+      preLoaderRoute: typeof AuthenticatedAdminAcademyCoursesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/academy/lessons': {
+      id: '/_authenticated/admin/academy/lessons'
+      path: '/academy/lessons'
+      fullPath: '/admin/academy/lessons'
+      preLoaderRoute: typeof AuthenticatedAdminAcademyLessonsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/academy/modules': {
+      id: '/_authenticated/admin/academy/modules'
+      path: '/academy/modules'
+      fullPath: '/admin/academy/modules'
+      preLoaderRoute: typeof AuthenticatedAdminAcademyModulesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/academy/paths': {
+      id: '/_authenticated/admin/academy/paths'
+      path: '/academy/paths'
+      fullPath: '/admin/academy/paths'
+      preLoaderRoute: typeof AuthenticatedAdminAcademyPathsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/analytics/': {
       id: '/_authenticated/admin/analytics/'
       path: '/'
@@ -1428,6 +1648,10 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminSystemsRoute: typeof AuthenticatedAdminSystemsRoute
   AuthenticatedAdminUsersRoute: typeof AuthenticatedAdminUsersRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminAcademyCoursesRoute: typeof AuthenticatedAdminAcademyCoursesRoute
+  AuthenticatedAdminAcademyLessonsRoute: typeof AuthenticatedAdminAcademyLessonsRoute
+  AuthenticatedAdminAcademyModulesRoute: typeof AuthenticatedAdminAcademyModulesRoute
+  AuthenticatedAdminAcademyPathsRoute: typeof AuthenticatedAdminAcademyPathsRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
@@ -1448,6 +1672,10 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminSystemsRoute: AuthenticatedAdminSystemsRoute,
   AuthenticatedAdminUsersRoute: AuthenticatedAdminUsersRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminAcademyCoursesRoute: AuthenticatedAdminAcademyCoursesRoute,
+  AuthenticatedAdminAcademyLessonsRoute: AuthenticatedAdminAcademyLessonsRoute,
+  AuthenticatedAdminAcademyModulesRoute: AuthenticatedAdminAcademyModulesRoute,
+  AuthenticatedAdminAcademyPathsRoute: AuthenticatedAdminAcademyPathsRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
@@ -1473,12 +1701,19 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedUpdatesRoute: typeof AuthenticatedUpdatesRoute
   AuthenticatedWeeklyReviewRoute: typeof AuthenticatedWeeklyReviewRoute
   AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
+  AuthenticatedAcademyDashboardRoute: typeof AuthenticatedAcademyDashboardRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
   AuthenticatedVaultAssetIdRoute: typeof AuthenticatedVaultAssetIdRoute
+  AuthenticatedAcademyIndexRoute: typeof AuthenticatedAcademyIndexRoute
   AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
   AuthenticatedVaultIndexRoute: typeof AuthenticatedVaultIndexRoute
+  AuthenticatedAcademyCoursesCourseIdRoute: typeof AuthenticatedAcademyCoursesCourseIdRoute
+  AuthenticatedAcademyLearnCourseIdRoute: typeof AuthenticatedAcademyLearnCourseIdRoute
+  AuthenticatedAcademyPathsSlugRoute: typeof AuthenticatedAcademyPathsSlugRoute
+  AuthenticatedAcademyCoursesIndexRoute: typeof AuthenticatedAcademyCoursesIndexRoute
+  AuthenticatedAcademyPathsIndexRoute: typeof AuthenticatedAcademyPathsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -1501,12 +1736,21 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedUpdatesRoute: AuthenticatedUpdatesRoute,
   AuthenticatedWeeklyReviewRoute: AuthenticatedWeeklyReviewRoute,
   AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
+  AuthenticatedAcademyDashboardRoute: AuthenticatedAcademyDashboardRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
   AuthenticatedVaultAssetIdRoute: AuthenticatedVaultAssetIdRoute,
+  AuthenticatedAcademyIndexRoute: AuthenticatedAcademyIndexRoute,
   AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
   AuthenticatedVaultIndexRoute: AuthenticatedVaultIndexRoute,
+  AuthenticatedAcademyCoursesCourseIdRoute:
+    AuthenticatedAcademyCoursesCourseIdRoute,
+  AuthenticatedAcademyLearnCourseIdRoute:
+    AuthenticatedAcademyLearnCourseIdRoute,
+  AuthenticatedAcademyPathsSlugRoute: AuthenticatedAcademyPathsSlugRoute,
+  AuthenticatedAcademyCoursesIndexRoute: AuthenticatedAcademyCoursesIndexRoute,
+  AuthenticatedAcademyPathsIndexRoute: AuthenticatedAcademyPathsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

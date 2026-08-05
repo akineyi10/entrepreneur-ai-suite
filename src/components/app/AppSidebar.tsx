@@ -2,6 +2,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useAuth } from "@/hooks/use-auth";
 import {
   BookOpen,
+  GraduationCap,
+  Waypoints,
   ShieldCheck,
   Boxes,
   ClipboardList,
@@ -45,6 +47,10 @@ export const navItems: NavItem[] = [
   { title: "7-Day Journey", to: "/journey", icon: CalendarCheck },
   { title: "Achievements", to: "/achievements", icon: Trophy },
   { title: "Weekly review", to: "/weekly-review", icon: PieChart },
+  { title: "Academy", to: "/academy", icon: GraduationCap },
+  { title: "Course catalog", to: "/academy/courses", icon: BookOpen },
+  { title: "Learning paths", to: "/academy/paths", icon: Waypoints },
+  { title: "Student dashboard", to: "/academy/dashboard", icon: GraduationCap },
   { title: "Search", to: "/search", icon: Search },
   { title: "AI Copilot", to: "/copilot", icon: Sparkles },
   { title: "Prompt Builder", to: "/prompt-builder", icon: Wand2 },
