@@ -405,9 +405,25 @@ function VaultPage() {
         Showing {results.length} of {assets.length} assets
       </p>
 
+      {assetsResult.error && assets.length > 0 && (
+        <div
+          role="status"
+          className="mt-4 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground"
+        >
+          We couldn&apos;t refresh the vault just now — showing the assets we already loaded.{" "}
+          <button
+            type="button"
+            className="font-semibold text-primary underline underline-offset-4"
+            onClick={() => void assetsResult.refetch()}
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
       {assetsResult.isLoading ? (
         <LoadingBlock label="Loading the vault" />
-      ) : assetsResult.error ? (
+      ) : assetsResult.error && assets.length === 0 ? (
         <ErrorState
           onRetry={() => void assetsResult.refetch()}
           action={
