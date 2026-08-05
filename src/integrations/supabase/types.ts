@@ -55,6 +55,7 @@ export type Database = {
       assets: {
         Row: {
           ai_prompt: string
+          author_label: string
           category: string
           created_at: string
           difficulty: string
@@ -64,8 +65,10 @@ export type Database = {
           featured: boolean
           id: string
           mistakes: string[]
+          published_at: string | null
           purpose: string
           related: string[]
+          reviewer_label: string | null
           sort_order: number
           status: string
           steps: string[]
@@ -81,6 +84,7 @@ export type Database = {
         }
         Insert: {
           ai_prompt?: string
+          author_label?: string
           category: string
           created_at?: string
           difficulty?: string
@@ -90,8 +94,10 @@ export type Database = {
           featured?: boolean
           id: string
           mistakes?: string[]
+          published_at?: string | null
           purpose?: string
           related?: string[]
+          reviewer_label?: string | null
           sort_order?: number
           status?: string
           steps?: string[]
@@ -107,6 +113,7 @@ export type Database = {
         }
         Update: {
           ai_prompt?: string
+          author_label?: string
           category?: string
           created_at?: string
           difficulty?: string
@@ -116,8 +123,10 @@ export type Database = {
           featured?: boolean
           id?: string
           mistakes?: string[]
+          published_at?: string | null
           purpose?: string
           related?: string[]
+          reviewer_label?: string | null
           sort_order?: number
           status?: string
           steps?: string[]
