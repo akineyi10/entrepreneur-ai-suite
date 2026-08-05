@@ -2,7 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { ArticleCard } from "@/components/resources/ArticleCard";
-import { resourceArticles, resourceCategories, categorySlug } from "@/data/resources";
+import {
+  resourceArticles,
+  resourceCategories,
+  categorySlug,
+  type ResourceArticle,
+} from "@/data/resources";
 
 const BASE = "https://www.aibusinesshubcom.com";
 
@@ -72,7 +77,7 @@ function CategoryPage() {
 
       <section className="container-page py-14 sm:py-16">
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {articles.map((a) => (
+          {articles.map((a: ResourceArticle) => (
             <ArticleCard key={a.slug} article={a} />
           ))}
         </div>

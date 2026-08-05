@@ -19,10 +19,15 @@ const description =
   "Practical guides, frameworks, and prompt breakdowns for entrepreneurs building with AI. Search the AI Business Hub resource library by topic, format, or category.";
 const url = "https://www.aibusinesshubcom.com/resources";
 
+interface ResourceSearch {
+  q: string;
+  kind: string;
+}
+
 export const Route = createFileRoute("/resources/")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    q: typeof search.q === "string" ? search.q : "",
-    kind: typeof search.kind === "string" ? search.kind : "All",
+  validateSearch: (search: Record<string, unknown>): ResourceSearch => ({
+    q: typeof search['q'] === "string" ? (search['q'] as string) : "",
+    kind: typeof search['kind'] === "string" ? (search['kind'] as string) : "All",
   }),
   head: () => ({
     meta: [
@@ -96,7 +101,7 @@ function ResourcesIndex() {
             <Input
               value={q}
               onChange={(e) =>
-                navigate({ search: (prev) => ({ ...prev, q: e.target.value }), replace: true })
+                navigate({ search: (prev: ResourceSearch) => ({ ...prev, q: e.target.value }), replace: true })
               }
               placeholder="Search resources"
               aria-label="Search resources"
@@ -111,7 +116,7 @@ function ResourcesIndex() {
                 size="sm"
                 variant={kind === k ? "default" : "outline"}
                 aria-pressed={kind === k}
-                onClick={() => navigate({ search: (prev) => ({ ...prev, kind: k }), replace: true })}
+                onClick={() => navigate({ search: (prev: ResourceSearch) => ({ ...prev, kind: k }), replace: true })}
               >
                 {k}
               </Button>

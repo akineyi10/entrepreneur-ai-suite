@@ -8,6 +8,7 @@ import {
   relatedArticles,
   formatArticleDate,
   categorySlug,
+  type ResourceArticle,
 } from "@/data/resources";
 
 const BASE = "https://www.aibusinesshubcom.com";
@@ -122,17 +123,17 @@ function ArticlePage() {
         </p>
 
         <div className="mt-10 space-y-10">
-          {article.sections.map((section) => (
+          {article.sections.map((section: ResourceArticle["sections"][number]) => (
             <section key={section.heading}>
               <h2 className="text-xl font-semibold text-ink sm:text-2xl">{section.heading}</h2>
-              {section.body.map((p) => (
+              {section.body.map((p: string) => (
                 <p key={p} className="mt-4 text-base leading-relaxed text-muted-foreground">
                   {p}
                 </p>
               ))}
               {section.list && (
                 <ul className="mt-4 space-y-2">
-                  {section.list.map((item) => (
+                  {section.list.map((item: string) => (
                     <li
                       key={item}
                       className="flex gap-3 text-base leading-relaxed text-muted-foreground"
@@ -163,7 +164,7 @@ function ArticlePage() {
           <div className="container-page">
             <h2 className="text-2xl font-semibold text-ink">Keep reading</h2>
             <div className="mt-6 grid gap-6 md:grid-cols-3">
-              {related.map((a) => (
+              {related.map((a: ResourceArticle) => (
                 <ArticleCard key={a.slug} article={a} />
               ))}
             </div>
