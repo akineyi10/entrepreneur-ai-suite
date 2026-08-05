@@ -55,8 +55,8 @@ export function useSetAssetStatus() {
   const invalidate = useInvalidateAssets();
   return useMutation({
     mutationFn: async ({ id, status }: { id: string; status: AssetStatus }) => {
-      const patch: Record<string, unknown> = { status };
-      if (status === "Published") patch['published_at'] = new Date().toISOString();
+      const patch: { status: AssetStatus; published_at?: string } = { status };
+      if (status === "Published") patch.published_at = new Date().toISOString();
       const { error } = await supabase.from("assets").update(patch).eq("id", id);
       if (error) throw error;
       return status;
@@ -78,9 +78,9 @@ export function useSetAssetOwnership() {
       author?: string;
       reviewer?: string | null;
     }) => {
-      const patch: Record<string, unknown> = {};
-      if (author !== undefined) patch['author_label'] = author;
-      if (reviewer !== undefined) patch['reviewer_label'] = reviewer;
+      const patch: { author_label?: string; reviewer_label?: string | null } = {};
+      if (author !== undefined) patch.author_label = author;
+      if (reviewer !== undefined) patch.reviewer_label = reviewer;
       const { error } = await supabase.from("assets").update(patch).eq("id", id);
       if (error) throw error;
       return id;
