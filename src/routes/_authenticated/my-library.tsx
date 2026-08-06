@@ -57,6 +57,30 @@ function MyLibraryPage() {
   }, [owned, q, access]);
 
   const updates = owned.filter(({ product, entitlement }) => entitlement.acquired_version !== product.version);
+
+  // Every individual asset unlocked by the products the customer owns
+  // (bundles included, since owning a bundle grants its child products too).
+  const ownedAssets = useMemo(() => {
+    const bySlug = new Map(catalogue.map((p) => [p.slug, p]));
+    const ids = new Set<string>();
+    for (const { product } of owned) {
+      for (const id of product.assetIds) ids.add(id);
+      for (const childSlug of product.bundleProductSlugs) {
+        for (const id of bySlug.get(childSlug)?.assetIds ?? []) ids.add(id);
+      }
+    }
+    const pool = assets.data ?? [];
+    return pool.filter((a) => ids.has(a.id));
+  }, [owned, catalogue, assets.data]);
+
+  const filteredAssets = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    if (!needle) return ownedAssets;
+    return ownedAssets.filter((a) =>
+      `${a.id} ${a.title} ${a.summary} ${a.category} ${a.type}`.toLowerCase().includes(needle),
+    );
+  }, [ownedAssets, q]);
+
   const recentDownloads = downloads.slice(0, 5);
   const continueReading = recentlyViewed
     .map((r) => (assets.data ?? []).find((a) => a.id === r.asset_id))
@@ -211,6 +235,53 @@ function MyLibraryPage() {
                   );
                 })}
               </div>
+            )}
+          </section>
+
+          <section aria-labelledby="owned-assets-heading">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 id="owned-assets-heading" className="font-display text-lg font-semibold text-ink">
+                Your assets
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                {ownedAssets.length} unlocked by your purchases
+              </p>
+            </div>
+            {filteredAssets.length === 0 ? (
+              <div className="mt-4">
+                <EmptyState
+                  title={ownedAssets.length === 0 ? "No assets unlocked yet" : "No assets match"}
+                  description={
+                    ownedAssets.length === 0
+                      ? "Assets appear here automatically the moment a purchase completes."
+                      : "Try a different search term."
+                  }
+                />
+              </div>
+            ) : (
+              <ul className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {filteredAssets.map((a) => (
+                  <li key={a.id}>
+                    <Link
+                      to="/vault/$assetId"
+                      params={{ assetId: a.id }}
+                      className="flex h-full flex-col rounded-2xl border border-border bg-background p-5 shadow-soft transition-colors hover:border-primary/40"
+                    >
+                      <span className="font-mono text-[0.7rem] text-muted-foreground">{a.id}</span>
+                      <span className="mt-1 text-sm font-semibold text-ink">{a.title}</span>
+                      <span className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                        {a.summary}
+                      </span>
+                      <span className="mt-3 flex flex-wrap gap-2 text-[0.7rem] text-muted-foreground">
+                        <span className="rounded-md bg-muted px-1.5 py-0.5">{a.type}</span>
+                        <span className="rounded-md border border-border px-1.5 py-0.5">
+                          {a.category}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
 
