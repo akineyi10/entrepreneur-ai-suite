@@ -67,11 +67,16 @@ function Chip({
 function LibraryPage() {
   const assetsResult = useQuery(assetsQuery);
   const stats = useCatalogStats();
+  const { category: categoryParam } = Route.useSearch();
+  const navigate = useNavigate({ from: "/library" });
+  const { session } = useAuth();
   const assets = useMemo(() => assetsResult.data ?? [], [assetsResult.data]);
 
   const [q, setQ] = useState("");
   const [type, setType] = useState<AssetType | null>(null);
-  const [category, setCategory] = useState<string | null>(null);
+  const category = categoryParam ?? null;
+  const setCategory = (next: string | null) =>
+    void navigate({ search: { category: next ?? undefined }, replace: true });
 
   const categories = useMemo(
     () => Array.from(new Set(assets.map((a) => a.category))).sort(),
@@ -106,7 +111,9 @@ function LibraryPage() {
         }
       >
         <Button asChild size="lg" className="rounded-xl px-7">
-          <Link to="/vault">Open the Master Asset Vault</Link>
+          <Link to={session ? "/vault" : "/register"}>
+            {session ? "Open the Master Asset Vault" : "Create a free account"}
+          </Link>
         </Button>
       </PageHeader>
 
