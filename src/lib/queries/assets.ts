@@ -45,8 +45,14 @@ type AssetRow = {
  * from the browser — it is served by the entitlement-checked
  * `get_asset_content` database function.
  */
-const SELECT =
+export const ASSET_SELECT =
   "id,slug,title,subtitle,type,category,version,status,tags,summary,description,purpose,why_it_matters,when_to_use,related,created_at,updated_at,difficulty,estimated_minutes,featured,download_url,sort_order,author_label,reviewer_label,published_at,collection_slug,thumbnail_url,hero_image_url,seo_title,seo_description,visibility";
+const SELECT = ASSET_SELECT;
+
+export type PublicAssetRow = AssetRow;
+
+/** PostgREST caps a single response at 1000 rows, so page through the catalogue. */
+const PAGE_SIZE = 1000;
 
 export function toAsset(row: AssetRow): Asset {
   return {
@@ -93,9 +99,19 @@ export const assetsQuery = queryOptions({
   staleTime: 5 * 60 * 1000,
   retry: 2,
   queryFn: async (): Promise<Asset[]> => {
-    const { data, error } = await supabase.from("assets").select(SELECT).order("id");
-    if (error) throw error;
-    return (data as AssetRow[]).map(toAsset);
+    const rows: AssetRow[] = [];
+    for (let from = 0; ; from += PAGE_SIZE) {
+      const { data, error } = await supabase
+        .from("assets")
+        .select(SELECT)
+        .order("id")
+        .range(from, from + PAGE_SIZE - 1);
+      if (error) throw error;
+      const batch = (data ?? []) as AssetRow[];
+      rows.push(...batch);
+      if (batch.length < PAGE_SIZE) break;
+    }
+    return rows.map(toAsset);
   },
 });
 
