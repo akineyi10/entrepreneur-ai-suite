@@ -57,6 +57,30 @@ function MyLibraryPage() {
   }, [owned, q, access]);
 
   const updates = owned.filter(({ product, entitlement }) => entitlement.acquired_version !== product.version);
+
+  // Every individual asset unlocked by the products the customer owns
+  // (bundles included, since owning a bundle grants its child products too).
+  const ownedAssets = useMemo(() => {
+    const bySlug = new Map(catalogue.map((p) => [p.slug, p]));
+    const ids = new Set<string>();
+    for (const { product } of owned) {
+      for (const id of product.assetIds) ids.add(id);
+      for (const childSlug of product.bundleProductSlugs) {
+        for (const id of bySlug.get(childSlug)?.assetIds ?? []) ids.add(id);
+      }
+    }
+    const pool = assets.data ?? [];
+    return pool.filter((a) => ids.has(a.id));
+  }, [owned, catalogue, assets.data]);
+
+  const filteredAssets = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    if (!needle) return ownedAssets;
+    return ownedAssets.filter((a) =>
+      `${a.id} ${a.title} ${a.summary} ${a.category} ${a.type}`.toLowerCase().includes(needle),
+    );
+  }, [ownedAssets, q]);
+
   const recentDownloads = downloads.slice(0, 5);
   const continueReading = recentlyViewed
     .map((r) => (assets.data ?? []).find((a) => a.id === r.asset_id))
