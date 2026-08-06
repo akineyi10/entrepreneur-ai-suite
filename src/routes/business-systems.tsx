@@ -58,7 +58,7 @@ function BusinessSystemsPage() {
 
         <div className="mt-12 text-center">
           <Button variant="outline" asChild className="rounded-xl">
-            <Link to="/vault">Browse every asset in the Vault</Link>
+            <Link to="/library">Browse every asset in the Vault</Link>
           </Button>
         </div>
       </Section>
