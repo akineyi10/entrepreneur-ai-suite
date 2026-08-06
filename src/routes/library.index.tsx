@@ -18,7 +18,7 @@ const title = "Library — AI Business Hub™";
 const description =
   "Browse the AI Business Hub library: frameworks, worksheets, prompts, diagrams, dashboards, templates, and case studies for planning, launching, growing, and automating a business.";
 
-export const Route = createFileRoute("/library")({
+export const Route = createFileRoute("/library/")({
   validateSearch: (search: Record<string, unknown>) => ({
     category: typeof search['category'] === "string" ? (search['category'] as string) : undefined,
   }),
@@ -68,7 +68,7 @@ function LibraryPage() {
   const assetsResult = useQuery(assetsQuery);
   const stats = useCatalogStats();
   const { category: categoryParam } = Route.useSearch();
-  const navigate = useNavigate({ from: "/library" });
+  const navigate = useNavigate({ from: "/library/" });
   const { session } = useAuth();
   const assets = useMemo(() => assetsResult.data ?? [], [assetsResult.data]);
 
