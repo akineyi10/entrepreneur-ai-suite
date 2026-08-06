@@ -18,6 +18,7 @@ import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FreeKitRouteImport } from './routes/free-kit'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ProductsRouteImport } from './routes/products'
@@ -26,6 +27,8 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VisionWorksheetRouteImport } from './routes/vision-worksheet'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as AuthenticatedAchievementsRouteImport } from './routes/_authenticated/achievements'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedBillingRouteImport } from './routes/_authenticated/billing'
@@ -55,6 +58,7 @@ import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedAcademyIndexRouteImport } from './routes/_authenticated/academy.index'
 import { Route as AuthenticatedAcademyDashboardRouteImport } from './routes/_authenticated/academy.dashboard'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
@@ -143,6 +147,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NewsletterRoute = NewsletterRouteImport.update({
   id: '/newsletter',
   path: '/newsletter',
@@ -183,6 +192,18 @@ const VisionWorksheetRoute = VisionWorksheetRouteImport.update({
   path: '/vision-worksheet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAchievementsRoute =
   AuthenticatedAchievementsRouteImport.update({
     id: '/achievements',
@@ -333,6 +354,12 @@ const StoreSlugRoute = StoreSlugRouteImport.update({
   path: '/store/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AuthenticatedAcademyIndexRoute =
   AuthenticatedAcademyIndexRouteImport.update({
     id: '/academy/',
@@ -593,6 +620,7 @@ export interface FileRoutesByFullPath {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/newsletter': typeof NewsletterRoute
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
@@ -601,6 +629,8 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vision-worksheet': typeof VisionWorksheetRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/billing': typeof AuthenticatedBillingRoute
@@ -630,6 +660,7 @@ export interface FileRoutesByFullPath {
   '/store/$slug': typeof StoreSlugRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/admin/asset-index': typeof AuthenticatedAdminAssetIndexRoute
@@ -683,6 +714,7 @@ export interface FileRoutesByTo {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/newsletter': typeof NewsletterRoute
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
@@ -691,6 +723,8 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vision-worksheet': typeof VisionWorksheetRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/achievements': typeof AuthenticatedAchievementsRoute
   '/billing': typeof AuthenticatedBillingRoute
   '/cart': typeof AuthenticatedCartRoute
@@ -719,6 +753,7 @@ export interface FileRoutesByTo {
   '/store/$slug': typeof StoreSlugRoute
   '/resources': typeof ResourcesIndexRoute
   '/store': typeof StoreIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/admin/asset-index': typeof AuthenticatedAdminAssetIndexRoute
   '/admin/assets': typeof AuthenticatedAdminAssetsRoute
@@ -773,6 +808,7 @@ export interface FileRoutesById {
   '/free-kit': typeof FreeKitRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
+  '/mcp': typeof McpRoute
   '/newsletter': typeof NewsletterRoute
   '/pricing': typeof PricingRoute
   '/products': typeof ProductsRoute
@@ -781,6 +817,8 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vision-worksheet': typeof VisionWorksheetRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/_authenticated/achievements': typeof AuthenticatedAchievementsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/billing': typeof AuthenticatedBillingRoute
@@ -810,6 +848,7 @@ export interface FileRoutesById {
   '/store/$slug': typeof StoreSlugRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/_authenticated/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
   '/_authenticated/admin/asset-index': typeof AuthenticatedAdminAssetIndexRoute
@@ -865,6 +904,7 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/mcp'
     | '/newsletter'
     | '/pricing'
     | '/products'
@@ -873,6 +913,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/vision-worksheet'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/achievements'
     | '/admin'
     | '/billing'
@@ -902,6 +944,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources/'
     | '/store/'
+    | '/.mcp/invoke-tool/$tool'
     | '/academy/dashboard'
     | '/admin/analytics'
     | '/admin/asset-index'
@@ -955,6 +998,7 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/mcp'
     | '/newsletter'
     | '/pricing'
     | '/products'
@@ -963,6 +1007,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/vision-worksheet'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/achievements'
     | '/billing'
     | '/cart'
@@ -991,6 +1037,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources'
     | '/store'
+    | '/.mcp/invoke-tool/$tool'
     | '/academy/dashboard'
     | '/admin/asset-index'
     | '/admin/assets'
@@ -1044,6 +1091,7 @@ export interface FileRouteTypes {
     | '/free-kit'
     | '/library'
     | '/login'
+    | '/mcp'
     | '/newsletter'
     | '/pricing'
     | '/products'
@@ -1052,6 +1100,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/vision-worksheet'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
     | '/_authenticated/achievements'
     | '/_authenticated/admin'
     | '/_authenticated/billing'
@@ -1081,6 +1131,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources/'
     | '/store/'
+    | '/.mcp/invoke-tool/$tool'
     | '/_authenticated/academy/dashboard'
     | '/_authenticated/admin/analytics'
     | '/_authenticated/admin/asset-index'
@@ -1136,6 +1187,7 @@ export interface RootRouteChildren {
   FreeKitRoute: typeof FreeKitRoute
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
+  McpRoute: typeof McpRoute
   NewsletterRoute: typeof NewsletterRoute
   PricingRoute: typeof PricingRoute
   ProductsRoute: typeof ProductsRoute
@@ -1144,12 +1196,15 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VisionWorksheetRoute: typeof VisionWorksheetRoute
+  Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   CheckoutCancelledRoute: typeof CheckoutCancelledRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   ResourcesSlugRoute: typeof ResourcesSlugRoute
   StoreSlugRoute: typeof StoreSlugRoute
   ResourcesIndexRoute: typeof ResourcesIndexRoute
   StoreIndexRoute: typeof StoreIndexRoute
+  Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ResourcesCategoryCategorySlugRoute: typeof ResourcesCategoryCategorySlugRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
@@ -1221,6 +1276,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/newsletter': {
       id: '/newsletter'
       path: '/newsletter'
@@ -1275,6 +1337,20 @@ declare module '@tanstack/react-router' {
       path: '/vision-worksheet'
       fullPath: '/vision-worksheet'
       preLoaderRoute: typeof VisionWorksheetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/achievements': {
@@ -1478,6 +1554,13 @@ declare module '@tanstack/react-router' {
       path: '/store/$slug'
       fullPath: '/store/$slug'
       preLoaderRoute: typeof StoreSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/academy/': {
@@ -1955,6 +2038,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreeKitRoute: FreeKitRoute,
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
+  McpRoute: McpRoute,
   NewsletterRoute: NewsletterRoute,
   PricingRoute: PricingRoute,
   ProductsRoute: ProductsRoute,
@@ -1963,12 +2047,16 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VisionWorksheetRoute: VisionWorksheetRoute,
+  Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
   CheckoutCancelledRoute: CheckoutCancelledRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   ResourcesSlugRoute: ResourcesSlugRoute,
   StoreSlugRoute: StoreSlugRoute,
   ResourcesIndexRoute: ResourcesIndexRoute,
   StoreIndexRoute: StoreIndexRoute,
+  Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ResourcesCategoryCategorySlugRoute: ResourcesCategoryCategorySlugRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
