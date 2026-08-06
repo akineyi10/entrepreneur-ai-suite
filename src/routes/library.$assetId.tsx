@@ -24,7 +24,8 @@ export const Route = createFileRoute("/library/$assetId")({
       };
     }
     const a = loaderData.asset;
-    const title = `${a.seoTitle || a.title} — AI Business Hub™`;
+    const base = a.seoTitle || a.title;
+    const title = /ai business hub/i.test(base) ? base : `${base} — AI Business Hub™`;
     const description = (a.seoDescription || a.summary || a.subtitle).slice(0, 158);
     const url = `${BASE}/library/${params.assetId}`;
     return {
