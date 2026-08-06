@@ -238,11 +238,56 @@ function MyLibraryPage() {
             )}
           </section>
 
+          <section aria-labelledby="owned-assets-heading">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 id="owned-assets-heading" className="font-display text-lg font-semibold text-ink">
+                Your assets
+              </h2>
+              <p className="text-xs text-muted-foreground">
+                {ownedAssets.length} unlocked by your purchases
+              </p>
+            </div>
+            {filteredAssets.length === 0 ? (
+              <div className="mt-4">
+                <EmptyState
+                  title={ownedAssets.length === 0 ? "No assets unlocked yet" : "No assets match"}
+                  description={
+                    ownedAssets.length === 0
+                      ? "Assets appear here automatically the moment a purchase completes."
+                      : "Try a different search term."
+                  }
+                />
+              </div>
+            ) : (
+              <ul className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {filteredAssets.map((a) => (
+                  <li key={a.id}>
+                    <Link
+                      to="/vault/$assetId"
+                      params={{ assetId: a.id }}
+                      className="flex h-full flex-col rounded-2xl border border-border bg-background p-5 shadow-soft transition-colors hover:border-primary/40"
+                    >
+                      <span className="font-mono text-[0.7rem] text-muted-foreground">{a.id}</span>
+                      <span className="mt-1 text-sm font-semibold text-ink">{a.title}</span>
+                      <span className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                        {a.summary}
+                      </span>
+                      <span className="mt-3 flex flex-wrap gap-2 text-[0.7rem] text-muted-foreground">
+                        <span className="rounded-md bg-muted px-1.5 py-0.5">{a.type}</span>
+                        <span className="rounded-md border border-border px-1.5 py-0.5">
+                          {a.category}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
           <div className="grid gap-6 lg:grid-cols-2">
             <section
               aria-labelledby="updates-heading"
-              className="rounded-2xl border border-border bg-background p-6 shadow-soft"
-            >
               className="rounded-2xl border border-border bg-background p-6 shadow-soft"
             >
               <h2 id="updates-heading" className="font-display text-base font-semibold text-ink">
