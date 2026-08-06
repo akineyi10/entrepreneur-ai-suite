@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Search } from "lucide-react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
@@ -10,6 +10,7 @@ import { EmptyState, ErrorState, LoadingCards } from "@/components/state/DataSta
 import { ASSET_TYPES, ASSET_TYPE_LABELS, type AssetType } from "@/data/assets";
 import { assetsQuery } from "@/lib/queries/assets";
 import { useCatalogStats } from "@/lib/queries/catalog";
+import { useAuth } from "@/hooks/use-auth";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +19,9 @@ const description =
   "Browse the AI Business Hub library: frameworks, worksheets, prompts, diagrams, dashboards, templates, and case studies for planning, launching, growing, and automating a business.";
 
 export const Route = createFileRoute("/library")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    category: typeof search['category'] === "string" ? (search['category'] as string) : undefined,
+  }),
   head: () => ({
     meta: [
       { title },
