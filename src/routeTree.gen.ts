@@ -58,6 +58,7 @@ import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
 import { Route as StoreSlugRouteImport } from './routes/store.$slug'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as AuthenticatedAcademyIndexRouteImport } from './routes/_authenticated/academy.index'
 import { Route as AuthenticatedAcademyDashboardRouteImport } from './routes/_authenticated/academy.dashboard'
@@ -352,6 +353,11 @@ const StoreIndexRoute = StoreIndexRouteImport.update({
 const StoreSlugRoute = StoreSlugRouteImport.update({
   id: '/store/$slug',
   path: '/store/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
@@ -660,6 +666,7 @@ export interface FileRoutesByFullPath {
   '/store/$slug': typeof StoreSlugRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
@@ -753,6 +760,7 @@ export interface FileRoutesByTo {
   '/store/$slug': typeof StoreSlugRoute
   '/resources': typeof ResourcesIndexRoute
   '/store': typeof StoreIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/admin/asset-index': typeof AuthenticatedAdminAssetIndexRoute
@@ -848,6 +856,7 @@ export interface FileRoutesById {
   '/store/$slug': typeof StoreSlugRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
+  '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/_authenticated/academy/dashboard': typeof AuthenticatedAcademyDashboardRoute
   '/_authenticated/admin/analytics': typeof AuthenticatedAdminAnalyticsRouteWithChildren
@@ -944,6 +953,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources/'
     | '/store/'
+    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/academy/dashboard'
     | '/admin/analytics'
@@ -1037,6 +1047,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources'
     | '/store'
+    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/academy/dashboard'
     | '/admin/asset-index'
@@ -1131,6 +1142,7 @@ export interface FileRouteTypes {
     | '/store/$slug'
     | '/resources/'
     | '/store/'
+    | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/_authenticated/academy/dashboard'
     | '/_authenticated/admin/analytics'
@@ -1204,6 +1216,7 @@ export interface RootRouteChildren {
   StoreSlugRoute: typeof StoreSlugRoute
   ResourcesIndexRoute: typeof ResourcesIndexRoute
   StoreIndexRoute: typeof StoreIndexRoute
+  DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ResourcesCategoryCategorySlugRoute: typeof ResourcesCategoryCategorySlugRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -1554,6 +1567,13 @@ declare module '@tanstack/react-router' {
       path: '/store/$slug'
       fullPath: '/store/$slug'
       preLoaderRoute: typeof StoreSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.mcp/invoke-tool/$tool': {
@@ -2056,6 +2076,7 @@ const rootRouteChildren: RootRouteChildren = {
   StoreSlugRoute: StoreSlugRoute,
   ResourcesIndexRoute: ResourcesIndexRoute,
   StoreIndexRoute: StoreIndexRoute,
+  DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ResourcesCategoryCategorySlugRoute: ResourcesCategoryCategorySlugRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
