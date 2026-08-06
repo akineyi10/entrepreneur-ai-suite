@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://qczpnkctryzvzenygntu.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "ai-business-hub-homepage",
+      "version": "0.1.0",
+      "title": "AI Business Hub Homepage"
+    },
+    "tools": [
+      {
+        "name": "search_vault_assets",
+        "title": "Search the Master Asset Vault",
+        "description": "Search published frameworks, worksheets, prompt packs, templates and diagrams in the Master Asset Vault by keyword, category, type or collection.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Keyword matched against title and summary."
+            },
+            "category": {
+              "type": "string",
+              "description": "Business category, e.g. Marketing or Finance."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "Framework",
+                "Worksheet",
+                "Prompt",
+                "Template",
+                "Diagram"
+              ],
+              "description": "Asset family to filter on."
+            },
+            "collection_slug": {
+              "type": "string",
+              "description": "Collection slug to filter on."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "description": "Maximum results (default 10)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_vault_asset",
+        "title": "Get a vault asset",
+        "description": "Fetch the full detail of one Master Asset Vault asset by its ID, including the steps, AI prompt, worked example and common mistakes.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "asset_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Asset ID, for example MKT-F-004."
+            }
+          },
+          "required": [
+            "asset_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_collections",
+        "title": "List collections",
+        "description": "List the curated collections and business systems in AI Business Hub, with their slug, title and summary.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_favorites",
+        "title": "List my saved assets",
+        "description": "List the vault assets the signed-in member has saved to their favourites.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "save_asset",
+        "title": "Save an asset to favourites",
+        "description": "Add a Master Asset Vault asset to the signed-in member's saved assets.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "asset_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Asset ID, for example MKT-F-004."
+            }
+          },
+          "required": [
+            "asset_id"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_notes",
+        "title": "List my notes",
+        "description": "List the signed-in member's saved workspace notes, newest first.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "description": "Maximum notes to return (default 20)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "create_note",
+        "title": "Create a note",
+        "description": "Save a new workspace note for the signed-in member.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Short note title."
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Note content."
+            }
+          },
+          "required": [
+            "title",
+            "body"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
