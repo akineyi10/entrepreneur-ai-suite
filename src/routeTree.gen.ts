@@ -16,7 +16,6 @@ import { Route as BusinessSystemsRouteImport } from './routes/business-systems'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as FreeKitRouteImport } from './routes/free-kit'
-import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
@@ -54,6 +53,8 @@ import { Route as AuthenticatedWeeklyReviewRouteImport } from './routes/_authent
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as CheckoutCancelledRouteImport } from './routes/checkout.cancelled'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
+import { Route as LibraryIndexRouteImport } from './routes/library.index'
+import { Route as LibraryAssetIdRouteImport } from './routes/library.$assetId'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as ResourcesSlugRouteImport } from './routes/resources.$slug'
 import { Route as StoreIndexRouteImport } from './routes/store.index'
@@ -136,11 +137,6 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const FreeKitRoute = FreeKitRouteImport.update({
   id: '/free-kit',
   path: '/free-kit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LibraryRoute = LibraryRouteImport.update({
-  id: '/library',
-  path: '/library',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -333,6 +329,16 @@ const CheckoutCancelledRoute = CheckoutCancelledRouteImport.update({
 const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   id: '/checkout/return',
   path: '/checkout/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryIndexRoute = LibraryIndexRouteImport.update({
+  id: '/library/',
+  path: '/library/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryAssetIdRoute = LibraryAssetIdRouteImport.update({
+  id: '/library/$assetId',
+  path: '/library/$assetId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
@@ -624,7 +630,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/free-kit': typeof FreeKitRoute
-  '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/newsletter': typeof NewsletterRoute
@@ -662,8 +667,10 @@ export interface FileRoutesByFullPath {
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/library/$assetId': typeof LibraryAssetIdRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/library/': typeof LibraryIndexRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -719,7 +726,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/free-kit': typeof FreeKitRoute
-  '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/newsletter': typeof NewsletterRoute
@@ -756,8 +762,10 @@ export interface FileRoutesByTo {
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/library/$assetId': typeof LibraryAssetIdRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/library': typeof LibraryIndexRoute
   '/resources': typeof ResourcesIndexRoute
   '/store': typeof StoreIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -814,7 +822,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/free-kit': typeof FreeKitRoute
-  '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/mcp': typeof McpRoute
   '/newsletter': typeof NewsletterRoute
@@ -852,8 +859,10 @@ export interface FileRoutesById {
   '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/checkout/cancelled': typeof CheckoutCancelledRoute
   '/checkout/return': typeof CheckoutReturnRoute
+  '/library/$assetId': typeof LibraryAssetIdRoute
   '/resources/$slug': typeof ResourcesSlugRoute
   '/store/$slug': typeof StoreSlugRoute
+  '/library/': typeof LibraryIndexRoute
   '/resources/': typeof ResourcesIndexRoute
   '/store/': typeof StoreIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
@@ -911,7 +920,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/forgot-password'
     | '/free-kit'
-    | '/library'
     | '/login'
     | '/mcp'
     | '/newsletter'
@@ -949,8 +957,10 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
+    | '/library/$assetId'
     | '/resources/$slug'
     | '/store/$slug'
+    | '/library/'
     | '/resources/'
     | '/store/'
     | '/.lovable/oauth/consent'
@@ -1006,7 +1016,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/forgot-password'
     | '/free-kit'
-    | '/library'
     | '/login'
     | '/mcp'
     | '/newsletter'
@@ -1043,8 +1052,10 @@ export interface FileRouteTypes {
     | '/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
+    | '/library/$assetId'
     | '/resources/$slug'
     | '/store/$slug'
+    | '/library'
     | '/resources'
     | '/store'
     | '/.lovable/oauth/consent'
@@ -1100,7 +1111,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/forgot-password'
     | '/free-kit'
-    | '/library'
     | '/login'
     | '/mcp'
     | '/newsletter'
@@ -1138,8 +1148,10 @@ export interface FileRouteTypes {
     | '/_authenticated/welcome'
     | '/checkout/cancelled'
     | '/checkout/return'
+    | '/library/$assetId'
     | '/resources/$slug'
     | '/store/$slug'
+    | '/library/'
     | '/resources/'
     | '/store/'
     | '/.lovable/oauth/consent'
@@ -1197,7 +1209,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   FreeKitRoute: typeof FreeKitRoute
-  LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
   McpRoute: typeof McpRoute
   NewsletterRoute: typeof NewsletterRoute
@@ -1212,8 +1223,10 @@ export interface RootRouteChildren {
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   CheckoutCancelledRoute: typeof CheckoutCancelledRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
+  LibraryAssetIdRoute: typeof LibraryAssetIdRoute
   ResourcesSlugRoute: typeof ResourcesSlugRoute
   StoreSlugRoute: typeof StoreSlugRoute
+  LibraryIndexRoute: typeof LibraryIndexRoute
   ResourcesIndexRoute: typeof ResourcesIndexRoute
   StoreIndexRoute: typeof StoreIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
@@ -1273,13 +1286,6 @@ declare module '@tanstack/react-router' {
       path: '/free-kit'
       fullPath: '/free-kit'
       preLoaderRoute: typeof FreeKitRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/library': {
-      id: '/library'
-      path: '/library'
-      fullPath: '/library'
-      preLoaderRoute: typeof LibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1539,6 +1545,20 @@ declare module '@tanstack/react-router' {
       path: '/checkout/return'
       fullPath: '/checkout/return'
       preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/': {
+      id: '/library/'
+      path: '/library'
+      fullPath: '/library/'
+      preLoaderRoute: typeof LibraryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/$assetId': {
+      id: '/library/$assetId'
+      path: '/library/$assetId'
+      fullPath: '/library/$assetId'
+      preLoaderRoute: typeof LibraryAssetIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resources/': {
@@ -2056,7 +2076,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   FreeKitRoute: FreeKitRoute,
-  LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
   McpRoute: McpRoute,
   NewsletterRoute: NewsletterRoute,
@@ -2072,8 +2091,10 @@ const rootRouteChildren: RootRouteChildren = {
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   CheckoutCancelledRoute: CheckoutCancelledRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
+  LibraryAssetIdRoute: LibraryAssetIdRoute,
   ResourcesSlugRoute: ResourcesSlugRoute,
   StoreSlugRoute: StoreSlugRoute,
+  LibraryIndexRoute: LibraryIndexRoute,
   ResourcesIndexRoute: ResourcesIndexRoute,
   StoreIndexRoute: StoreIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,

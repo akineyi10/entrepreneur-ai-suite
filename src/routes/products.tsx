@@ -54,7 +54,7 @@ export function ProductsPage() {
           <Link to="/register">Start Free</Link>
         </Button>
         <Button size="lg" variant="outline" asChild className="rounded-xl px-7">
-          <Link to="/vault">Preview the Vault</Link>
+          <Link to="/library">Preview the Vault</Link>
         </Button>
       </PageHeader>
 

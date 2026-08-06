@@ -60,7 +60,7 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/vault" className="rounded-md text-muted-foreground hover:text-primary">
+                <Link to="/library" className="rounded-md text-muted-foreground hover:text-primary">
                   Master Asset Vault
                 </Link>
               </li>

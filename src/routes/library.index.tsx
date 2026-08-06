@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Search } from "lucide-react";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
@@ -10,6 +10,7 @@ import { EmptyState, ErrorState, LoadingCards } from "@/components/state/DataSta
 import { ASSET_TYPES, ASSET_TYPE_LABELS, type AssetType } from "@/data/assets";
 import { assetsQuery } from "@/lib/queries/assets";
 import { useCatalogStats } from "@/lib/queries/catalog";
+import { useAuth } from "@/hooks/use-auth";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +18,10 @@ const title = "Library — AI Business Hub™";
 const description =
   "Browse the AI Business Hub library: frameworks, worksheets, prompts, diagrams, dashboards, templates, and case studies for planning, launching, growing, and automating a business.";
 
-export const Route = createFileRoute("/library")({
+export const Route = createFileRoute("/library/")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    category: typeof search['category'] === "string" ? (search['category'] as string) : undefined,
+  }),
   head: () => ({
     meta: [
       { title },
@@ -63,11 +67,16 @@ function Chip({
 function LibraryPage() {
   const assetsResult = useQuery(assetsQuery);
   const stats = useCatalogStats();
+  const { category: categoryParam } = Route.useSearch();
+  const navigate = useNavigate({ from: "/library/" });
+  const { session } = useAuth();
   const assets = useMemo(() => assetsResult.data ?? [], [assetsResult.data]);
 
   const [q, setQ] = useState("");
   const [type, setType] = useState<AssetType | null>(null);
-  const [category, setCategory] = useState<string | null>(null);
+  const category = categoryParam ?? null;
+  const setCategory = (next: string | null) =>
+    void navigate({ search: { category: next ?? undefined }, replace: true });
 
   const categories = useMemo(
     () => Array.from(new Set(assets.map((a) => a.category))).sort(),
@@ -102,7 +111,9 @@ function LibraryPage() {
         }
       >
         <Button asChild size="lg" className="rounded-xl px-7">
-          <Link to="/vault">Open the Master Asset Vault</Link>
+          <Link to={session ? "/vault" : "/register"}>
+            {session ? "Open the Master Asset Vault" : "Create a free account"}
+          </Link>
         </Button>
       </PageHeader>
 
@@ -227,7 +238,7 @@ function LibraryPage() {
                   {asset.summary}
                 </p>
                 <Link
-                  to="/vault/$assetId"
+                  to="/library/$assetId"
                   params={{ assetId: asset.id }}
                   onClick={() => track("asset_view", { asset_id: asset.id, surface: "library" })}
                   className="mt-5 inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-primary hover:underline"
@@ -243,10 +254,11 @@ function LibraryPage() {
         {results.length > 60 && (
           <p className="mt-6 text-sm text-muted-foreground">
             Showing the first 60 matches —{" "}
-            <Link to="/vault" className="font-medium text-primary hover:underline">
-              open the Master Asset Vault
+            narrow it down with the search box and filters above, or{" "}
+            <Link to="/register" className="font-medium text-primary hover:underline">
+              create a free account
             </Link>{" "}
-            to browse everything with advanced filters.
+            to browse everything in the Master Asset Vault.
           </p>
         )}
 
