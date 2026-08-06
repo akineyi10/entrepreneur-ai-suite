@@ -46,6 +46,37 @@ async function productPaths(): Promise<SitemapEntry[]> {
   }
 }
 
+async function assetPaths(): Promise<SitemapEntry[]> {
+  try {
+    const url = process.env['VITE_SUPABASE_URL'] ?? process.env['SUPABASE_URL'];
+    const key = process.env['VITE_SUPABASE_PUBLISHABLE_KEY'] ?? process.env['SUPABASE_PUBLISHABLE_KEY'];
+    if (!url || !key) return [];
+    const supabase = createClient(url, key, { auth: { persistSession: false } });
+    const entries: SitemapEntry[] = [];
+    const PAGE = 1000;
+    for (let from = 0; ; from += PAGE) {
+      const { data, error } = await supabase
+        .from("assets")
+        .select("id")
+        .eq("status", "Published")
+        .order("id")
+        .range(from, from + PAGE - 1);
+      if (error || !data) break;
+      entries.push(
+        ...data.map((row) => ({
+          path: `/library/${row.id}`,
+          changefreq: "monthly" as const,
+          priority: "0.6",
+        })),
+      );
+      if (data.length < PAGE) break;
+    }
+    return entries;
+  } catch {
+    return [];
+  }
+}
+
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
@@ -62,7 +93,12 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.6",
           })),
         ];
-        const entries = [...STATIC_ENTRIES, ...resourceEntries, ...(await productPaths())];
+        const entries = [
+          ...STATIC_ENTRIES,
+          ...resourceEntries,
+          ...(await productPaths()),
+          ...(await assetPaths()),
+        ];
 
         const urls = entries.map((e) =>
           [
