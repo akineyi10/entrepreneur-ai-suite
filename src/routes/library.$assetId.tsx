@@ -4,7 +4,7 @@ import { PageShell } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { RichContent } from "@/components/vault/RichContent";
 import { difficultyOf, estimatedTime } from "@/data/asset-meta";
-import { ASSET_TYPE_LABELS } from "@/data/assets";
+import { ASSET_TYPE_LABELS, type Asset } from "@/data/assets";
 import { fetchPublicAsset, fetchPublicAssets } from "@/lib/queries/public-assets";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -80,7 +80,7 @@ function Block({ heading, children }: { heading: string; children: React.ReactNo
 }
 
 function PublicAssetPage() {
-  const { asset, related } = Route.useLoaderData();
+  const { asset, related } = Route.useLoaderData() as { asset: Asset; related: Asset[] };
   const { session } = useAuth();
 
   return (
