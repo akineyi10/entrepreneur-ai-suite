@@ -11,6 +11,18 @@ import saveAsset from "./tools/save-asset";
 // only value that survives publish unchanged and Vite inlines it at build time.
 const projectRef = import.meta.env["VITE_SUPABASE_PROJECT_ID"] ?? "project-ref-unset";
 
+type McpTools = Parameters<typeof defineMcp>[0]["tools"];
+
+const tools = [
+  searchVaultAssets,
+  getVaultAsset,
+  listCollections,
+  listFavorites,
+  saveAsset,
+  listNotes,
+  createNote,
+] as unknown as McpTools;
+
 export default defineMcp({
   name: "ai-business-hub-homepage",
   title: "AI Business Hub Homepage",
@@ -21,13 +33,5 @@ export default defineMcp({
     issuer: `https://${projectRef}.supabase.co/auth/v1`,
     acceptedAudiences: "authenticated",
   }),
-  tools: [
-    searchVaultAssets,
-    getVaultAsset,
-    listCollections,
-    listFavorites,
-    saveAsset,
-    listNotes,
-    createNote,
-  ],
+  tools,
 });
