@@ -1,58 +1,38 @@
-# Full-Sweep Asset Population — All Business Categories
+# Give visitors real access to the assets
 
-Goal: every business category in the Hub gets a complete, published set of assets, generated at scale rather than hand-written one by one.
+## What I found
 
-## Category map (16 categories)
+The assets themselves are fine — the database holds 2,293 assets (2,273 published) across 27 categories, and public read access works: an anonymous request to the catalogue returns rows and reports a total of 2,273.
 
-Existing, topped up to full depth:
-Business Strategy, Business Planning, Marketing, Sales, Operations, Finance, Brand, Offers, Automation, Research
+The problem is on the site side, and it is two separate things:
 
-New categories added:
-Hiring & Team, Customer Success, Pricing, Product, Partnerships, Legal & Compliance
+1. **Every asset page is behind the login wall.** `/vault` and `/vault/<asset-id>` live in the authenticated area. A visitor who clicks "Open the Master Asset Vault" from the homepage or the library is redirected to `/login?redirect=/vault`. So from a visitor's point of view there is nothing to browse — and Google can't index a single asset page either.
+2. **The public library silently caps at 1,000 rows.** The catalogue fetch requests every asset with no paging, and the backend API returns at most 1,000 rows per request. That's why the live site says "1,000 published assets across 18 business categories" and "Showing 1000 of 1000" instead of 2,273 across 27 — nine whole categories (Product, Pricing, Hiring & Team, Legal & Compliance, Partnerships, Customer Success, Case Studies, Business Dashboards and others) never load, so their category filters look empty.
 
-(The Collection 001 families — AI Prompt Library, Business Templates, Visual Frameworks, Business Dashboards, Case Studies — stay as they are.)
+The homepage "assets in the vault" counter reads from the same capped fetch, which is why it also shows a round 1,000.
 
-## What gets created
+## What to build
 
-Each category gets 25 modules. Each module gets 5 linked assets:
+**1. Public asset detail pages**
+Add a public route `/library/<asset-id>` (SSR on, no auth gate) that renders the existing asset detail template in preview mode:
+- Always public: title, type, category, tags, summary, description, purpose, why it matters, when to use, version, difficulty, estimated time, related assets.
+- Still gated: the premium body (steps, AI prompt, worked example, common mistakes) and downloads. Instead of the body, show a "Sign in to unlock the full playbook" card with sign-in / pricing CTAs.
+- No database change is needed for this: the premium fields are already blocked at the column level for anonymous readers, and the entitlement-checked function that serves them simply returns nothing when signed out.
+- Full SEO head per asset (title, description, canonical, og/twitter), plus JSON-LD, and include these pages in the sitemap.
 
-```text
-Module N  ->  Framework   (the teaching model)
-          ->  Worksheet   (apply it to your business)
-          ->  Prompt Pack (AI prompts for the same job)
-          ->  Template    (ready-to-use document)
-          ->  Diagram     (one-page visual)
-```
+**2. Fetch the whole catalogue**
+Page the asset fetch in batches of 1,000 until everything is loaded, so the library, the category filters and every count reflect all 2,273 published assets across 27 categories.
 
-25 modules x 5 assets x 16 categories = 2,000 assets, all cross-linked as a module chain and published.
+**3. Wire the public journey**
+- Library cards and search results link to the new public `/library/<id>` page instead of the members-only vault route.
+- Homepage / library "Open the Master Asset Vault" buttons point signed-out visitors at `/library` (browse everything) and signed-in members at `/vault`.
+- Keep `/vault` exactly as it is for members; add a redirect from the public page to the member page when the visitor is already signed in, so members keep the full experience.
 
-Every asset is fully authored: summary, purpose, why it matters, when to use, step-by-step actions, a working AI prompt, a worked example, common mistakes, difficulty, time estimate, tags, and SEO title/description.
-
-## How it will be built
-
-Waves of 4 categories at a time so you can review quality before the rest runs:
-
-1. Wave 1 — Business Strategy, Marketing, Sales, Finance
-2. Wave 2 — Operations, Offers, Brand, Automation
-3. Wave 3 — Business Planning, Research, Pricing, Product
-4. Wave 4 — Hiring & Team, Customer Success, Partnerships, Legal & Compliance
-
-After Wave 1 you see the results in the Vault and can say "keep going" or adjust tone/depth before the remaining 1,500 are generated.
-
-## Collections
-
-Each category becomes its own collection (e.g. "Sales Operating System", "Marketing Engine") with its 125 assets attached in module order, so the Collections page and Vault filters populate automatically.
+**4. Category browsing**
+Add `/library` category filtering by URL (`/library?category=Pricing`) so category links are shareable and indexable, and show the real per-category counts.
 
 ## Technical notes
 
-- Module outlines and asset bodies are generated with the AI gateway from a fixed per-family prompt contract, validated against the existing import schema, then written through the existing bulk import path (upsert on `id`, auto-link to collection).
-- Permanent IDs follow the existing convention with a per-category prefix, e.g. `SAL-F-001`, `SAL-W-001`, `SAL-P-001`, `SAL-T-001`, `SAL-D-001`. Nothing already in the vault is overwritten.
-- `related` is populated across the 5 assets of each module plus adjacent modules, so the Knowledge Graph and related-asset shelves work with no manual wiring.
-- Rows are written with `status = 'Published'`, `visibility = 'public'`, `published_at = now()`, and unique slugs; duplicate-slug validation runs before commit.
-- New collection rows are inserted via migration; asset rows go through the data-insert path in chunks with rollback on failure.
-- No UI redesign — this is content plus one new collection row per category.
-
-## Out of scope
-
-- Downloadable files (PDF/XLSX) — assets ship with the graceful "file coming soon" state already built.
-- The existing 9 Draft / 14 In Review assets stay as they are, per your choice to publish only the new ones.
+- Files touched: `src/lib/queries/assets.ts` (paged fetch), `src/routes/library.tsx` (links, category param), a new `src/routes/library.$assetId.tsx`, `src/components/vault/AssetDetailTemplate.tsx` (locked-state rendering), `src/routes/sitemap[.]xml.ts`, and homepage CTA components.
+- No migration required. Column-level grants and the existing published-only read policy already give anonymous visitors exactly the safe fields.
+- The 1,000-row cap is the API's hard page size, so the fix is range-based paging, not a bigger limit.
