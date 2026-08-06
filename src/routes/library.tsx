@@ -238,7 +238,7 @@ function LibraryPage() {
                   {asset.summary}
                 </p>
                 <Link
-                  to="/vault/$assetId"
+                  to="/library/$assetId"
                   params={{ assetId: asset.id }}
                   onClick={() => track("asset_view", { asset_id: asset.id, surface: "library" })}
                   className="mt-5 inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-primary hover:underline"
@@ -254,10 +254,11 @@ function LibraryPage() {
         {results.length > 60 && (
           <p className="mt-6 text-sm text-muted-foreground">
             Showing the first 60 matches —{" "}
-            <Link to="/vault" className="font-medium text-primary hover:underline">
-              open the Master Asset Vault
+            narrow it down with the search box and filters above, or{" "}
+            <Link to="/register" className="font-medium text-primary hover:underline">
+              create a free account
             </Link>{" "}
-            to browse everything with advanced filters.
+            to browse everything in the Master Asset Vault.
           </p>
         )}
 
