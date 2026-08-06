@@ -243,6 +243,8 @@ function MyLibraryPage() {
               aria-labelledby="updates-heading"
               className="rounded-2xl border border-border bg-background p-6 shadow-soft"
             >
+              className="rounded-2xl border border-border bg-background p-6 shadow-soft"
+            >
               <h2 id="updates-heading" className="font-display text-base font-semibold text-ink">
                 Updates available
               </h2>
