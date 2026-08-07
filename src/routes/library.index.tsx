@@ -19,7 +19,7 @@ const description =
   "Browse the AI Business Hub library: frameworks, worksheets, prompts, diagrams, dashboards, templates, and case studies for planning, launching, growing, and automating a business.";
 
 export const Route = createFileRoute("/library/")({
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): { category?: string | undefined } => ({
     category: typeof search['category'] === "string" ? (search['category'] as string) : undefined,
   }),
   head: () => ({
