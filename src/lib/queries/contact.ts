@@ -1,7 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
-import { track } from "@/lib/analytics";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(1, "Please add your name").max(100, "Keep your name under 100 characters"),
@@ -26,7 +25,6 @@ export async function sendContactMessage(input: ContactInput): Promise<void> {
     user_id: session.session?.user.id ?? null,
   });
   if (error) throw error;
-  track("contact_message_sent", { source: "contact-page" });
 }
 
 export function useContactMessage() {
