@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { contactSchema, useContactMessage } from "@/lib/queries/contact";
 
 const title = "Contact — AI Business Hub™";
 const description =
@@ -28,6 +29,38 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const send = useContactMessage();
+
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const parsed = contactSchema.safeParse({
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      message: String(data.get("message") ?? ""),
+    });
+    if (!parsed.success) {
+      const next: Record<string, string> = {};
+      for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message;
+      setErrors(next);
+      return;
+    }
+    setErrors({});
+    try {
+      await send.mutateAsync(parsed.data);
+      form.reset();
+      setSent(true);
+      toast.success("Message sent", {
+        description: "Thanks — we'll reply to your email shortly.",
+      });
+    } catch {
+      toast.error("We couldn't send that", {
+        description: "Please try again or email info@aibusinesshubcom.com.",
+      });
+    }
+  };
 
   return (
     <PageShell>
@@ -41,35 +74,70 @@ function ContactPage() {
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
           <form
             className="rounded-2xl border border-border bg-card p-7 shadow-soft"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSent(true);
-              toast.success("Demo only", {
-                description: "Message capture is not connected yet. Email us directly meanwhile.",
-              });
-            }}
+            noValidate
+            onSubmit={(e) => void onSubmit(e)}
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="grid gap-2">
                 <Label htmlFor="contact-name">Name</Label>
-                <Input id="contact-name" name="name" required autoComplete="name" />
+                <Input
+                  id="contact-name"
+                  name="name"
+                  required
+                  maxLength={100}
+                  autoComplete="name"
+                  aria-invalid={Boolean(errors["name"])}
+                  aria-describedby={errors["name"] ? "contact-name-error" : undefined}
+                />
+                {errors["name"] ? (
+                  <p id="contact-name-error" role="alert" className="text-sm text-destructive">
+                    {errors["name"]}
+                  </p>
+                ) : null}
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="contact-email">Email</Label>
-                <Input id="contact-email" name="email" type="email" required autoComplete="email" />
+                <Input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={255}
+                  autoComplete="email"
+                  aria-invalid={Boolean(errors["email"])}
+                  aria-describedby={errors["email"] ? "contact-email-error" : undefined}
+                />
+                {errors["email"] ? (
+                  <p id="contact-email-error" role="alert" className="text-sm text-destructive">
+                    {errors["email"]}
+                  </p>
+                ) : null}
               </div>
             </div>
             <div className="mt-5 grid gap-2">
               <Label htmlFor="contact-message">Message</Label>
-              <Textarea id="contact-message" name="message" rows={6} required />
+              <Textarea
+                id="contact-message"
+                name="message"
+                rows={6}
+                required
+                maxLength={2000}
+                aria-invalid={Boolean(errors["message"])}
+                aria-describedby={errors["message"] ? "contact-message-error" : undefined}
+              />
+              {errors["message"] ? (
+                <p id="contact-message-error" role="alert" className="text-sm text-destructive">
+                  {errors["message"]}
+                </p>
+              ) : null}
             </div>
-            <Button type="submit" className="mt-6 rounded-xl px-6">
-              Send message
+            <Button type="submit" className="mt-6 rounded-xl px-6" disabled={send.isPending}>
+              {send.isPending ? "Sending…" : "Send message"}
             </Button>
             <p aria-live="polite" className="mt-3 text-sm text-muted-foreground">
               {sent
-                ? "Demo confirmation — nothing was sent. Please email info@aibusinesshubcom.com."
-                : "This form is a demo and does not deliver messages yet."}
+                ? "Thanks — your message is with our team. We usually reply within one business day."
+                : "We usually reply within one business day."}
             </p>
           </form>
 
@@ -87,8 +155,8 @@ function ContactPage() {
             <div id="privacy" className="scroll-mt-28 rounded-2xl border border-border bg-card p-7 shadow-soft">
               <h2 className="text-lg font-semibold text-ink">Privacy</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                This preview stores nothing on a server. Favorites are kept in your own browser and
-                no personal data leaves this device.
+                Messages sent through this form are stored securely and used only to respond to your
+                enquiry. We never sell or share your details.
               </p>
             </div>
             <div id="terms" className="scroll-mt-28 rounded-2xl border border-border bg-card p-7 shadow-soft">
