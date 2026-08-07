@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { track } from "@/lib/analytics";
 import { AuthLayout } from "@/components/site/AuthCard";
+import { AuthMethods } from "@/components/site/AuthMethods";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
@@ -60,14 +61,17 @@ function LoginPage() {
         void navigate({ to: safePath(search.redirect) });
       }}
       aside={
-        <p className="mt-5 text-sm">
-          <Link
-            to="/forgot-password"
-            className="rounded-md font-medium text-primary hover:underline"
-          >
-            Forgot your password?
-          </Link>
-        </p>
+        <>
+          <p className="mt-5 text-sm">
+            <Link
+              to="/forgot-password"
+              className="rounded-md font-medium text-primary hover:underline"
+            >
+              Forgot your password?
+            </Link>
+          </p>
+          <AuthMethods redirectPath={safePath(search.redirect)} />
+        </>
       }
       footer={
         <>

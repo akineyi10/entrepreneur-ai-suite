@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { track } from "@/lib/analytics";
 import { AuthLayout } from "@/components/site/AuthCard";
+import { AuthMethods } from "@/components/site/AuthMethods";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
@@ -64,6 +65,7 @@ function RegisterPage() {
           description: "Confirm your email address to finish creating your workspace.",
         });
       }}
+      aside={<AuthMethods redirectPath="/welcome" />}
       footer={
         <>
           Already have an account?{" "}
