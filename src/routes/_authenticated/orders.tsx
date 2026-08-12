@@ -72,6 +72,7 @@ export function OrdersPage() {
                     <th scope="col" className="px-5 py-3 font-medium">Product</th>
                     <th scope="col" className="px-5 py-3 font-medium">Date</th>
                     <th scope="col" className="px-5 py-3 font-medium">Amount</th>
+                    <th scope="col" className="px-5 py-3 font-medium">Promotion</th>
                     <th scope="col" className="px-5 py-3 font-medium">Status</th>
                     <th scope="col" className="px-5 py-3 font-medium">License</th>
                     <th scope="col" className="px-5 py-3 font-medium">Invoice</th>
@@ -88,6 +89,20 @@ export function OrdersPage() {
                         {o.created_at.slice(0, 10)}
                       </td>
                       <td className="px-5 py-3 text-muted-foreground">{o.amount_label}</td>
+                      <td className="px-5 py-3 text-muted-foreground">
+                        {o.promotion_code ? (
+                          <span className="text-success">
+                            {o.promotion_code}
+                            {o.discount_cents
+                              ? ` (−$${(o.discount_cents / 100).toFixed(2)}${
+                                  o.discount_percent ? `, ${o.discount_percent}%` : ""
+                                })`
+                              : ""}
+                          </span>
+                        ) : (
+                          "—"
+                        )}
+                      </td>
                       <td className="px-5 py-3">
                         <span
                           className={cn(

@@ -2,10 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import {
-  checkPromotionCode,
   grantFreeCartItems,
+  lookupStripePromotionCode,
   resolveOrCreateCustomer,
-  stripeCouponFor,
 } from "@/lib/commerce/stripe-helpers.server";
 
 type CheckoutSessionResult =
@@ -14,8 +13,66 @@ type CheckoutSessionResult =
   | { freeOnly: true; granted: number; message: string };
 type PortalResult = { url: string } | { error: string };
 type CouponResult =
-  | { valid: true; code: string; description: string; discountType: string; discountValue: number }
+  | {
+      valid: true;
+      code: string;
+      description: string;
+      percentOff: number | null;
+      amountOffCents: number | null;
+    }
   | { valid: false; reason: string };
+
+export interface AdminPromotionCode {
+  id: string;
+  code: string;
+  active: boolean;
+  expired: boolean;
+  timesRedeemed: number;
+  maxRedemptions: number | null;
+  discountLabel: string;
+  expiresAt: string | null;
+  restrictedToProduct: boolean;
+}
+type AdminPromotionResult = { codes: AdminPromotionCode[] } | { error: string };
+
+/** Admin-only: list promotion codes straight from Stripe. */
+export const listStripePromotionCodes = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { environment: StripeEnv }) => data)
+  .handler(async ({ data, context }): Promise<AdminPromotionResult> => {
+    const { data: isAdmin } = await context.supabase.rpc("has_role", {
+      _user_id: context.userId,
+      _role: "admin",
+    });
+    if (!isAdmin) return { error: "Forbidden" };
+
+    try {
+      const stripe = createStripeClient(data.environment);
+      const list = await stripe.promotionCodes.list({ limit: 100, expand: ["data.coupon"] });
+      const codes = list.data.map((promo) => {
+        const coupon = (promo as unknown as { coupon?: { percent_off?: number | null; amount_off?: number | null; currency?: string | null } }).coupon;
+        const expired = Boolean(promo.expires_at && promo.expires_at * 1000 < Date.now());
+        return {
+          id: promo.id,
+          code: promo.code,
+          active: promo.active && !expired,
+          expired,
+          timesRedeemed: promo.times_redeemed ?? 0,
+          maxRedemptions: promo.max_redemptions ?? null,
+          discountLabel: coupon?.percent_off
+            ? `${coupon.percent_off}%`
+            : coupon?.amount_off
+              ? `${(coupon.amount_off / 100).toFixed(2)} ${(coupon.currency ?? "usd").toUpperCase()}`
+              : "—",
+          expiresAt: promo.expires_at ? new Date(promo.expires_at * 1000).toISOString() : null,
+          restrictedToProduct: Boolean(promo.restrictions?.first_time_transaction),
+        };
+      });
+      return { codes };
+    } catch (error) {
+      return { error: getStripeErrorMessage(error) };
+    }
+  });
 
 /** Single-product checkout (Buy Now). */
 export const createCheckoutSession = createServerFn({ method: "POST" })
@@ -49,23 +106,6 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         typeof stripePrice.product === "string" ? stripePrice.product : stripePrice.product.id;
       const product = await stripe.products.retrieve(productId);
 
-      let discounts: { coupon: string }[] | undefined;
-      let promotionId: string | undefined;
-      if (data.couponCode) {
-        const check = await checkPromotionCode(data.couponCode);
-        if (check.valid && check.promotion) {
-          if (!check.promotion.product_slug || check.promotion.product_slug === data.productSlug) {
-            const coupon = await stripeCouponFor(
-              stripe,
-              check.promotion,
-              stripePrice.currency ?? "usd",
-            );
-            discounts = [{ coupon }];
-            promotionId = check.promotion.id;
-          }
-        }
-      }
-
       const session = await stripe.checkout.sessions.create({
         line_items: [{ price: stripePrice.id, quantity: 1 }],
         mode: "payment",
@@ -74,14 +114,14 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         customer: customerId,
         payment_intent_data: { description: product.name },
         managed_payments: { enabled: true },
-        ...(discounts && { discounts }),
+        // Stripe-native promotion code field — Stripe validates and applies it.
+        allow_promotion_codes: true,
         metadata: {
           userId,
           productSlug: data.productSlug,
           productSlugs: data.productSlug,
           priceId: data.priceId,
           managed_payments: "true",
-          ...(promotionId && { promotionId }),
         },
       } as never);
 
@@ -162,17 +202,6 @@ export const createCartCheckoutSession = createServerFn({ method: "POST" })
 
       const customerId = await resolveOrCreateCustomer(stripe, { email: customerEmail, userId });
 
-      let discounts: { coupon: string }[] | undefined;
-      let promotionId: string | undefined;
-      if (data.couponCode) {
-        const check = await checkPromotionCode(data.couponCode);
-        if (check.valid && check.promotion && !check.promotion.product_slug) {
-          const coupon = await stripeCouponFor(stripe, check.promotion, "usd");
-          discounts = [{ coupon }];
-          promotionId = check.promotion.id;
-        }
-      }
-
       const session = await stripe.checkout.sessions.create({
         line_items: lineItems,
         mode: "payment",
@@ -181,13 +210,12 @@ export const createCartCheckoutSession = createServerFn({ method: "POST" })
         customer: customerId,
         payment_intent_data: { description: `AI Business Hub order (${paidSlugs.length} items)` },
         managed_payments: { enabled: true },
-        ...(discounts && { discounts }),
+        allow_promotion_codes: true,
         metadata: {
           userId,
           productSlugs: paidSlugs.join(","),
           cartCheckout: "true",
           managed_payments: "true",
-          ...(promotionId && { promotionId }),
         },
       } as never);
 
@@ -234,6 +262,7 @@ export const createSubscriptionCheckoutSession = createServerFn({ method: "POST"
         return_url: data.returnUrl,
         customer: customerId,
         managed_payments: { enabled: true },
+        allow_promotion_codes: true,
         metadata: { userId, planTier: plan.tier, managed_payments: "true" },
         subscription_data: { metadata: { userId, planTier: plan.tier } },
       } as never);
@@ -272,23 +301,26 @@ export const createPortalSession = createServerFn({ method: "POST" })
     }
   });
 
-/** Validate a coupon code before checkout. */
+/** Pre-validate a promotion code with Stripe (Stripe is the source of truth). */
 export const validateCoupon = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { code: string }) => {
+  .inputValidator((data: { code: string; environment: StripeEnv }) => {
     if (!data.code || data.code.length > 40) throw new Error("Invalid code");
     return data;
   })
   .handler(async ({ data }): Promise<CouponResult> => {
-    const check = await checkPromotionCode(data.code);
-    if (!check.valid || !check.promotion) {
-      return { valid: false, reason: check.reason ?? "That code is not valid." };
+    try {
+      const stripe = createStripeClient(data.environment);
+      const check = await lookupStripePromotionCode(stripe, data.code);
+      if (!check.valid) return { valid: false, reason: check.reason };
+      return {
+        valid: true,
+        code: check.promotion.code,
+        description: check.promotion.label,
+        percentOff: check.promotion.percentOff,
+        amountOffCents: check.promotion.amountOffCents,
+      };
+    } catch {
+      return { valid: false, reason: "We couldn't check that code just now. Please try again." };
     }
-    return {
-      valid: true,
-      code: check.promotion.code,
-      description: check.promotion.description,
-      discountType: check.promotion.discount_type,
-      discountValue: check.promotion.discount_value,
-    };
   });

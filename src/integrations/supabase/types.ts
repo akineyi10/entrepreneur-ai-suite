@@ -721,6 +721,8 @@ export type Database = {
           checkout_session_id: string | null
           created_at: string
           currency: string
+          discount_cents: number
+          discount_percent: number | null
           environment: string
           id: string
           invoice_url: string | null
@@ -728,8 +730,10 @@ export type Database = {
           order_ref: string
           payment_intent_id: string | null
           product_slug: string
+          promotion_code: string | null
           provider: string
           status: string
+          subtotal_cents: number | null
           updated_at: string
           user_id: string
         }
@@ -739,6 +743,8 @@ export type Database = {
           checkout_session_id?: string | null
           created_at?: string
           currency?: string
+          discount_cents?: number
+          discount_percent?: number | null
           environment?: string
           id?: string
           invoice_url?: string | null
@@ -746,8 +752,10 @@ export type Database = {
           order_ref: string
           payment_intent_id?: string | null
           product_slug: string
+          promotion_code?: string | null
           provider?: string
           status?: string
+          subtotal_cents?: number | null
           updated_at?: string
           user_id: string
         }
@@ -757,6 +765,8 @@ export type Database = {
           checkout_session_id?: string | null
           created_at?: string
           currency?: string
+          discount_cents?: number
+          discount_percent?: number | null
           environment?: string
           id?: string
           invoice_url?: string | null
@@ -764,8 +774,10 @@ export type Database = {
           order_ref?: string
           payment_intent_id?: string | null
           product_slug?: string
+          promotion_code?: string | null
           provider?: string
           status?: string
+          subtotal_cents?: number | null
           updated_at?: string
           user_id?: string
         }

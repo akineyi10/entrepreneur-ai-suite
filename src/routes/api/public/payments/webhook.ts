@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
-import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { type StripeEnv, createStripeClient, verifyWebhook } from "@/lib/stripe.server";
 import { emitCommerceEvent } from "@/lib/commerce/notifications.server";
 
 let _supabase: ReturnType<typeof createClient> | null = null;
@@ -49,6 +49,32 @@ async function expandBundles(db: ReturnType<typeof getSupabase>, slugs: string[]
   return (allRows ?? []) as any[];
 }
 
+/** Resolves the promotion code + discount Stripe actually applied to a session. */
+async function promotionFor(session: any, env: StripeEnv) {
+  const discountCents = session.total_details?.amount_discount ?? 0;
+  const subtotalCents = session.amount_subtotal ?? session.amount_total ?? 0;
+  let promotionCode: string | null = null;
+  try {
+    const stripe = createStripeClient(env);
+    const full = await stripe.checkout.sessions.retrieve(session.id, {
+      expand: ["total_details.breakdown.discounts.discount.promotion_code"],
+    });
+    const entry = (full as any).total_details?.breakdown?.discounts?.[0]?.discount;
+    const promo = entry?.promotion_code;
+    promotionCode =
+      (typeof promo === "object" && promo?.code) ||
+      (typeof promo === "string" ? promo : null) ||
+      null;
+  } catch (e) {
+    console.error("Could not resolve promotion code for session", session.id, e);
+  }
+  const discountPercent =
+    subtotalCents > 0 && discountCents > 0
+      ? Math.round((discountCents / subtotalCents) * 10000) / 100
+      : null;
+  return { promotionCode, discountCents, subtotalCents, discountPercent };
+}
+
 async function fulfill(session: any, env: StripeEnv) {
   const userId = session.metadata?.userId as string | undefined;
   const slugs = slugsFrom(session);
@@ -73,6 +99,7 @@ async function fulfill(session: any, env: StripeEnv) {
   const amountLabel =
     amountTotal > 0 ? `${currency.toUpperCase()} ${(amountTotal / 100).toFixed(2)}` : "Free";
   const orderRef = String(session.id).slice(-12).toUpperCase();
+  const promotion = await promotionFor(session, env);
 
   for (const product of products) {
     await (db.from("entitlements") as any).upsert(
@@ -103,6 +130,10 @@ async function fulfill(session: any, env: StripeEnv) {
         amount_cents: amountTotal,
         currency,
         environment: env,
+        promotion_code: promotion.promotionCode,
+        discount_cents: promotion.discountCents,
+        discount_percent: promotion.discountPercent,
+        subtotal_cents: promotion.subtotalCents,
       })
       .select("id")
       .maybeSingle();

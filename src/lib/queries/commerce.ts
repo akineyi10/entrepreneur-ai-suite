@@ -55,6 +55,11 @@ export interface Order {
   license_key: string;
   invoice_url: string | null;
   created_at: string;
+  promotion_code: string | null;
+  discount_cents: number | null;
+  discount_percent: number | null;
+  subtotal_cents: number | null;
+  payment_intent_id: string | null;
 }
 
 export interface DownloadRecord {
@@ -215,7 +220,7 @@ export function useOrders() {
       const { data, error } = await supabase
         .from("orders")
         .select(
-          "id,product_slug,order_ref,amount_label,status,provider,license_key,invoice_url,created_at",
+          "id,product_slug,order_ref,amount_label,status,provider,license_key,invoice_url,created_at,promotion_code,discount_cents,discount_percent,subtotal_cents,payment_intent_id",
         )
         .order("created_at", { ascending: false });
       if (error) throw error;
