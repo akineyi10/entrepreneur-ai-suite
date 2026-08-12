@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, CheckCircle2, Gift, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, Gift, Loader2, Mail, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,8 @@ import { productsQuery, useEntitlements } from "@/lib/queries/commerce";
 import { useLeadCapture } from "@/lib/queries/newsletter";
 import { track } from "@/lib/analytics";
 import { emailSequences, type LeadMagnet } from "@/data/marketing";
+import { saveTextFile } from "@/lib/content/save-file";
+import { buildProductFile } from "@/utils/downloads.functions";
 
 /**
  * Shared lead-magnet funnel: landing content, email capture, and automatic
@@ -24,6 +26,24 @@ export function LeadMagnetPage({ magnet }: { magnet: LeadMagnet }) {
   const subscribe = useLeadCapture();
   const [email, setEmail] = useState("");
   const [claimed, setClaimed] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+
+  async function downloadNow() {
+    setDownloading(true);
+    try {
+      const result = await buildProductFile({ data: { productSlug: magnet.productSlug } });
+      if (!result.ok) {
+        toast.error("Download unavailable", { description: result.reason });
+        return;
+      }
+      saveTextFile(result.filename, result.content);
+      track("asset_download", { product: magnet.productSlug, source: "lead-magnet-file" });
+    } catch (err) {
+      toast.error("Download failed", { description: (err as Error).message });
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   const product = (products.data ?? []).find((p) => p.slug === magnet.productSlug);
   const owned = slugs.includes(magnet.productSlug);
@@ -124,6 +144,18 @@ export function LeadMagnetPage({ magnet }: { magnet: LeadMagnet }) {
                   {magnet.title} is ready in My Library, along with every asset it includes.
                 </p>
                 <div className="mt-6 flex flex-col gap-2">
+                  <Button
+                    className="rounded-xl"
+                    disabled={downloading}
+                    onClick={() => void downloadNow()}
+                  >
+                    {downloading ? (
+                      <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                    ) : (
+                      <Download className="size-4" aria-hidden="true" />
+                    )}
+                    {downloading ? "Preparing your file…" : "Download it now (Markdown)"}
+                  </Button>
                   <Button asChild className="rounded-xl">
                     <Link to="/my-library">
                       Open My Library

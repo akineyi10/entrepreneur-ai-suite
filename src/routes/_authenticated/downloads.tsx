@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Check, Download } from "lucide-react";
+import { Check, Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { track } from "@/lib/analytics";
 import { AppShell } from "@/components/app/AppShell";
@@ -9,6 +10,8 @@ import { StatusBadge } from "@/components/vault/StatusBadge";
 import { Button } from "@/components/ui/button";
 import { assetsQuery } from "@/lib/queries/assets";
 import { productsQuery, useDownloads, useEntitlements } from "@/lib/queries/commerce";
+import { saveTextFile } from "@/lib/content/save-file";
+import { buildAssetFile, buildProductFile } from "@/utils/downloads.functions";
 
 export const Route = createFileRoute("/_authenticated/downloads")({
   validateSearch: (search: Record<string, unknown>): { product: string | undefined } => ({
@@ -29,6 +32,46 @@ function DownloadCenter() {
   const assets = useQuery(assetsQuery);
   const { entitlements, isLoading, error } = useEntitlements();
   const { downloads, record } = useDownloads();
+  const [pending, setPending] = useState<string | null>(null);
+
+  async function downloadProduct(slug: string, title: string) {
+    setPending(slug);
+    try {
+      const result = await buildProductFile({ data: { productSlug: slug } });
+      if (!result.ok) {
+        toast.error("Download unavailable", { description: result.reason });
+        return;
+      }
+      saveTextFile(result.filename, result.content);
+      track("asset_download", { product: slug, count: result.assetCount });
+      toast.success(`${title} downloaded`, {
+        description: `${result.assetCount} assets in one Markdown workbook.`,
+      });
+      void products.refetch();
+    } catch (e) {
+      toast.error("Download failed", { description: (e as Error).message });
+    } finally {
+      setPending(null);
+    }
+  }
+
+  async function downloadAsset(assetId: string, productSlug: string, version: string) {
+    setPending(assetId);
+    try {
+      const result = await buildAssetFile({ data: { assetId } });
+      if (!result.ok) {
+        toast.error("Download unavailable", { description: result.reason });
+        return;
+      }
+      saveTextFile(result.filename, result.content);
+      record.mutate({ assetId, productSlug, version });
+      track("asset_download", { asset_id: assetId, product: productSlug });
+    } catch (e) {
+      toast.error("Download failed", { description: (e as Error).message });
+    } finally {
+      setPending(null);
+    }
+  }
 
   if (isLoading || products.isLoading || assets.isLoading)
     return <LoadingBlock label="Loading your downloads" />;
@@ -102,21 +145,14 @@ function DownloadCenter() {
                     size="sm"
                     variant="outline"
                     className="rounded-xl"
-                    onClick={() => {
-                      items.forEach((a) =>
-                        record.mutate({
-                          assetId: a.id,
-                          productSlug: product.slug,
-                          version: product.version,
-                        }),
-                      );
-                      track("asset_download", { product: product.slug, count: items.length });
-                      toast.success(`${product.title} queued`, {
-                        description: "Demo delivery — files are served once storage is connected.",
-                      });
-                    }}
+                    disabled={pending === product.slug}
+                    onClick={() => void downloadProduct(product.slug, product.title)}
                   >
-                    <Download className="size-4" aria-hidden="true" />
+                    {pending === product.slug ? (
+                      <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                    ) : (
+                      <Download className="size-4" aria-hidden="true" />
+                    )}
                     Download all
                   </Button>
                 </div>
@@ -165,28 +201,14 @@ function DownloadCenter() {
                             <Button
                               size="sm"
                               className="rounded-xl"
-                              onClick={() =>
-                                record.mutate(
-                                  {
-                                    assetId: a.id,
-                                    productSlug: product.slug,
-                                    version: a.version,
-                                  },
-                                  {
-                                    onSuccess: () =>
-                                      toast.success(`${a.id} queued`, {
-                                        description:
-                                          "Demo delivery — files are served once storage is connected.",
-                                      }),
-                                    onError: (e) =>
-                                      toast.error("Download failed", {
-                                        description: (e as Error).message,
-                                      }),
-                                  },
-                                )
-                              }
+                              disabled={pending === a.id}
+                              onClick={() => void downloadAsset(a.id, product.slug, a.version)}
                             >
-                              <Download className="size-4" aria-hidden="true" />
+                              {pending === a.id ? (
+                                <Loader2 className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+                              ) : (
+                                <Download className="size-4" aria-hidden="true" />
+                              )}
                               Download
                             </Button>
                           </div>
