@@ -105,3 +105,57 @@ export async function stripeCouponFor(
   });
   return coupon.id;
 }
+
+/**
+ * Grants entitlements for the Free products sitting in a cart. Free items never
+ * reach Stripe, so checkout used to silently drop them.
+ */
+export async function grantFreeCartItems(userId: string, slugs: string[]): Promise<number> {
+  if (slugs.length === 0) return 0;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+  const { data: products } = await supabaseAdmin
+    .from("products")
+    .select("slug,title,version,access_type")
+    .in("slug", slugs)
+    .eq("access_type", "Free");
+  if (!products || products.length === 0) return 0;
+
+  const { data: owned } = await supabaseAdmin
+    .from("entitlements")
+    .select("product_slug")
+    .eq("user_id", userId)
+    .in("product_slug", products.map((p) => p.slug));
+  const ownedSlugs = new Set((owned ?? []).map((e) => e.product_slug));
+
+  let granted = 0;
+  for (const product of products) {
+    if (ownedSlugs.has(product.slug)) continue;
+    const { error } = await supabaseAdmin.from("entitlements").upsert(
+      {
+        user_id: userId,
+        product_slug: product.slug,
+        source: "free",
+        status: "active",
+        acquired_version: product.version,
+      },
+      { onConflict: "user_id,product_slug" },
+    );
+    if (error) continue;
+
+    const stamp = Date.now().toString(36).toUpperCase();
+    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    const body = Math.random().toString(36).slice(2, 10).toUpperCase();
+    await supabaseAdmin.from("orders").insert({
+      user_id: userId,
+      product_slug: product.slug,
+      order_ref: `AIH-${stamp}-${rand}`,
+      amount_label: "Free",
+      status: "complimentary",
+      provider: "free",
+      license_key: `${product.slug.slice(0, 3).toUpperCase()}-${body.slice(0, 4)}-${body.slice(4, 8)}`,
+    });
+    granted += 1;
+  }
+  return granted;
+}
