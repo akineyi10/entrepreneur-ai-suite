@@ -1,6 +1,6 @@
 import { useLocalStore } from "@/lib/local-store";
 
-export type AiProviderId = "demo" | "openai" | "anthropic" | "gemini" | "custom";
+export type AiProviderId = "demo" | "lovable";
 
 export interface AiSettings {
   provider: AiProviderId;
@@ -12,16 +12,23 @@ export interface AiSettings {
 }
 
 export const PROVIDER_OPTIONS: { id: AiProviderId; label: string; models: string[] }[] = [
+  {
+    id: "lovable",
+    label: "AI Business Hub Copilot (live)",
+    models: [
+      "google/gemini-2.5-flash",
+      "google/gemini-2.5-pro",
+      "google/gemini-2.5-flash-lite",
+      "openai/gpt-5-mini",
+      "openai/gpt-5",
+    ],
+  },
   { id: "demo", label: "Demo engine (no LLM)", models: ["deterministic-v1"] },
-  { id: "openai", label: "OpenAI-compatible", models: ["gpt-5-mini", "gpt-5"] },
-  { id: "anthropic", label: "Anthropic", models: ["claude-sonnet", "claude-haiku"] },
-  { id: "gemini", label: "Google Gemini", models: ["gemini-flash", "gemini-pro"] },
-  { id: "custom", label: "Custom endpoint", models: ["custom-model"] },
 ];
 
 export const defaultAiSettings: AiSettings = {
-  provider: "demo",
-  model: "deterministic-v1",
+  provider: "lovable",
+  model: "google/gemini-2.5-flash",
   temperature: 0.4,
   tone: "Coaching",
   useBusinessContext: true,
@@ -29,13 +36,14 @@ export const defaultAiSettings: AiSettings = {
 };
 
 export function useAiSettings() {
-  return useLocalStore<AiSettings>("aibh.ai-settings", defaultAiSettings);
+  // v2 key: earlier builds stored the demo-only provider list.
+  return useLocalStore<AiSettings>("aibh.ai-settings.v2", defaultAiSettings);
 }
 
 /**
- * No LLM credentials exist in this build, so every provider currently falls
- * back to the deterministic demo engine.
+ * Live reasoning runs server-side through the Lovable AI gateway, which is
+ * always available to this app — no member-supplied key required.
  */
 export function isLiveProviderConfigured(): boolean {
-  return false;
+  return true;
 }
