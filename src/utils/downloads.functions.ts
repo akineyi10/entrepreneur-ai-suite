@@ -71,3 +71,72 @@ export const authorizeDownload = createServerFn({ method: "POST" })
       expiresAt,
     };
   });
+
+type AssetFileResult =
+  | { ok: true; filename: string; content: string }
+  | { ok: false; reason: string };
+
+/**
+ * Builds a real, downloadable Markdown file from the asset's authored content.
+ * Requires a signed-in member; premium body fields are read server-side.
+ */
+export const buildAssetFile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { assetId: string }) => {
+    if (!/^[A-Za-z0-9-]+$/.test(data.assetId)) throw new Error("Invalid assetId");
+    return data;
+  })
+  .handler(async ({ data, context }): Promise<AssetFileResult> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+    const { data: asset } = await supabaseAdmin
+      .from("assets")
+      .select(
+        "id,slug,title,subtitle,type,category,version,status,summary,description,purpose,why_it_matters,when_to_use,steps,ai_prompt,example,mistakes",
+      )
+      .eq("id", data.assetId)
+      .maybeSingle();
+    if (!asset || asset.status !== "Published") {
+      return { ok: false, reason: "That asset is not available for download." };
+    }
+
+    const section = (heading: string, body: string | null | undefined) =>
+      body && body.trim() ? `## ${heading}\n\n${body.trim()}\n` : "";
+    const list = (heading: string, items: string[] | null | undefined, ordered = false) =>
+      items && items.length
+        ? `## ${heading}\n\n${items
+            .map((item, i) => (ordered ? `${i + 1}. ${item}` : `- ${item}`))
+            .join("\n")}\n`
+        : "";
+
+    const content = [
+      `# ${asset.title}`,
+      asset.subtitle ? `_${asset.subtitle}_` : "",
+      `**Type:** ${asset.type} · **Category:** ${asset.category} · **Version:** ${asset.version}`,
+      "",
+      section("Summary", asset.summary),
+      section("Overview", asset.description),
+      section("Purpose", asset.purpose),
+      section("Why it matters", asset.why_it_matters),
+      section("When to use it", asset.when_to_use),
+      list("Steps", asset.steps, true),
+      section("AI prompt", asset.ai_prompt ? `\`\`\`\n${asset.ai_prompt}\n\`\`\`` : ""),
+      section("Worked example", asset.example),
+      list("Common mistakes", asset.mistakes),
+      `---\n\nAI Business Hub™ · ${asset.id} · v${asset.version}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    await supabaseAdmin.from("downloads").upsert(
+      {
+        user_id: context.userId,
+        asset_id: asset.id,
+        version: asset.version,
+        downloaded_at: new Date().toISOString(),
+      },
+      { onConflict: "user_id,asset_id" },
+    );
+
+    return { ok: true, filename: `${asset.slug || asset.id}.md`, content };
+  });
