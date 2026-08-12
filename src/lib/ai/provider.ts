@@ -3,6 +3,7 @@ import { recommend, activeSystem } from "./recommendations";
 import type { AiCompletionRequest, AiCompletionResult, AiProvider } from "./types";
 import type { AiSettings } from "./settings";
 import { isLiveProviderConfigured } from "./settings";
+import { aiComplete } from "@/utils/ai.functions";
 
 export const COPILOT_SYSTEM_PROMPT = [
   "You are AI Business Hub Copilot™, a practical business operator.",
@@ -79,11 +80,60 @@ export const demoAiProvider: AiProvider = {
   },
 };
 
+/** Compact, grounded snapshot of the member's hub for the live model. */
+function contextBlock(request: AiCompletionRequest): string {
+  const ctx = request.context;
+  const system = activeSystem({
+    assets: ctx.assets,
+    systems: ctx.systems,
+    goals: ctx.goals,
+    favorites: ctx.favorites,
+    progress: [],
+  });
+  const question = [...request.messages].reverse().find((m) => m.role === "user")?.content ?? "";
+  const hits = searchEverything(question, {
+    assets: ctx.assets,
+    systems: ctx.systems,
+    products: ctx.products,
+  }).slice(0, 6);
+
+  return [
+    system ? `Active business system: ${system.title} — outcome: ${system.outcome}.` : "No business system selected yet.",
+    ctx.goals.length ? `Member goals: ${ctx.goals.join(", ")}.` : "No goals selected yet.",
+    hits.length
+      ? `Relevant hub assets:\n${hits.map((h) => `- ${h.title} (${h.badge})`).join("\n")}`
+      : "No closely matching hub assets found.",
+    "Recommend only assets, systems or products listed above; never invent titles.",
+  ].join("\n\n");
+}
+
+/** Live reasoning through the Lovable AI gateway (server-side, key never ships). */
+export const lovableAiProvider: AiProvider = {
+  id: "lovable",
+  label: "AI Business Hub Copilot (live)",
+  configured: true,
+  async complete(request: AiCompletionRequest): Promise<AiCompletionResult> {
+    const messages = [
+      { role: "system" as const, content: `${request.systemPrompt}\n\n${contextBlock(request)}` },
+      ...request.messages.slice(-12).map((m) => ({ role: m.role, content: m.content })),
+    ];
+
+    const result = await aiComplete({
+      data: { messages, model: request.model, temperature: request.temperature },
+    });
+
+    if ("error" in result) {
+      const fallback = await demoAiProvider.complete(request);
+      return { content: `${result.error}\n\n${fallback.content}`, provider: this.id, demo: true };
+    }
+    return { content: result.content, provider: this.id, demo: false };
+  },
+};
+
 /** Resolves the active provider. Falls back to the demo engine when unconfigured. */
 export function resolveProvider(settings: AiSettings): AiProvider {
   if (settings.provider !== "demo" && isLiveProviderConfigured()) {
-    // A live provider implementation plugs in here without touching the UI.
-    return demoAiProvider;
+    return lovableAiProvider;
   }
   return demoAiProvider;
 }
