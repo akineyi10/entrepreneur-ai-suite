@@ -7,7 +7,10 @@ import {
   stripeCouponFor,
 } from "@/lib/commerce/stripe-helpers.server";
 
-type CheckoutSessionResult = { clientSecret: string } | { error: string };
+type CheckoutSessionResult =
+  | { clientSecret: string }
+  | { error: string }
+  | { freeOnly: true; granted: number; message: string };
 type PortalResult = { url: string } | { error: string };
 type CouponResult =
   | { valid: true; code: string; description: string; discountType: string; discountValue: number }
@@ -113,17 +116,48 @@ export const createCartCheckoutSession = createServerFn({ method: "POST" })
       const stripe = createStripeClient(data.environment);
       const lineItems: { price: string; quantity: number }[] = [];
       const paidSlugs: string[] = [];
+      const freeSlugs: string[] = [];
+      const unavailable: string[] = [];
 
       for (const item of cart) {
         const product = (products ?? []).find((p) => p.slug === item.product_slug);
-        if (!product?.price_id || product.access_type === "Free") continue;
+        if (!product) continue;
+        if (product.access_type === "Free" || !product.price_id) {
+          if (product.access_type === "Free") freeSlugs.push(product.slug);
+          else unavailable.push(product.slug);
+          continue;
+        }
         const prices = await stripe.prices.list({ lookup_keys: [product.price_id] });
         const price = prices.data[0];
-        if (!price) continue;
+        if (!price) {
+          unavailable.push(product.slug);
+          continue;
+        }
         lineItems.push({ price: price.id, quantity: item.quantity });
         paidSlugs.push(product.slug);
       }
-      if (lineItems.length === 0) throw new Error("No payable items in your cart.");
+
+      // Free items never reach Stripe — grant them straight away.
+      const grantedFree = await grantFreeCartItems(userId, freeSlugs);
+
+      if (lineItems.length === 0) {
+        if (grantedFree > 0) {
+          await supabaseAdmin.from("cart_items").delete().eq("user_id", userId).in("product_slug", freeSlugs);
+          return {
+            freeOnly: true,
+            granted: grantedFree,
+            message:
+              grantedFree === 1
+                ? "1 free product was added to your library."
+                : `${grantedFree} free products were added to your library.`,
+          };
+        }
+        throw new Error(
+          unavailable.length > 0
+            ? "Those items are not available for purchase yet. Please contact support."
+            : "No payable items in your cart.",
+        );
+      }
 
       const customerId = await resolveOrCreateCustomer(stripe, { email: customerEmail, userId });
 
