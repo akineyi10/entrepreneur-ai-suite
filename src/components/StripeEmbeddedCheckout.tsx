@@ -46,6 +46,11 @@ export function StripeEmbeddedCheckout({
             });
 
     if ("error" in result) throw new Error(result.error);
+    if ("freeOnly" in result) {
+      // Nothing payable left: the free items were fulfilled server-side.
+      window.location.href = "/my-library";
+      throw new Error(result.message);
+    }
     if (!result.clientSecret) throw new Error("Checkout could not be started.");
     return result.clientSecret;
   };

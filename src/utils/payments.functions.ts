@@ -3,6 +3,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import {
   checkPromotionCode,
+  grantFreeCartItems,
   resolveOrCreateCustomer,
   stripeCouponFor,
 } from "@/lib/commerce/stripe-helpers.server";
