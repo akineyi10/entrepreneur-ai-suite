@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/hooks/use-auth";
 import { track } from "@/lib/analytics";
 import { formatCents, useCart } from "@/lib/queries/cart";
-import { paymentsConfigured } from "@/lib/stripe";
+import { getStripeEnvironment, paymentsConfigured } from "@/lib/stripe";
 import { validateCoupon } from "@/utils/payments.functions";
 
 export const Route = createFileRoute("/_authenticated/checkout")({
@@ -57,12 +57,25 @@ function CheckoutPage() {
   const { lines, subtotalCents, isLoading, error, refetch } = useCart();
   const [step, setStep] = useState(0);
   const [code, setCode] = useState("");
-  const [applied, setApplied] = useState<{ code: string; description: string } | null>(null);
+  const [applied, setApplied] = useState<{
+    code: string;
+    description: string;
+    percentOff: number | null;
+    amountOffCents: number | null;
+  } | null>(null);
   const [checking, setChecking] = useState(false);
+  const [codeError, setCodeError] = useState<string | null>(null);
 
   if (isLoading) return <LoadingBlock label="Preparing checkout" />;
 
   const configured = paymentsConfigured();
+
+  const discountCents = !applied
+    ? 0
+    : applied.percentOff
+      ? Math.round((subtotalCents * applied.percentOff) / 100)
+      : Math.min(applied.amountOffCents ?? 0, subtotalCents);
+  const totalCents = Math.max(subtotalCents - discountCents, 0);
 
   return (
     <AppShell title="Checkout" description="Three quick steps: review, discount, payment.">
@@ -110,16 +123,21 @@ function CheckoutPage() {
 
               {step === 1 && (
                 <section className="rounded-2xl border border-border bg-background p-6 shadow-soft">
-                  <h2 className="font-display text-lg font-semibold text-ink">Discount code</h2>
+                  <h2 className="font-display text-lg font-semibold text-ink">
+                    Have a promotion code?
+                  </h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Have a code? Apply it now — it is verified before payment.
+                    Enter it here to preview your discount. The promotion code field also stays
+                    available on the payment step, where the final discount is applied.
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Input
-                      aria-label="Discount code"
+                      aria-label="Promotion code"
+                      aria-invalid={codeError ? true : undefined}
+                      aria-describedby={codeError ? "promo-error" : undefined}
                       value={code}
                       onChange={(e) => setCode(e.target.value.toUpperCase())}
-                      placeholder="LAUNCH20"
+                      placeholder="EARLYACCESS50"
                       className="max-w-xs"
                     />
                     <Button
@@ -128,19 +146,27 @@ function CheckoutPage() {
                       disabled={checking || !code}
                       onClick={async () => {
                         setChecking(true);
+                        setCodeError(null);
                         try {
-                          const result = await validateCoupon({ data: { code } });
+                          const result = await validateCoupon({
+                            data: { code, environment: getStripeEnvironment() },
+                          });
                           if (result.valid) {
-                            setApplied({ code: result.code, description: result.description });
+                            setApplied({
+                              code: result.code,
+                              description: result.description,
+                              percentOff: result.percentOff,
+                              amountOffCents: result.amountOffCents,
+                            });
                             toast.success("Code applied", { description: result.description });
                           } else {
                             setApplied(null);
+                            setCodeError(result.reason);
                             toast.error("Code not applied", { description: result.reason });
                           }
                         } catch (e) {
-                          toast.error("Could not check that code", {
-                            description: (e as Error).message,
-                          });
+                          setCodeError("We couldn't check that code just now. Please try again.");
+                          toast.error("Could not check that code");
                         } finally {
                           setChecking(false);
                         }
@@ -152,6 +178,11 @@ function CheckoutPage() {
                   {applied && (
                     <p className="mt-3 text-sm text-success">
                       {applied.code} applied — {applied.description}
+                    </p>
+                  )}
+                  {codeError && (
+                    <p id="promo-error" role="alert" className="mt-3 text-sm text-destructive">
+                      {codeError}
                     </p>
                   )}
                   <div className="mt-5 flex gap-2">
@@ -176,9 +207,13 @@ function CheckoutPage() {
                   <section aria-label="Secure checkout" className="space-y-3">
                     <h2 className="font-display text-lg font-semibold text-ink">Secure payment</h2>
                     <StripeEmbeddedCheckout
-                      intent={{ mode: "cart", couponCode: applied?.code }}
+                      intent={{ mode: "cart" }}
                       returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`}
                     />
+                    <p className="text-xs text-muted-foreground">
+                      Have a promotion code? Enter it in the payment form
+                      {applied ? ` — use ${applied.code}` : ""} and the total updates instantly.
+                    </p>
                   </section>
                 ) : (
                   <EmptyState
@@ -200,11 +235,24 @@ function CheckoutPage() {
                   <dd className="font-medium text-ink">{formatCents(subtotalCents)}</dd>
                 </div>
                 {applied && (
-                  <div className="flex items-center justify-between">
-                    <dt className="text-muted-foreground">Code</dt>
-                    <dd className="font-medium text-success">{applied.code}</dd>
-                  </div>
+                  <>
+                    <div className="flex items-center justify-between">
+                      <dt className="text-muted-foreground">Promotion code</dt>
+                      <dd className="font-medium text-success">{applied.code}</dd>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <dt className="text-muted-foreground">Discount</dt>
+                      <dd className="font-medium text-success">−{formatCents(discountCents)}</dd>
+                    </div>
+                  </>
                 )}
+                <div className="flex items-center justify-between border-t border-border pt-2">
+                  <dt className="text-muted-foreground">Total due</dt>
+                  <dd className="font-semibold text-ink">{formatCents(totalCents)}</dd>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Taxes are calculated by our payment provider at the payment step.
+                </p>
               </dl>
               <p className="flex items-start gap-2 text-xs text-muted-foreground">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />

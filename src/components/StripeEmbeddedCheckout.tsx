@@ -7,8 +7,8 @@ import {
 } from "@/utils/payments.functions";
 
 export type CheckoutIntent =
-  | { mode: "product"; priceId: string; productSlug: string; couponCode?: string | undefined }
-  | { mode: "cart"; couponCode?: string | undefined }
+  | { mode: "product"; priceId: string; productSlug: string }
+  | { mode: "cart" }
   | { mode: "subscription"; planTier: string };
 
 export function StripeEmbeddedCheckout({
@@ -30,7 +30,6 @@ export function StripeEmbeddedCheckout({
               productSlug: intent.productSlug,
               returnUrl: target,
               environment,
-              ...(intent.couponCode ? { couponCode: intent.couponCode } : {}),
             },
           })
         : intent.mode === "cart"
@@ -38,7 +37,6 @@ export function StripeEmbeddedCheckout({
               data: {
                 returnUrl: target,
                 environment,
-                ...(intent.couponCode ? { couponCode: intent.couponCode } : {}),
               },
             })
           : await createSubscriptionCheckoutSession({

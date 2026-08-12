@@ -1,5 +1,82 @@
 import type Stripe from "stripe";
 
+export interface StripePromotionInfo {
+  code: string;
+  promotionCodeId: string;
+  percentOff: number | null;
+  amountOffCents: number | null;
+  currency: string | null;
+  label: string;
+}
+
+export type StripePromotionLookup =
+  | { valid: true; promotion: StripePromotionInfo }
+  | { valid: false; reason: string };
+
+/**
+ * Validates a promotion code with Stripe — Stripe stays the single source of
+ * truth. Returns friendly copy only; raw Stripe errors never reach the client.
+ */
+export async function lookupStripePromotionCode(
+  stripe: Stripe,
+  rawCode: string,
+): Promise<StripePromotionLookup> {
+  const code = rawCode.trim().toUpperCase();
+  if (!code) return { valid: false, reason: "Enter a promotion code to continue." };
+
+  let list;
+  try {
+    list = await stripe.promotionCodes.list({ code, limit: 1 });
+  } catch {
+    return { valid: false, reason: "We couldn't check that code just now. Please try again." };
+  }
+
+  const promo = list.data[0] as (Stripe.PromotionCode & {
+    promotion?: { coupon?: string | Stripe.Coupon };
+  }) | undefined;
+  if (!promo) return { valid: false, reason: "That promotion code isn't recognised." };
+  if (!promo.active) return { valid: false, reason: "That promotion code is no longer active." };
+  if (promo.expires_at && promo.expires_at * 1000 < Date.now()) {
+    return { valid: false, reason: "That promotion code has expired." };
+  }
+  if (promo.max_redemptions && promo.times_redeemed >= promo.max_redemptions) {
+    return { valid: false, reason: "That promotion code has reached its redemption limit." };
+  }
+
+  const couponRef =
+    promo.promotion?.coupon ?? (promo as unknown as { coupon?: string | Stripe.Coupon }).coupon;
+  let coupon: Stripe.Coupon | null = null;
+  try {
+    coupon =
+      typeof couponRef === "string" ? await stripe.coupons.retrieve(couponRef) : couponRef ?? null;
+  } catch {
+    coupon = null;
+  }
+  if (coupon && coupon.valid === false) {
+    return { valid: false, reason: "That promotion is no longer available." };
+  }
+
+  const percentOff = coupon?.percent_off ?? null;
+  const amountOffCents = coupon?.amount_off ?? null;
+  const label = percentOff
+    ? `${percentOff}% off your order`
+    : amountOffCents
+      ? `${(amountOffCents / 100).toFixed(2)} ${(coupon?.currency ?? "usd").toUpperCase()} off your order`
+      : "Discount applied at payment";
+
+  return {
+    valid: true,
+    promotion: {
+      code: promo.code,
+      promotionCodeId: promo.id,
+      percentOff,
+      amountOffCents,
+      currency: coupon?.currency ?? null,
+      label,
+    },
+  };
+}
+
 /**
  * Resolve (or create) the Stripe Customer for a signed-in user, always
  * stamping metadata.userId so later lookups by user are searchable.
