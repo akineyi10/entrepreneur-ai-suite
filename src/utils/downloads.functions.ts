@@ -212,6 +212,7 @@ export const buildProductFile = createServerFn({ method: "POST" })
           `**Type:** ${a.type} · **Category:** ${a.category} · **Version:** ${a.version}`,
           "",
           section("Summary", a.summary),
+          section("Description", a.description),
           section("Purpose", a.purpose),
           section("Why it matters", a.why_it_matters),
           section("When to use it", a.when_to_use),
