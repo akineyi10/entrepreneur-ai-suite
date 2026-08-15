@@ -188,7 +188,7 @@ export const buildProductFile = createServerFn({ method: "POST" })
     const { data: assets } = await supabaseAdmin
       .from("assets")
       .select(
-        "id,title,subtitle,type,category,version,status,summary,purpose,why_it_matters,when_to_use,steps,ai_prompt,example,mistakes",
+        "id,title,subtitle,type,category,version,status,summary,description,purpose,why_it_matters,when_to_use,steps,ai_prompt,example,mistakes",
       )
       .in("id", ids)
       .eq("status", "Published");
@@ -212,6 +212,7 @@ export const buildProductFile = createServerFn({ method: "POST" })
           `**Type:** ${a.type} · **Category:** ${a.category} · **Version:** ${a.version}`,
           "",
           section("Summary", a.summary),
+          section("Description", a.description),
           section("Purpose", a.purpose),
           section("Why it matters", a.why_it_matters),
           section("When to use it", a.when_to_use),
