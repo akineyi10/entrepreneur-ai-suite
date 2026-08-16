@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { PageShell } from "@/components/site/PageShell";
-import { Section } from "@/components/home/Section";
+import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { SystemCard } from "@/components/systems/SystemCard";
 import { Button } from "@/components/ui/button";
 import { systemsQuery } from "@/lib/queries/systems";
@@ -30,12 +29,12 @@ function BusinessSystemsPage() {
 
   return (
     <PageShell>
-      <Section
+      <PageHeader
         eyebrow="Business Systems"
-        title="Guided systems, not just resources"
+        title="Guided AI Business Systems"
         description="Each system sequences the exact frameworks, worksheets, prompts, and templates you need to reach one business outcome."
-        className="pt-32"
-      >
+      />
+      <section className="container-page py-16 sm:py-20">
         {isLoading ? (
           <LoadingCards count={3} label="Loading business systems" />
         ) : error ? (
@@ -61,7 +60,7 @@ function BusinessSystemsPage() {
             <Link to="/library">Browse every asset in the Vault</Link>
           </Button>
         </div>
-      </Section>
+      </section>
     </PageShell>
   );
 }
