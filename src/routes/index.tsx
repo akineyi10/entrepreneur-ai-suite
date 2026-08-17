@@ -34,6 +34,7 @@ function Index() {
   return (
     <PageShell>
       <Hero />
+      <VideoSection />
       <ChooseYourGoal />
       <Outcomes />
       <FeaturedSystems />
