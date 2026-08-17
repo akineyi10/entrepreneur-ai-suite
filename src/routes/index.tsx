@@ -8,6 +8,7 @@ import { FeaturedProduct } from "@/components/home/FeaturedProduct";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { WhyHub } from "@/components/home/WhyHub";
 import { Newsletter } from "@/components/home/Newsletter";
+import { VideoSection } from "@/components/home/VideoSection";
 
 const title = "AI Business Hub™ — Work Smarter, Build Faster, Grow";
 const description =
