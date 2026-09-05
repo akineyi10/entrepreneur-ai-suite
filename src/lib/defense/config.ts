@@ -12,6 +12,8 @@ export interface FieldConfig {
   label: string;
   kind: FieldKind;
   options?: readonly string[];
+  /** Value/label pairs, used when the stored value is an id. */
+  choices?: { value: string; label: string }[];
   required?: boolean;
   help?: string;
   /** Not editable by the user (system-managed). */
@@ -25,7 +27,10 @@ export interface ColumnConfig {
   pill?: boolean;
   /** Hide below the `lg` breakpoint. */
   secondary?: boolean;
+  /** Translate stored ids into readable labels. */
+  lookup?: Record<string, string>;
 }
+
 
 export const SEVERITIES = ["Critical", "High", "Medium", "Low"] as const;
 export const RISK_CATEGORIES = [
