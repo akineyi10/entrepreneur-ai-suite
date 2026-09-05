@@ -75,7 +75,8 @@ function initialValues(fields: FieldConfig[], defaults?: Record<string, unknown>
   for (const field of fields) {
     if (values[field.name] !== undefined) continue;
     if (field.kind === "checkbox") values[field.name] = false;
-    else if (field.kind === "select") values[field.name] = field.options?.[0] ?? "";
+    else if (field.kind === "select")
+      values[field.name] = field.choices?.[0]?.value ?? field.options?.[0] ?? "";
     else values[field.name] = "";
   }
   return values;
@@ -137,11 +138,14 @@ export function RecordForm({
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
-                  {(field.options ?? []).map((option) => (
-                    <SelectItem key={option} value={option}>
-                      {option}
-                    </SelectItem>
-                  ))}
+                  {(field.choices ??
+                    (field.options ?? []).map((option) => ({ value: option, label: option }))).map(
+                    (option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ),
+                  )}
                 </SelectContent>
               </Select>
             ) : field.kind === "checkbox" ? (
@@ -300,12 +304,14 @@ export function RecordWorkbench({ config }: { config: WorkbenchConfig }) {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {config.columns.map((column) => (
-                <optgroup key={column.name}>
-                  <SelectItem value={`${column.name}:asc`}>{column.label} (A–Z)</SelectItem>
-                  <SelectItem value={`${column.name}:desc`}>{column.label} (Z–A)</SelectItem>
-                </optgroup>
-              ))}
+              {config.columns.flatMap((column) => [
+                <SelectItem key={`${column.name}-asc`} value={`${column.name}:asc`}>
+                  {column.label} (A–Z)
+                </SelectItem>,
+                <SelectItem key={`${column.name}-desc`} value={`${column.name}:desc`}>
+                  {column.label} (Z–A)
+                </SelectItem>,
+              ])}
             </SelectContent>
           </Select>
         </div>
@@ -382,7 +388,9 @@ export function RecordWorkbench({ config }: { config: WorkbenchConfig }) {
                         </button>
                       ) : (
                         <span className="text-muted-foreground">
-                          {str(record, column.name) || "—"}
+                          {(column.lookup
+                            ? (column.lookup[str(record, column.name)] ?? "")
+                            : str(record, column.name)) || "—"}
                         </span>
                       )}
                     </td>
@@ -547,7 +555,10 @@ function RecordDetail({
                       ? "Yes"
                       : "No"
                     : field.kind === "select"
-                      ? <StatusPill value={str(record, field.name)} />
+                      ? field.choices
+                        ? (field.choices.find((c) => c.value === str(record, field.name))?.label ??
+                          "—")
+                        : <StatusPill value={str(record, field.name)} />
                       : str(record, field.name)}
                 </DetailRow>
               ))}
