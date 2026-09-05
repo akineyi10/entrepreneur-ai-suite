@@ -83,6 +83,7 @@ import { Route as AuthenticatedAdminSystemsRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
 import { Route as AuthenticatedCollectionsIndexRouteImport } from './routes/_authenticated/collections.index'
 import { Route as AuthenticatedCollectionsSlugRouteImport } from './routes/_authenticated/collections.$slug'
+import { Route as AuthenticatedDefenseRiskRouteImport } from './routes/_authenticated/defense.risk'
 import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authenticated/settings.ai'
 import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_authenticated/settings.profile'
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
@@ -500,6 +501,12 @@ const AuthenticatedCollectionsSlugRoute =
     path: '/collections/$slug',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDefenseRiskRoute =
+  AuthenticatedDefenseRiskRouteImport.update({
+    id: '/defense/risk',
+    path: '/defense/risk',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsAiRoute = AuthenticatedSettingsAiRouteImport.update({
   id: '/settings/ai',
   path: '/settings/ai',
@@ -694,6 +701,7 @@ export interface FileRoutesByFullPath {
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
+  '/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -788,6 +796,7 @@ export interface FileRoutesByTo {
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
+  '/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -886,6 +895,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
+  '/_authenticated/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/_authenticated/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/_authenticated/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -984,6 +994,7 @@ export interface FileRouteTypes {
     | '/admin/systems'
     | '/admin/users'
     | '/collections/$slug'
+    | '/defense/risk'
     | '/settings/ai'
     | '/settings/profile'
     | '/vault/$assetId'
@@ -1078,6 +1089,7 @@ export interface FileRouteTypes {
     | '/admin/systems'
     | '/admin/users'
     | '/collections/$slug'
+    | '/defense/risk'
     | '/settings/ai'
     | '/settings/profile'
     | '/vault/$assetId'
@@ -1175,6 +1187,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/systems'
     | '/_authenticated/admin/users'
     | '/_authenticated/collections/$slug'
+    | '/_authenticated/defense/risk'
     | '/_authenticated/settings/ai'
     | '/_authenticated/settings/profile'
     | '/_authenticated/vault/$assetId'
@@ -1757,6 +1770,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCollectionsSlugRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/defense/risk': {
+      id: '/_authenticated/defense/risk'
+      path: '/defense/risk'
+      fullPath: '/defense/risk'
+      preLoaderRoute: typeof AuthenticatedDefenseRiskRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings/ai': {
       id: '/_authenticated/settings/ai'
       path: '/settings/ai'
@@ -2011,6 +2031,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
   AuthenticatedAcademyDashboardRoute: typeof AuthenticatedAcademyDashboardRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
+  AuthenticatedDefenseRiskRoute: typeof AuthenticatedDefenseRiskRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
   AuthenticatedVaultAssetIdRoute: typeof AuthenticatedVaultAssetIdRoute
@@ -2050,6 +2071,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
   AuthenticatedAcademyDashboardRoute: AuthenticatedAcademyDashboardRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
+  AuthenticatedDefenseRiskRoute: AuthenticatedDefenseRiskRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
   AuthenticatedVaultAssetIdRoute: AuthenticatedVaultAssetIdRoute,
