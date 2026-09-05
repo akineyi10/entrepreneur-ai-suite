@@ -84,6 +84,7 @@ import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authentic
 import { Route as AuthenticatedCollectionsIndexRouteImport } from './routes/_authenticated/collections.index'
 import { Route as AuthenticatedCollectionsSlugRouteImport } from './routes/_authenticated/collections.$slug'
 import { Route as AuthenticatedDefenseComplianceRouteImport } from './routes/_authenticated/defense.compliance'
+import { Route as AuthenticatedDefenseEvidenceRouteImport } from './routes/_authenticated/defense.evidence'
 import { Route as AuthenticatedDefenseRiskRouteImport } from './routes/_authenticated/defense.risk'
 import { Route as AuthenticatedDefenseThreatsRouteImport } from './routes/_authenticated/defense.threats'
 import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authenticated/settings.ai'
@@ -509,6 +510,12 @@ const AuthenticatedDefenseComplianceRoute =
     path: '/defense/compliance',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDefenseEvidenceRoute =
+  AuthenticatedDefenseEvidenceRouteImport.update({
+    id: '/defense/evidence',
+    path: '/defense/evidence',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDefenseRiskRoute =
   AuthenticatedDefenseRiskRouteImport.update({
     id: '/defense/risk',
@@ -716,6 +723,7 @@ export interface FileRoutesByFullPath {
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
+  '/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
   '/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
@@ -813,6 +821,7 @@ export interface FileRoutesByTo {
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
+  '/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
   '/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
@@ -914,6 +923,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/_authenticated/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
+  '/_authenticated/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
   '/_authenticated/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/_authenticated/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/_authenticated/settings/ai': typeof AuthenticatedSettingsAiRoute
@@ -1015,6 +1025,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/collections/$slug'
     | '/defense/compliance'
+    | '/defense/evidence'
     | '/defense/risk'
     | '/defense/threats'
     | '/settings/ai'
@@ -1112,6 +1123,7 @@ export interface FileRouteTypes {
     | '/admin/users'
     | '/collections/$slug'
     | '/defense/compliance'
+    | '/defense/evidence'
     | '/defense/risk'
     | '/defense/threats'
     | '/settings/ai'
@@ -1212,6 +1224,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/users'
     | '/_authenticated/collections/$slug'
     | '/_authenticated/defense/compliance'
+    | '/_authenticated/defense/evidence'
     | '/_authenticated/defense/risk'
     | '/_authenticated/defense/threats'
     | '/_authenticated/settings/ai'
@@ -1803,6 +1816,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDefenseComplianceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/defense/evidence': {
+      id: '/_authenticated/defense/evidence'
+      path: '/defense/evidence'
+      fullPath: '/defense/evidence'
+      preLoaderRoute: typeof AuthenticatedDefenseEvidenceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/defense/risk': {
       id: '/_authenticated/defense/risk'
       path: '/defense/risk'
@@ -2072,6 +2092,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAcademyDashboardRoute: typeof AuthenticatedAcademyDashboardRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedDefenseComplianceRoute: typeof AuthenticatedDefenseComplianceRoute
+  AuthenticatedDefenseEvidenceRoute: typeof AuthenticatedDefenseEvidenceRoute
   AuthenticatedDefenseRiskRoute: typeof AuthenticatedDefenseRiskRoute
   AuthenticatedDefenseThreatsRoute: typeof AuthenticatedDefenseThreatsRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
@@ -2114,6 +2135,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAcademyDashboardRoute: AuthenticatedAcademyDashboardRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedDefenseComplianceRoute: AuthenticatedDefenseComplianceRoute,
+  AuthenticatedDefenseEvidenceRoute: AuthenticatedDefenseEvidenceRoute,
   AuthenticatedDefenseRiskRoute: AuthenticatedDefenseRiskRoute,
   AuthenticatedDefenseThreatsRoute: AuthenticatedDefenseThreatsRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
