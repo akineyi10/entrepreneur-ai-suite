@@ -85,6 +85,7 @@ import { Route as AuthenticatedCollectionsIndexRouteImport } from './routes/_aut
 import { Route as AuthenticatedCollectionsSlugRouteImport } from './routes/_authenticated/collections.$slug'
 import { Route as AuthenticatedDefenseComplianceRouteImport } from './routes/_authenticated/defense.compliance'
 import { Route as AuthenticatedDefenseEvidenceRouteImport } from './routes/_authenticated/defense.evidence'
+import { Route as AuthenticatedDefenseOpportunitiesRouteImport } from './routes/_authenticated/defense.opportunities'
 import { Route as AuthenticatedDefenseRiskRouteImport } from './routes/_authenticated/defense.risk'
 import { Route as AuthenticatedDefenseThreatsRouteImport } from './routes/_authenticated/defense.threats'
 import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authenticated/settings.ai'
@@ -516,6 +517,12 @@ const AuthenticatedDefenseEvidenceRoute =
     path: '/defense/evidence',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDefenseOpportunitiesRoute =
+  AuthenticatedDefenseOpportunitiesRouteImport.update({
+    id: '/defense/opportunities',
+    path: '/defense/opportunities',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDefenseRiskRoute =
   AuthenticatedDefenseRiskRouteImport.update({
     id: '/defense/risk',
@@ -724,6 +731,7 @@ export interface FileRoutesByFullPath {
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
   '/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
+  '/defense/opportunities': typeof AuthenticatedDefenseOpportunitiesRoute
   '/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
@@ -822,6 +830,7 @@ export interface FileRoutesByTo {
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
   '/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
+  '/defense/opportunities': typeof AuthenticatedDefenseOpportunitiesRoute
   '/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
@@ -924,6 +933,7 @@ export interface FileRoutesById {
   '/_authenticated/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
   '/_authenticated/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
   '/_authenticated/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
+  '/_authenticated/defense/opportunities': typeof AuthenticatedDefenseOpportunitiesRoute
   '/_authenticated/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/_authenticated/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/_authenticated/settings/ai': typeof AuthenticatedSettingsAiRoute
@@ -1026,6 +1036,7 @@ export interface FileRouteTypes {
     | '/collections/$slug'
     | '/defense/compliance'
     | '/defense/evidence'
+    | '/defense/opportunities'
     | '/defense/risk'
     | '/defense/threats'
     | '/settings/ai'
@@ -1124,6 +1135,7 @@ export interface FileRouteTypes {
     | '/collections/$slug'
     | '/defense/compliance'
     | '/defense/evidence'
+    | '/defense/opportunities'
     | '/defense/risk'
     | '/defense/threats'
     | '/settings/ai'
@@ -1225,6 +1237,7 @@ export interface FileRouteTypes {
     | '/_authenticated/collections/$slug'
     | '/_authenticated/defense/compliance'
     | '/_authenticated/defense/evidence'
+    | '/_authenticated/defense/opportunities'
     | '/_authenticated/defense/risk'
     | '/_authenticated/defense/threats'
     | '/_authenticated/settings/ai'
@@ -1823,6 +1836,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDefenseEvidenceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/defense/opportunities': {
+      id: '/_authenticated/defense/opportunities'
+      path: '/defense/opportunities'
+      fullPath: '/defense/opportunities'
+      preLoaderRoute: typeof AuthenticatedDefenseOpportunitiesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/defense/risk': {
       id: '/_authenticated/defense/risk'
       path: '/defense/risk'
@@ -2093,6 +2113,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
   AuthenticatedDefenseComplianceRoute: typeof AuthenticatedDefenseComplianceRoute
   AuthenticatedDefenseEvidenceRoute: typeof AuthenticatedDefenseEvidenceRoute
+  AuthenticatedDefenseOpportunitiesRoute: typeof AuthenticatedDefenseOpportunitiesRoute
   AuthenticatedDefenseRiskRoute: typeof AuthenticatedDefenseRiskRoute
   AuthenticatedDefenseThreatsRoute: typeof AuthenticatedDefenseThreatsRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
@@ -2136,6 +2157,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
   AuthenticatedDefenseComplianceRoute: AuthenticatedDefenseComplianceRoute,
   AuthenticatedDefenseEvidenceRoute: AuthenticatedDefenseEvidenceRoute,
+  AuthenticatedDefenseOpportunitiesRoute:
+    AuthenticatedDefenseOpportunitiesRoute,
   AuthenticatedDefenseRiskRoute: AuthenticatedDefenseRiskRoute,
   AuthenticatedDefenseThreatsRoute: AuthenticatedDefenseThreatsRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
