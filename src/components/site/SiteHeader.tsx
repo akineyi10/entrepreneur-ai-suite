@@ -10,7 +10,9 @@ import { cn } from "@/lib/utils";
 const links = [
   { label: "Home", to: "/" },
   { label: "Business Systems", to: "/business-systems" },
+  { label: "AI Defense", to: "/ai-defense" },
   { label: "Library", to: "/library" },
+
   { label: "Store", to: "/store" },
   { label: "Pricing", to: "/pricing" },
   { label: "Resources", to: "/resources" },
