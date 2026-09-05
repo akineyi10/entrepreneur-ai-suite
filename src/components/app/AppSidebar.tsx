@@ -59,7 +59,9 @@ export const navItems: NavItem[] = [
   { title: "Goals", to: "/goals", icon: Target },
   { title: "Workspace Notes", to: "/notes", icon: NotebookPen },
   { title: "Business Systems", to: "/business-systems", icon: Compass },
+  { title: "AI Defense", to: "/defense", icon: ShieldCheck },
   { title: "Master Asset Vault", to: "/vault", icon: Vault },
+
   { title: "Collections", to: "/collections", icon: Boxes },
   { title: "Frameworks", to: "/vault", search: { type: "Framework" }, icon: BookOpen },
   { title: "Worksheets", to: "/vault", search: { type: "Worksheet" }, icon: ClipboardList },

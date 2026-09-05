@@ -378,6 +378,759 @@ export type Database = {
         }
         Relationships: []
       }
+      defense_ai_systems: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          data_sensitivity: string
+          description: string
+          environment: string
+          id: string
+          name: string
+          org_id: string
+          status: string
+          system_owner: string
+          updated_at: string
+          vendor: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          data_sensitivity?: string
+          description?: string
+          environment?: string
+          id?: string
+          name: string
+          org_id: string
+          status?: string
+          system_owner?: string
+          updated_at?: string
+          vendor?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          data_sensitivity?: string
+          description?: string
+          environment?: string
+          id?: string
+          name?: string
+          org_id?: string
+          status?: string
+          system_owner?: string
+          updated_at?: string
+          vendor?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_ai_systems_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_audit_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          created_at: string
+          detail: string
+          entity: string
+          entity_id: string | null
+          id: string
+          org_id: string
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: string
+          entity: string
+          entity_id?: string | null
+          id?: string
+          org_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          created_at?: string
+          detail?: string
+          entity?: string
+          entity_id?: string | null
+          id?: string
+          org_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_audit_events_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_controls: {
+        Row: {
+          control_ref: string
+          control_status: string
+          created_at: string
+          created_by: string | null
+          framework_id: string
+          gap_status: string
+          id: string
+          org_id: string
+          remediation_status: string
+          remediation_task: string
+          requirement: string
+          responsible_owner: string
+          review_date: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          control_ref: string
+          control_status?: string
+          created_at?: string
+          created_by?: string | null
+          framework_id: string
+          gap_status?: string
+          id?: string
+          org_id: string
+          remediation_status?: string
+          remediation_task?: string
+          requirement?: string
+          responsible_owner?: string
+          review_date?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          control_ref?: string
+          control_status?: string
+          created_at?: string
+          created_by?: string | null
+          framework_id?: string
+          gap_status?: string
+          id?: string
+          org_id?: string
+          remediation_status?: string
+          remediation_task?: string
+          requirement?: string
+          responsible_owner?: string
+          review_date?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_controls_framework_id_fkey"
+            columns: ["framework_id"]
+            isOneToOne: false
+            referencedRelation: "defense_frameworks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "defense_controls_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_evidence: {
+        Row: {
+          control_id: string | null
+          created_at: string
+          created_by: string | null
+          evidence_owner: string
+          evidence_type: string
+          expires_on: string | null
+          file_name: string | null
+          file_size: number | null
+          id: string
+          notes: string
+          org_id: string
+          review_date: string | null
+          risk_id: string | null
+          storage_path: string | null
+          title: string
+          updated_at: string
+          verification_status: string
+          version: string
+        }
+        Insert: {
+          control_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          evidence_owner?: string
+          evidence_type?: string
+          expires_on?: string | null
+          file_name?: string | null
+          file_size?: number | null
+          id?: string
+          notes?: string
+          org_id: string
+          review_date?: string | null
+          risk_id?: string | null
+          storage_path?: string | null
+          title: string
+          updated_at?: string
+          verification_status?: string
+          version?: string
+        }
+        Update: {
+          control_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          evidence_owner?: string
+          evidence_type?: string
+          expires_on?: string | null
+          file_name?: string | null
+          file_size?: number | null
+          id?: string
+          notes?: string
+          org_id?: string
+          review_date?: string | null
+          risk_id?: string | null
+          storage_path?: string | null
+          title?: string
+          updated_at?: string
+          verification_status?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_evidence_control_id_fkey"
+            columns: ["control_id"]
+            isOneToOne: false
+            referencedRelation: "defense_controls"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "defense_evidence_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "defense_evidence_risk_id_fkey"
+            columns: ["risk_id"]
+            isOneToOne: false
+            referencedRelation: "defense_risks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_findings: {
+        Row: {
+          affected_system: string
+          ai_system_id: string | null
+          assigned_to: string
+          created_at: string
+          created_by: string | null
+          description: string
+          detected_on: string
+          detection_source: string
+          due_date: string | null
+          id: string
+          org_id: string
+          remediation_notes: string
+          severity: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          affected_system?: string
+          ai_system_id?: string | null
+          assigned_to?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          detected_on?: string
+          detection_source?: string
+          due_date?: string | null
+          id?: string
+          org_id: string
+          remediation_notes?: string
+          severity?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          affected_system?: string
+          ai_system_id?: string | null
+          assigned_to?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          detected_on?: string
+          detection_source?: string
+          due_date?: string | null
+          id?: string
+          org_id?: string
+          remediation_notes?: string
+          severity?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_findings_ai_system_id_fkey"
+            columns: ["ai_system_id"]
+            isOneToOne: false
+            referencedRelation: "defense_ai_systems"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "defense_findings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_frameworks: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string
+          id: string
+          name: string
+          org_id: string
+          status: string
+          updated_at: string
+          version: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          name: string
+          org_id: string
+          status?: string
+          updated_at?: string
+          version?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          name?: string
+          org_id?: string
+          status?: string
+          updated_at?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_frameworks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_intel: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_demo: boolean
+          org_id: string
+          published_on: string | null
+          recommended_actions: string
+          sector_context: string
+          severity: string
+          source: string
+          source_url: string | null
+          status: string
+          summary: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_demo?: boolean
+          org_id: string
+          published_on?: string | null
+          recommended_actions?: string
+          sector_context?: string
+          severity?: string
+          source?: string
+          source_url?: string | null
+          status?: string
+          summary?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_demo?: boolean
+          org_id?: string
+          published_on?: string | null
+          recommended_actions?: string
+          sector_context?: string
+          severity?: string
+          source?: string
+          source_url?: string | null
+          status?: string
+          summary?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_intel_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_members: {
+        Row: {
+          created_at: string
+          id: string
+          org_id: string
+          role: Database["public"]["Enums"]["defense_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          org_id: string
+          role?: Database["public"]["Enums"]["defense_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          org_id?: string
+          role?: Database["public"]["Enums"]["defense_role"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_members_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_opportunities: {
+        Row: {
+          agency: string
+          contract_type: string
+          contract_value_label: string
+          created_at: string
+          created_by: string | null
+          fit_assessment: string
+          fit_rationale: string
+          id: string
+          is_demo: boolean
+          naics: string
+          notes: string
+          org_id: string
+          requirements_summary: string
+          response_deadline: string | null
+          set_aside: string
+          solicitation_number: string
+          source_url: string | null
+          status: string
+          title: string
+          tracked: boolean
+          updated_at: string
+        }
+        Insert: {
+          agency?: string
+          contract_type?: string
+          contract_value_label?: string
+          created_at?: string
+          created_by?: string | null
+          fit_assessment?: string
+          fit_rationale?: string
+          id?: string
+          is_demo?: boolean
+          naics?: string
+          notes?: string
+          org_id: string
+          requirements_summary?: string
+          response_deadline?: string | null
+          set_aside?: string
+          solicitation_number?: string
+          source_url?: string | null
+          status?: string
+          title: string
+          tracked?: boolean
+          updated_at?: string
+        }
+        Update: {
+          agency?: string
+          contract_type?: string
+          contract_value_label?: string
+          created_at?: string
+          created_by?: string | null
+          fit_assessment?: string
+          fit_rationale?: string
+          id?: string
+          is_demo?: boolean
+          naics?: string
+          notes?: string
+          org_id?: string
+          requirements_summary?: string
+          response_deadline?: string | null
+          set_aside?: string
+          solicitation_number?: string
+          source_url?: string | null
+          status?: string
+          title?: string
+          tracked?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_opportunities_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_orgs: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          sector: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          sector?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          sector?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      defense_readiness_snapshots: {
+        Row: {
+          basis: Json
+          captured_on: string
+          created_at: string
+          id: string
+          org_id: string
+          score: number
+        }
+        Insert: {
+          basis?: Json
+          captured_on?: string
+          created_at?: string
+          id?: string
+          org_id: string
+          score: number
+        }
+        Update: {
+          basis?: Json
+          captured_on?: string
+          created_at?: string
+          id?: string
+          org_id?: string
+          score?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_readiness_snapshots_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_rfp_analyses: {
+        Row: {
+          ai_model: string | null
+          analysis: Json
+          created_at: string
+          created_by: string | null
+          id: string
+          opportunity_id: string | null
+          org_id: string
+          review_status: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          solicitation_number: string
+          source_name: string
+          source_text: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          ai_model?: string | null
+          analysis?: Json
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          opportunity_id?: string | null
+          org_id: string
+          review_status?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          solicitation_number?: string
+          source_name?: string
+          source_text?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          ai_model?: string | null
+          analysis?: Json
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          opportunity_id?: string | null
+          org_id?: string
+          review_status?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          solicitation_number?: string
+          source_name?: string
+          source_text?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_rfp_analyses_opportunity_id_fkey"
+            columns: ["opportunity_id"]
+            isOneToOne: false
+            referencedRelation: "defense_opportunities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "defense_rfp_analyses_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      defense_risks: {
+        Row: {
+          ai_system_id: string | null
+          assessment_status: string
+          category: string
+          created_at: string
+          created_by: string | null
+          description: string
+          id: string
+          impact: string
+          likelihood: string
+          mitigation_plan: string
+          org_id: string
+          review_date: string | null
+          risk_owner: string
+          severity: string
+          source: string
+          title: string
+          updated_at: string
+          verified: boolean
+        }
+        Insert: {
+          ai_system_id?: string | null
+          assessment_status?: string
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          impact?: string
+          likelihood?: string
+          mitigation_plan?: string
+          org_id: string
+          review_date?: string | null
+          risk_owner?: string
+          severity?: string
+          source?: string
+          title: string
+          updated_at?: string
+          verified?: boolean
+        }
+        Update: {
+          ai_system_id?: string | null
+          assessment_status?: string
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string
+          id?: string
+          impact?: string
+          likelihood?: string
+          mitigation_plan?: string
+          org_id?: string
+          review_date?: string | null
+          risk_owner?: string
+          severity?: string
+          source?: string
+          title?: string
+          updated_at?: string
+          verified?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "defense_risks_ai_system_id_fkey"
+            columns: ["ai_system_id"]
+            isOneToOne: false
+            referencedRelation: "defense_ai_systems"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "defense_risks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "defense_orgs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       downloads: {
         Row: {
           asset_id: string
@@ -1410,6 +2163,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      defense_can_write: { Args: { _org: string }; Returns: boolean }
+      defense_is_member: { Args: { _org: string }; Returns: boolean }
       get_asset_content: {
         Args: { _asset_id: string }
         Returns: {
@@ -1429,6 +2184,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "member"
+      defense_role: "owner" | "admin" | "analyst" | "viewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1557,6 +2313,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "member"],
+      defense_role: ["owner", "admin", "analyst", "viewer"],
     },
   },
 } as const

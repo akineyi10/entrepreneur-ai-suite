@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiDefenseRouteImport } from './routes/ai-defense'
 import { Route as BusinessSystemsRouteImport } from './routes/business-systems'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
@@ -83,6 +84,15 @@ import { Route as AuthenticatedAdminSystemsRouteImport } from './routes/_authent
 import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authenticated/admin.users'
 import { Route as AuthenticatedCollectionsIndexRouteImport } from './routes/_authenticated/collections.index'
 import { Route as AuthenticatedCollectionsSlugRouteImport } from './routes/_authenticated/collections.$slug'
+import { Route as AuthenticatedDefenseIndexRouteImport } from './routes/_authenticated/defense.index'
+import { Route as AuthenticatedDefenseComplianceRouteImport } from './routes/_authenticated/defense.compliance'
+import { Route as AuthenticatedDefenseEvidenceRouteImport } from './routes/_authenticated/defense.evidence'
+import { Route as AuthenticatedDefenseExecutiveRouteImport } from './routes/_authenticated/defense.executive'
+import { Route as AuthenticatedDefenseIntelRouteImport } from './routes/_authenticated/defense.intel'
+import { Route as AuthenticatedDefenseOpportunitiesRouteImport } from './routes/_authenticated/defense.opportunities'
+import { Route as AuthenticatedDefenseRfpRouteImport } from './routes/_authenticated/defense.rfp'
+import { Route as AuthenticatedDefenseRiskRouteImport } from './routes/_authenticated/defense.risk'
+import { Route as AuthenticatedDefenseThreatsRouteImport } from './routes/_authenticated/defense.threats'
 import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authenticated/settings.ai'
 import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_authenticated/settings.profile'
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
@@ -117,6 +127,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiDefenseRoute = AiDefenseRouteImport.update({
+  id: '/ai-defense',
+  path: '/ai-defense',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessSystemsRoute = BusinessSystemsRouteImport.update({
@@ -500,6 +515,59 @@ const AuthenticatedCollectionsSlugRoute =
     path: '/collections/$slug',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedDefenseIndexRoute =
+  AuthenticatedDefenseIndexRouteImport.update({
+    id: '/defense/',
+    path: '/defense/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDefenseComplianceRoute =
+  AuthenticatedDefenseComplianceRouteImport.update({
+    id: '/defense/compliance',
+    path: '/defense/compliance',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDefenseEvidenceRoute =
+  AuthenticatedDefenseEvidenceRouteImport.update({
+    id: '/defense/evidence',
+    path: '/defense/evidence',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDefenseExecutiveRoute =
+  AuthenticatedDefenseExecutiveRouteImport.update({
+    id: '/defense/executive',
+    path: '/defense/executive',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDefenseIntelRoute =
+  AuthenticatedDefenseIntelRouteImport.update({
+    id: '/defense/intel',
+    path: '/defense/intel',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDefenseOpportunitiesRoute =
+  AuthenticatedDefenseOpportunitiesRouteImport.update({
+    id: '/defense/opportunities',
+    path: '/defense/opportunities',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDefenseRfpRoute = AuthenticatedDefenseRfpRouteImport.update({
+  id: '/defense/rfp',
+  path: '/defense/rfp',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDefenseRiskRoute =
+  AuthenticatedDefenseRiskRouteImport.update({
+    id: '/defense/risk',
+    path: '/defense/risk',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDefenseThreatsRoute =
+  AuthenticatedDefenseThreatsRouteImport.update({
+    id: '/defense/threats',
+    path: '/defense/threats',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsAiRoute = AuthenticatedSettingsAiRouteImport.update({
   id: '/settings/ai',
   path: '/settings/ai',
@@ -626,6 +694,7 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-defense': typeof AiDefenseRoute
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -694,6 +763,14 @@ export interface FileRoutesByFullPath {
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
+  '/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
+  '/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
+  '/defense/executive': typeof AuthenticatedDefenseExecutiveRoute
+  '/defense/intel': typeof AuthenticatedDefenseIntelRoute
+  '/defense/opportunities': typeof AuthenticatedDefenseOpportunitiesRoute
+  '/defense/rfp': typeof AuthenticatedDefenseRfpRoute
+  '/defense/risk': typeof AuthenticatedDefenseRiskRoute
+  '/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -701,6 +778,7 @@ export interface FileRoutesByFullPath {
   '/academy/': typeof AuthenticatedAcademyIndexRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
+  '/defense/': typeof AuthenticatedDefenseIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
   '/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
   '/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
@@ -722,6 +800,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-defense': typeof AiDefenseRoute
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -788,6 +867,14 @@ export interface FileRoutesByTo {
   '/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/admin/users': typeof AuthenticatedAdminUsersRoute
   '/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
+  '/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
+  '/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
+  '/defense/executive': typeof AuthenticatedDefenseExecutiveRoute
+  '/defense/intel': typeof AuthenticatedDefenseIntelRoute
+  '/defense/opportunities': typeof AuthenticatedDefenseOpportunitiesRoute
+  '/defense/rfp': typeof AuthenticatedDefenseRfpRoute
+  '/defense/risk': typeof AuthenticatedDefenseRiskRoute
+  '/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -795,6 +882,7 @@ export interface FileRoutesByTo {
   '/academy': typeof AuthenticatedAcademyIndexRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
+  '/defense': typeof AuthenticatedDefenseIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
   '/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
   '/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
@@ -818,6 +906,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/ai-defense': typeof AiDefenseRoute
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -886,6 +975,14 @@ export interface FileRoutesById {
   '/_authenticated/admin/systems': typeof AuthenticatedAdminSystemsRoute
   '/_authenticated/admin/users': typeof AuthenticatedAdminUsersRoute
   '/_authenticated/collections/$slug': typeof AuthenticatedCollectionsSlugRoute
+  '/_authenticated/defense/compliance': typeof AuthenticatedDefenseComplianceRoute
+  '/_authenticated/defense/evidence': typeof AuthenticatedDefenseEvidenceRoute
+  '/_authenticated/defense/executive': typeof AuthenticatedDefenseExecutiveRoute
+  '/_authenticated/defense/intel': typeof AuthenticatedDefenseIntelRoute
+  '/_authenticated/defense/opportunities': typeof AuthenticatedDefenseOpportunitiesRoute
+  '/_authenticated/defense/rfp': typeof AuthenticatedDefenseRfpRoute
+  '/_authenticated/defense/risk': typeof AuthenticatedDefenseRiskRoute
+  '/_authenticated/defense/threats': typeof AuthenticatedDefenseThreatsRoute
   '/_authenticated/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/_authenticated/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -893,6 +990,7 @@ export interface FileRoutesById {
   '/_authenticated/academy/': typeof AuthenticatedAcademyIndexRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
+  '/_authenticated/defense/': typeof AuthenticatedDefenseIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
   '/_authenticated/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
   '/_authenticated/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
@@ -916,6 +1014,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/ai-defense'
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
@@ -984,6 +1083,14 @@ export interface FileRouteTypes {
     | '/admin/systems'
     | '/admin/users'
     | '/collections/$slug'
+    | '/defense/compliance'
+    | '/defense/evidence'
+    | '/defense/executive'
+    | '/defense/intel'
+    | '/defense/opportunities'
+    | '/defense/rfp'
+    | '/defense/risk'
+    | '/defense/threats'
     | '/settings/ai'
     | '/settings/profile'
     | '/vault/$assetId'
@@ -991,6 +1098,7 @@ export interface FileRouteTypes {
     | '/academy/'
     | '/admin/'
     | '/collections/'
+    | '/defense/'
     | '/vault/'
     | '/academy/courses/$courseId'
     | '/academy/learn/$courseId'
@@ -1012,6 +1120,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/ai-defense'
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
@@ -1078,6 +1187,14 @@ export interface FileRouteTypes {
     | '/admin/systems'
     | '/admin/users'
     | '/collections/$slug'
+    | '/defense/compliance'
+    | '/defense/evidence'
+    | '/defense/executive'
+    | '/defense/intel'
+    | '/defense/opportunities'
+    | '/defense/rfp'
+    | '/defense/risk'
+    | '/defense/threats'
     | '/settings/ai'
     | '/settings/profile'
     | '/vault/$assetId'
@@ -1085,6 +1202,7 @@ export interface FileRouteTypes {
     | '/academy'
     | '/admin'
     | '/collections'
+    | '/defense'
     | '/vault'
     | '/academy/courses/$courseId'
     | '/academy/learn/$courseId'
@@ -1107,6 +1225,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/ai-defense'
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
@@ -1175,6 +1294,14 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/systems'
     | '/_authenticated/admin/users'
     | '/_authenticated/collections/$slug'
+    | '/_authenticated/defense/compliance'
+    | '/_authenticated/defense/evidence'
+    | '/_authenticated/defense/executive'
+    | '/_authenticated/defense/intel'
+    | '/_authenticated/defense/opportunities'
+    | '/_authenticated/defense/rfp'
+    | '/_authenticated/defense/risk'
+    | '/_authenticated/defense/threats'
     | '/_authenticated/settings/ai'
     | '/_authenticated/settings/profile'
     | '/_authenticated/vault/$assetId'
@@ -1182,6 +1309,7 @@ export interface FileRouteTypes {
     | '/_authenticated/academy/'
     | '/_authenticated/admin/'
     | '/_authenticated/collections/'
+    | '/_authenticated/defense/'
     | '/_authenticated/vault/'
     | '/_authenticated/academy/courses/$courseId'
     | '/_authenticated/academy/learn/$courseId'
@@ -1205,6 +1333,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AiDefenseRoute: typeof AiDefenseRoute
   BusinessSystemsRoute: typeof BusinessSystemsRoute
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
@@ -1258,6 +1387,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-defense': {
+      id: '/ai-defense'
+      path: '/ai-defense'
+      fullPath: '/ai-defense'
+      preLoaderRoute: typeof AiDefenseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business-systems': {
@@ -1757,6 +1893,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCollectionsSlugRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/defense/': {
+      id: '/_authenticated/defense/'
+      path: '/defense'
+      fullPath: '/defense/'
+      preLoaderRoute: typeof AuthenticatedDefenseIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/defense/compliance': {
+      id: '/_authenticated/defense/compliance'
+      path: '/defense/compliance'
+      fullPath: '/defense/compliance'
+      preLoaderRoute: typeof AuthenticatedDefenseComplianceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/defense/evidence': {
+      id: '/_authenticated/defense/evidence'
+      path: '/defense/evidence'
+      fullPath: '/defense/evidence'
+      preLoaderRoute: typeof AuthenticatedDefenseEvidenceRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/defense/executive': {
+      id: '/_authenticated/defense/executive'
+      path: '/defense/executive'
+      fullPath: '/defense/executive'
+      preLoaderRoute: typeof AuthenticatedDefenseExecutiveRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/defense/intel': {
+      id: '/_authenticated/defense/intel'
+      path: '/defense/intel'
+      fullPath: '/defense/intel'
+      preLoaderRoute: typeof AuthenticatedDefenseIntelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/defense/opportunities': {
+      id: '/_authenticated/defense/opportunities'
+      path: '/defense/opportunities'
+      fullPath: '/defense/opportunities'
+      preLoaderRoute: typeof AuthenticatedDefenseOpportunitiesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/defense/rfp': {
+      id: '/_authenticated/defense/rfp'
+      path: '/defense/rfp'
+      fullPath: '/defense/rfp'
+      preLoaderRoute: typeof AuthenticatedDefenseRfpRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/defense/risk': {
+      id: '/_authenticated/defense/risk'
+      path: '/defense/risk'
+      fullPath: '/defense/risk'
+      preLoaderRoute: typeof AuthenticatedDefenseRiskRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/defense/threats': {
+      id: '/_authenticated/defense/threats'
+      path: '/defense/threats'
+      fullPath: '/defense/threats'
+      preLoaderRoute: typeof AuthenticatedDefenseThreatsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings/ai': {
       id: '/_authenticated/settings/ai'
       path: '/settings/ai'
@@ -2011,11 +2210,20 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
   AuthenticatedAcademyDashboardRoute: typeof AuthenticatedAcademyDashboardRoute
   AuthenticatedCollectionsSlugRoute: typeof AuthenticatedCollectionsSlugRoute
+  AuthenticatedDefenseComplianceRoute: typeof AuthenticatedDefenseComplianceRoute
+  AuthenticatedDefenseEvidenceRoute: typeof AuthenticatedDefenseEvidenceRoute
+  AuthenticatedDefenseExecutiveRoute: typeof AuthenticatedDefenseExecutiveRoute
+  AuthenticatedDefenseIntelRoute: typeof AuthenticatedDefenseIntelRoute
+  AuthenticatedDefenseOpportunitiesRoute: typeof AuthenticatedDefenseOpportunitiesRoute
+  AuthenticatedDefenseRfpRoute: typeof AuthenticatedDefenseRfpRoute
+  AuthenticatedDefenseRiskRoute: typeof AuthenticatedDefenseRiskRoute
+  AuthenticatedDefenseThreatsRoute: typeof AuthenticatedDefenseThreatsRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
   AuthenticatedVaultAssetIdRoute: typeof AuthenticatedVaultAssetIdRoute
   AuthenticatedAcademyIndexRoute: typeof AuthenticatedAcademyIndexRoute
   AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
+  AuthenticatedDefenseIndexRoute: typeof AuthenticatedDefenseIndexRoute
   AuthenticatedVaultIndexRoute: typeof AuthenticatedVaultIndexRoute
   AuthenticatedAcademyCoursesCourseIdRoute: typeof AuthenticatedAcademyCoursesCourseIdRoute
   AuthenticatedAcademyLearnCourseIdRoute: typeof AuthenticatedAcademyLearnCourseIdRoute
@@ -2050,11 +2258,21 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
   AuthenticatedAcademyDashboardRoute: AuthenticatedAcademyDashboardRoute,
   AuthenticatedCollectionsSlugRoute: AuthenticatedCollectionsSlugRoute,
+  AuthenticatedDefenseComplianceRoute: AuthenticatedDefenseComplianceRoute,
+  AuthenticatedDefenseEvidenceRoute: AuthenticatedDefenseEvidenceRoute,
+  AuthenticatedDefenseExecutiveRoute: AuthenticatedDefenseExecutiveRoute,
+  AuthenticatedDefenseIntelRoute: AuthenticatedDefenseIntelRoute,
+  AuthenticatedDefenseOpportunitiesRoute:
+    AuthenticatedDefenseOpportunitiesRoute,
+  AuthenticatedDefenseRfpRoute: AuthenticatedDefenseRfpRoute,
+  AuthenticatedDefenseRiskRoute: AuthenticatedDefenseRiskRoute,
+  AuthenticatedDefenseThreatsRoute: AuthenticatedDefenseThreatsRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
   AuthenticatedVaultAssetIdRoute: AuthenticatedVaultAssetIdRoute,
   AuthenticatedAcademyIndexRoute: AuthenticatedAcademyIndexRoute,
   AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
+  AuthenticatedDefenseIndexRoute: AuthenticatedDefenseIndexRoute,
   AuthenticatedVaultIndexRoute: AuthenticatedVaultIndexRoute,
   AuthenticatedAcademyCoursesCourseIdRoute:
     AuthenticatedAcademyCoursesCourseIdRoute,
@@ -2072,6 +2290,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AiDefenseRoute: AiDefenseRoute,
   BusinessSystemsRoute: BusinessSystemsRoute,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
