@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiDefenseRouteImport } from './routes/ai-defense'
 import { Route as BusinessSystemsRouteImport } from './routes/business-systems'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
@@ -126,6 +127,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiDefenseRoute = AiDefenseRouteImport.update({
+  id: '/ai-defense',
+  path: '/ai-defense',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessSystemsRoute = BusinessSystemsRouteImport.update({
@@ -688,6 +694,7 @@ const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-defense': typeof AiDefenseRoute
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -793,6 +800,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-defense': typeof AiDefenseRoute
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -898,6 +906,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/ai-defense': typeof AiDefenseRoute
   '/business-systems': typeof BusinessSystemsRoute
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -1005,6 +1014,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/ai-defense'
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
@@ -1110,6 +1120,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/ai-defense'
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
@@ -1214,6 +1225,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/ai-defense'
     | '/business-systems'
     | '/contact'
     | '/forgot-password'
@@ -1321,6 +1333,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AiDefenseRoute: typeof AiDefenseRoute
   BusinessSystemsRoute: typeof BusinessSystemsRoute
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
@@ -1374,6 +1387,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-defense': {
+      id: '/ai-defense'
+      path: '/ai-defense'
+      fullPath: '/ai-defense'
+      preLoaderRoute: typeof AiDefenseRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business-systems': {
@@ -2270,6 +2290,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AiDefenseRoute: AiDefenseRoute,
   BusinessSystemsRoute: BusinessSystemsRoute,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
