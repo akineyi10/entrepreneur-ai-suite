@@ -2163,6 +2163,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      defense_can_bootstrap: { Args: { _org: string }; Returns: boolean }
       defense_can_write: { Args: { _org: string }; Returns: boolean }
       defense_is_member: { Args: { _org: string }; Returns: boolean }
       get_asset_content: {
