@@ -25,6 +25,22 @@
 - [x] Copilot receives approved business context and contextual starters
 - [x] Analytics events for the activation funnel
 - [x] Typecheck clean; signed-in render check of dashboard, setup, roadmap, my-business (no console errors)
-- [ ] End-to-end setup → roadmap → milestone completion run (not executed: would write business data to a live customer account)
+- [x] End-to-end setup → roadmap → milestone completion run on two isolated QA accounts (desktop + mobile)
 - [x] Mobile render check of setup, roadmap, my-business, dashboard (no horizontal overflow, no console errors)
-- [ ] Paid/free entitlement boundary pass for the new flow
+- [ ] Paid entitlement boundary pass for the new flow (no safe paid test account; premium downloads remain server-verified and untouched by activation code)
+
+# Activation Engine V1 — QA & hardening
+
+- [x] Roadmap integrity: 5 goals × 6 stages generate 5–8 milestones; every mapped asset exists
+- [x] Adaptive qualification questions correct per goal; unrelated questions absent
+- [x] Cross-user isolation (read/update/delete/insert all blocked by RLS)
+- [x] Unauthenticated direct URLs redirect to /login?redirect=...
+- [x] Persistence across sign-out/sign-in; no data loss
+- [x] Duplicate-submission protection (pending guards + one-active-roadmap index; no duplicate rows observed)
+- [x] Goal change preserves previous roadmap, milestones and outputs (archived, not deleted)
+- [x] Setup edits offer "Save & keep current roadmap" instead of silently rebuilding it
+- [x] AI failure fallback: friendly copilot message, no raw error text, rest of workspace unaffected
+- [x] Empty states for dashboard, roadmap, my-business (no undefined/NaN/null)
+- [x] Performance: dashboard issues 10 distinct API reads, no duplicates or N+1
+- [x] Accessibility: labelled inputs, fieldset legends, visible focus, aria-labelled progress, status conveyed in text
+- [x] Regression smoke: vault, journey, goals, academy, store, billing, prompt-builder, notes, defense, achievements, my-library
