@@ -19,6 +19,8 @@ import {
   Sparkle,
   LifeBuoy,
   CalendarCheck,
+  Route,
+  Briefcase,
 } from "lucide-react";
 
 export interface NavItem {
@@ -31,6 +33,8 @@ export interface NavItem {
 const navGroups: { label: string; items: NavItem[] }[] = [
   { label: "Home", items: [{ title: "Dashboard", to: "/dashboard", icon: LayoutDashboard }] },
   { label: "Build", items: [
+    { title: "My Roadmap", to: "/roadmap", icon: Route },
+    { title: "My Business", to: "/my-business", icon: Briefcase },
     { title: "My Journey", to: "/journey", icon: CalendarCheck },
     { title: "Business Systems", to: "/business-systems", icon: Compass },
     { title: "AI Copilot", to: "/copilot", icon: Sparkles },
