@@ -2,17 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site/PageShell";
 import { Hero } from "@/components/home/Hero";
 import { ChooseYourGoal } from "@/components/home/ChooseYourGoal";
-import { Outcomes } from "@/components/home/Outcomes";
-import { FeaturedSystems } from "@/components/home/FeaturedSystems";
-import { FeaturedProduct } from "@/components/home/FeaturedProduct";
-import { HowItWorks } from "@/components/home/HowItWorks";
-import { WhyHub } from "@/components/home/WhyHub";
-import { Newsletter } from "@/components/home/Newsletter";
 import { VideoSection } from "@/components/home/VideoSection";
+import { HowThePlatformWorks, IntelligenceAndLearning, MembershipPreview, RealWorkflow, ResourceEcosystem, TrustAndFinalCta } from "@/components/home/PlatformStory";
 
-const title = "AI Business Hub™ — Work Smarter, Build Faster, Grow";
+const title = "AI Business Hub™ — AI Business Operating System";
 const description =
-  "Practical AI systems, frameworks, prompts, worksheets, and templates to help entrepreneurs plan, launch, grow, and scale a business.";
+  "A guided AI business operating system for entrepreneurs to plan, launch, grow and automate with practical systems and professional resources.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,12 +31,12 @@ function Index() {
       <Hero />
       <VideoSection />
       <ChooseYourGoal />
-      <Outcomes />
-      <FeaturedSystems />
-      <FeaturedProduct />
-      <HowItWorks />
-      <WhyHub />
-      <Newsletter />
+      <HowThePlatformWorks />
+      <ResourceEcosystem />
+      <RealWorkflow />
+      <IntelligenceAndLearning />
+      <MembershipPreview />
+      <TrustAndFinalCta />
     </PageShell>
   );
 }

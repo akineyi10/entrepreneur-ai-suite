@@ -10,8 +10,8 @@ export function ChooseYourGoal() {
     <Section
       id="choose-your-goal"
       eyebrow="Choose your goal"
-      title="Where do you want to take your business next?"
-      description="Pick a goal and we point you at the guided business system built for it."
+      title="What Do You Want to Accomplish?"
+      description="Choose an outcome and follow the guided system built to help you reach it."
       muted
     >
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

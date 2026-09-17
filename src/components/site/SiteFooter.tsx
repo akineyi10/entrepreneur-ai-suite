@@ -25,7 +25,7 @@ export function SiteFooter() {
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Helping entrepreneurs, professionals, creators, and small businesses build, launch,
-              grow, and scale using practical AI systems.
+               grow, and automate using guided AI business systems.
             </p>
             <a
               href="mailto:info@aibusinesshubcom.com"
@@ -40,14 +40,23 @@ export function SiteFooter() {
             <h2 className="font-display text-sm font-semibold text-ink">Explore</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
+                <Link to="/business-systems" className="rounded-md text-muted-foreground hover:text-primary">Business Systems</Link>
+              </li>
+              <li>
                 <Link to="/library" className="rounded-md text-muted-foreground hover:text-primary">
                   Library
                 </Link>
               </li>
               <li>
+                <Link to="/ai-defense" className="rounded-md text-muted-foreground hover:text-primary">Government, Security &amp; Compliance</Link>
+              </li>
+              <li>
                 <Link to="/products" className="rounded-md text-muted-foreground hover:text-primary">
                   Products
                 </Link>
+              </li>
+              <li>
+                <Link to="/responsible-ai" className="rounded-md text-muted-foreground hover:text-primary">Responsible AI</Link>
               </li>
               <li>
                 <Link to="/store" className="rounded-md text-muted-foreground hover:text-primary">
@@ -126,7 +135,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} AI Business Hub™. Work Smarter. Build Faster. Grow with AI.
+          © {new Date().getFullYear()} AI Business Hub™. Build Smarter. Grow Faster. Automate Everything.
         </div>
       </div>
     </footer>
