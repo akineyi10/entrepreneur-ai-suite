@@ -9,6 +9,9 @@ import { assets } from "@/data/assets";
 import { journeyDays } from "@/data/success";
 import { useAuth } from "@/hooks/use-auth";
 import { useJourney } from "@/lib/success/use-journey";
+import { NextActionCard } from "@/components/activation/NextActionCard";
+import { useActivationState, useBusinessOutputs } from "@/lib/activation/use-activation";
+import { goalLabel } from "@/lib/activation/catalog";
 import { useFavorites, useGoals, useProgress } from "@/lib/queries/user-data";
 
 const title = "Dashboard — AI Business Hub™";
