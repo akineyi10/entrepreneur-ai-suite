@@ -77,6 +77,20 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
             : c,
         ),
       );
+    } catch {
+      // AI assistance is optional: never surface a raw provider error, and never
+      // block the rest of the workspace when the copilot is unavailable.
+      const notice = makeMessage(
+        "assistant",
+        "The copilot is unavailable right now, so I couldn't answer that. Your roadmap, resources and saved outputs all still work — please try again in a moment.",
+      );
+      setConversations((prev) =>
+        prev.map((c) =>
+          c.id === withUser.id
+            ? { ...c, updatedAt: new Date().toISOString(), messages: [...c.messages, notice] }
+            : c,
+        ),
+      );
     } finally {
       setPending(false);
       inputRef.current?.focus();
