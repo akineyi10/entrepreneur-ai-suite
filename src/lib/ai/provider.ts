@@ -19,6 +19,20 @@ export const suggestedPrompts = [
   "What can I automate in my business first?",
 ];
 
+/** Starters that only appear when they make sense for the member's context. */
+export function contextualStarters(context: AiCompletionRequest["context"]): string[] {
+  const business = context.business;
+  if (!business) return suggestedPrompts;
+  const starters: string[] = [];
+  if (business.currentMilestone) starters.push(`Help me complete my next action: ${business.currentMilestone}`);
+  if (business.primaryGoal) starters.push(`Review my current strategy for ${business.primaryGoal.toLowerCase()}`);
+  if (business.primaryOffer) starters.push("Help me improve my offer");
+  if (!business.targetCustomer) starters.push("Help me define my ideal customer");
+  starters.push("What should I work on next?");
+  starters.push("Find the right resource for this step");
+  return starters.slice(0, 5);
+}
+
 function bullet(lines: string[]): string {
   return lines.map((l, i) => `${i + 1}. ${l}`).join("\n");
 }
@@ -97,14 +111,33 @@ function contextBlock(request: AiCompletionRequest): string {
     products: ctx.products,
   }).slice(0, 6);
 
+  const business = ctx.business;
+  const businessLines = business
+    ? [
+        "Member business (entered by the member — treat as facts, never overwrite):",
+        business.businessName ? `- Business: ${business.businessName}` : "- Business name: not chosen yet",
+        business.industry ? `- Industry: ${business.industry}` : null,
+        business.stage ? `- Stage: ${business.stage}` : null,
+        business.targetCustomer ? `- Target customer: ${business.targetCustomer}` : null,
+        business.primaryOffer ? `- Offer: ${business.primaryOffer}` : null,
+        business.primaryGoal ? `- Primary goal: ${business.primaryGoal}` : null,
+        business.currentMilestone ? `- Current milestone: ${business.currentMilestone}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n")
+    : "";
+
   return [
+    businessLines,
     system ? `Active business system: ${system.title} — outcome: ${system.outcome}.` : "No business system selected yet.",
     ctx.goals.length ? `Member goals: ${ctx.goals.join(", ")}.` : "No goals selected yet.",
     hits.length
       ? `Relevant hub assets:\n${hits.map((h) => `- ${h.title} (${h.badge})`).join("\n")}`
       : "No closely matching hub assets found.",
     "Recommend only assets, systems or products listed above; never invent titles.",
-  ].join("\n\n");
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 /** Live reasoning through the Lovable AI gateway (server-side, key never ships). */

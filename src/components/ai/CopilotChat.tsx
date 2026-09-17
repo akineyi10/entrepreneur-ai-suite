@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { PreviewBadge } from "./PreviewBadge";
 import { conversationTitle, useConversations, type Conversation } from "@/lib/ai/conversations";
-import { COPILOT_SYSTEM_PROMPT, resolveProvider, suggestedPrompts } from "@/lib/ai/provider";
+import { COPILOT_SYSTEM_PROMPT, contextualStarters, resolveProvider } from "@/lib/ai/provider";
 import { useAiSettings } from "@/lib/ai/settings";
 import { makeMessage, type CopilotContext } from "@/lib/ai/types";
 
@@ -67,7 +67,7 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
         model: settings.model,
         context: settings.useBusinessContext
           ? context
-          : { ...context, goals: [], favorites: [] },
+          : { ...context, goals: [], favorites: [], business: null },
       });
       const assistant = makeMessage("assistant", result.content);
       setConversations((prev) =>
@@ -158,7 +158,7 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
                 your vault assets, systems and saved goals.
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
-                {suggestedPrompts.map((p) => (
+                {contextualStarters(context).map((p) => (
                   <li key={p}>
                     <button
                       type="button"

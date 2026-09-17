@@ -23,7 +23,27 @@ export type AnalyticsEvent =
   | "add_to_cart"
   | "remove_from_cart"
   | "subscription_start"
-  | "purchase";
+  | "purchase"
+  // Activation Engine funnel
+  | "onboarding_started"
+  | "business_profile_created"
+  | "business_profile_updated"
+  | "assessment_started"
+  | "assessment_completed"
+  | "primary_goal_selected"
+  | "primary_goal_changed"
+  | "goal_qualification_completed"
+  | "roadmap_generated"
+  | "roadmap_viewed"
+  | "next_action_viewed"
+  | "next_action_started"
+  | "next_action_completed"
+  | "milestone_completed"
+  | "asset_opened_from_roadmap"
+  | "copilot_opened_from_roadmap"
+  | "business_output_saved"
+  | "business_output_updated"
+  | "roadmap_completed";
 
 type Props = Record<string, string | number | boolean | undefined>;
 
