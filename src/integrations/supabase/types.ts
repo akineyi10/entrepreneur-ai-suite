@@ -166,6 +166,165 @@ export type Database = {
         }
         Relationships: []
       }
+      business_assessments: {
+        Row: {
+          areas: Json
+          completed_at: string | null
+          created_at: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          areas?: Json
+          completed_at?: string | null
+          created_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          areas?: Json
+          completed_at?: string | null
+          created_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      business_outputs: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          milestone_id: string | null
+          output_type: string
+          roadmap_id: string | null
+          source: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          content?: string
+          created_at?: string
+          id?: string
+          milestone_id?: string | null
+          output_type?: string
+          roadmap_id?: string | null
+          source?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          milestone_id?: string | null
+          output_type?: string
+          roadmap_id?: string | null
+          source?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "business_outputs_milestone_id_fkey"
+            columns: ["milestone_id"]
+            isOneToOne: false
+            referencedRelation: "roadmap_milestones"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "business_outputs_roadmap_id_fkey"
+            columns: ["roadmap_id"]
+            isOneToOne: false
+            referencedRelation: "roadmaps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      business_profiles: {
+        Row: {
+          acquisition_channel: string | null
+          biggest_obstacle: string | null
+          business_model: string | null
+          business_name: string | null
+          business_stage: string | null
+          created_at: string
+          customer_problem: string | null
+          growth_challenge: string | null
+          has_business_name: boolean
+          industry: string | null
+          market_location: string | null
+          offer_status: string | null
+          pricing_status: string | null
+          primary_objective: string | null
+          primary_offer: string | null
+          qualification: Json
+          revenue_model: string | null
+          revenue_stage: string | null
+          setup_completed_at: string | null
+          target_customer: string | null
+          target_timeframe: string | null
+          updated_at: string
+          user_id: string
+          website: string | null
+        }
+        Insert: {
+          acquisition_channel?: string | null
+          biggest_obstacle?: string | null
+          business_model?: string | null
+          business_name?: string | null
+          business_stage?: string | null
+          created_at?: string
+          customer_problem?: string | null
+          growth_challenge?: string | null
+          has_business_name?: boolean
+          industry?: string | null
+          market_location?: string | null
+          offer_status?: string | null
+          pricing_status?: string | null
+          primary_objective?: string | null
+          primary_offer?: string | null
+          qualification?: Json
+          revenue_model?: string | null
+          revenue_stage?: string | null
+          setup_completed_at?: string | null
+          target_customer?: string | null
+          target_timeframe?: string | null
+          updated_at?: string
+          user_id: string
+          website?: string | null
+        }
+        Update: {
+          acquisition_channel?: string | null
+          biggest_obstacle?: string | null
+          business_model?: string | null
+          business_name?: string | null
+          business_stage?: string | null
+          created_at?: string
+          customer_problem?: string | null
+          growth_challenge?: string | null
+          has_business_name?: boolean
+          industry?: string | null
+          market_location?: string | null
+          offer_status?: string | null
+          pricing_status?: string | null
+          primary_objective?: string | null
+          primary_offer?: string | null
+          qualification?: Json
+          revenue_model?: string | null
+          revenue_stage?: string | null
+          setup_completed_at?: string | null
+          target_customer?: string | null
+          target_timeframe?: string | null
+          updated_at?: string
+          user_id?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
       business_system_steps: {
         Row: {
           asset_id: string | null
@@ -1926,6 +2085,107 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      roadmap_milestones: {
+        Row: {
+          asset_ids: string[]
+          completed_at: string | null
+          created_at: string
+          description: string
+          estimated_minutes: number
+          id: string
+          milestone_key: string
+          output_type: string | null
+          position: number
+          roadmap_id: string
+          status: string
+          system_slug: string | null
+          title: string
+          updated_at: string
+          user_id: string
+          why_it_matters: string
+        }
+        Insert: {
+          asset_ids?: string[]
+          completed_at?: string | null
+          created_at?: string
+          description?: string
+          estimated_minutes?: number
+          id?: string
+          milestone_key?: string
+          output_type?: string | null
+          position?: number
+          roadmap_id: string
+          status?: string
+          system_slug?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+          why_it_matters?: string
+        }
+        Update: {
+          asset_ids?: string[]
+          completed_at?: string | null
+          created_at?: string
+          description?: string
+          estimated_minutes?: number
+          id?: string
+          milestone_key?: string
+          output_type?: string | null
+          position?: number
+          roadmap_id?: string
+          status?: string
+          system_slug?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+          why_it_matters?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "roadmap_milestones_roadmap_id_fkey"
+            columns: ["roadmap_id"]
+            isOneToOne: false
+            referencedRelation: "roadmaps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      roadmaps: {
+        Row: {
+          business_stage: string | null
+          created_at: string
+          goal_id: string
+          id: string
+          status: string
+          system_slug: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          business_stage?: string | null
+          created_at?: string
+          goal_id: string
+          id?: string
+          status?: string
+          system_slug?: string | null
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          business_stage?: string | null
+          created_at?: string
+          goal_id?: string
+          id?: string
+          status?: string
+          system_slug?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       subscription_plans: {
         Row: {
