@@ -53,15 +53,24 @@ function DashboardPage() {
 
   return (
     <AppShell title={`Welcome back, ${firstName}`} description="Your next action and the resources that support it.">
-      {!profile?.onboarding_completed_at && <section className="mb-6 flex flex-wrap items-center justify-between gap-4 border-l-4 border-primary bg-background p-5 shadow-soft"><div><h2 className="font-semibold text-ink">Set your direction</h2><p className="mt-1 text-sm text-muted-foreground">Answer three questions to receive a roadmap around your goal.</p></div><Button asChild><Link to="/onboarding">Personalise my workspace<ArrowRight className="size-4" aria-hidden="true" /></Link></Button></section>}
-
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
-        <section aria-labelledby="next-action" className="bg-ink p-7 shadow-soft">
-          <p className="text-xs font-semibold uppercase text-sky">Recommended next action</p>
-          <h2 id="next-action" className="mt-3 text-2xl font-semibold text-background">{nextJourneyDay ? `${activeJourney ? "Continue" : "Begin"} your 7-Day Journey` : activeGoal ? `Continue: ${goalLabels[activeGoal.goal_id] ?? activeGoal.goal_id}` : "Choose your first business goal"}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-background/75">{nextJourneyDay ? `Day ${nextJourneyDay.day.day}: ${nextJourneyDay.day.task}` : activeGoal ? "Open the guided Business Systems and choose the next resource for this outcome." : "Your goal connects recommendations, systems and progress across the platform."}</p>
-          <Button asChild variant="secondary" className="mt-6"><Link to={nextJourneyDay ? "/journey" : activeGoal ? "/business-systems" : "/goals"}>{nextJourneyDay ? activeJourney ? "Continue Journey" : "Begin Your 7-Day Journey" : activeGoal ? "Open Business Systems" : "Choose Your Goal"}<ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
-        </section>
+        {!activation.setupComplete ? (
+          <section aria-labelledby="next-action" className="bg-ink p-7 shadow-soft">
+            <p className="text-xs font-semibold uppercase text-sky">Start here</p>
+            <h2 id="next-action" className="mt-3 text-2xl font-semibold text-background">Complete your business setup</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-background/75">Tell us a little about your business so AI Business Hub can build your personalised roadmap. It takes a few minutes.</p>
+            <Button asChild variant="secondary" className="mt-6"><Link to="/setup">Continue setup<ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
+          </section>
+        ) : roadmap.current ? (
+          <NextActionCard milestone={roadmap.current} position={roadmap.current.position + 1} total={roadmap.total} />
+        ) : (
+          <section aria-labelledby="next-action" className="bg-ink p-7 shadow-soft">
+            <p className="text-xs font-semibold uppercase text-sky">Your roadmap</p>
+            <h2 id="next-action" className="mt-3 text-2xl font-semibold text-background">{roadmap.roadmap ? "Roadmap complete" : "Create your roadmap"}</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-background/75">{roadmap.roadmap ? "Every milestone on this roadmap is done. Choose a new primary goal when you're ready." : "Choose your primary goal and we'll sequence the milestones and resources for it."}</p>
+            <Button asChild variant="secondary" className="mt-6"><Link to={roadmap.roadmap ? "/roadmap" : "/setup"}>{roadmap.roadmap ? "Open my roadmap" : "Create my roadmap"}<ArrowRight className="size-4" aria-hidden="true" /></Link></Button>
+          </section>
+        )}
         <section aria-labelledby="continue-heading" className="border border-border bg-background p-6 shadow-soft"><h2 id="continue-heading" className="text-lg font-semibold text-ink">Continue where you left off</h2>{latestAsset ? <><p className="mt-4 text-sm font-semibold text-ink">{latestAsset.title}</p><p className="mt-1 text-sm text-muted-foreground">{latest?.progress ?? 0}% complete</p><Progress value={latest?.progress ?? 0} className="mt-3 h-1.5" /><Button asChild variant="outline" className="mt-5"><Link to="/vault/$assetId" params={{ assetId: latestAsset.id }}>Continue resource</Link></Button></> : <><p className="mt-3 text-sm text-muted-foreground">No active resource yet. Start with the guided journey to create your first progress record.</p><Button asChild variant="outline" className="mt-5"><Link to="/journey">Start Journey</Link></Button></>}</section>
       </div>
 
