@@ -36,9 +36,6 @@ function DashboardPage() {
   const progress = useProgress();
   const favorites = useFavorites();
   const journey = useJourney();
-  const activeGoal = goals.goals.find((goal) => goal.selected);
-  const activeJourney = journey.completed > 0 && journey.percent < 100;
-  const nextJourneyDay = journey.percent < 100 ? journey.currentDay : undefined;
   const completedAssets = progress.records.filter((record) => record.entity_type === "asset" && (record.status === "completed" || record.progress >= 100));
   const recentRecords = [...progress.records].sort((a, b) => b.updated_at.localeCompare(a.updated_at));
   const recentAssetIds = recentRecords.filter((record) => record.entity_type === "asset").map((record) => record.entity_id);
@@ -74,7 +71,51 @@ function DashboardPage() {
         <section aria-labelledby="continue-heading" className="border border-border bg-background p-6 shadow-soft"><h2 id="continue-heading" className="text-lg font-semibold text-ink">Continue where you left off</h2>{latestAsset ? <><p className="mt-4 text-sm font-semibold text-ink">{latestAsset.title}</p><p className="mt-1 text-sm text-muted-foreground">{latest?.progress ?? 0}% complete</p><Progress value={latest?.progress ?? 0} className="mt-3 h-1.5" /><Button asChild variant="outline" className="mt-5"><Link to="/vault/$assetId" params={{ assetId: latestAsset.id }}>Continue resource</Link></Button></> : <><p className="mt-3 text-sm text-muted-foreground">No active resource yet. Start with the guided journey to create your first progress record.</p><Button asChild variant="outline" className="mt-5"><Link to="/journey">Start Journey</Link></Button></>}</section>
       </div>
 
-      <section aria-labelledby="goals-heading" className="mt-8"><div className="flex items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase text-primary">Choose your outcome</p><h2 id="goals-heading" className="mt-1 text-xl font-semibold text-ink">What do you want to accomplish?</h2></div><Link to="/goals" className="text-sm font-semibold text-primary hover:underline">Manage goals</Link></div><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">{Object.entries(goalLabels).map(([id, label]) => { const selected = goals.goals.some((goal) => goal.goal_id === id && goal.selected); return <Link key={id} to="/goals" className={`border p-4 text-sm font-semibold transition-colors ${selected ? "border-primary bg-primary/5 text-primary" : "border-border bg-background text-ink hover:border-primary/40"}`}><Target className="mb-3 size-4" aria-hidden="true" />{label}{selected && <span className="mt-2 block text-xs font-normal text-muted-foreground">Current goal</span>}</Link>; })}</div></section>
+      {roadmap.roadmap ? (
+        <section aria-labelledby="roadmap-heading" className="mt-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase text-primary">{goalLabel(roadmap.roadmap.goal_id)}</p>
+              <h2 id="roadmap-heading" className="mt-1 text-xl font-semibold text-ink">Your roadmap</h2>
+            </div>
+            <p className="text-sm text-muted-foreground">{roadmap.completed} of {roadmap.total} milestones completed · {roadmap.percent}%</p>
+          </div>
+          <Progress value={roadmap.percent} className="mt-3 h-1.5" aria-label={`Roadmap progress: ${roadmap.percent}% complete`} />
+          <ol className="mt-4 grid gap-2 sm:grid-cols-2">
+            {roadmap.milestones.map((milestone) => {
+              const done = milestone.status === "completed";
+              const active = roadmap.current?.id === milestone.id;
+              return (
+                <li key={milestone.id}>
+                  <Link to="/roadmap/$milestoneId" params={{ milestoneId: milestone.id }} className={`flex items-center gap-3 border p-3 text-sm transition-colors ${active ? "border-primary bg-primary/5 text-primary" : "border-border bg-background text-ink hover:border-primary/40"}`}>
+                    {done ? <CheckCircle2 className="size-4 text-success" aria-hidden="true" /> : <Target className="size-4 text-muted-foreground" aria-hidden="true" />}
+                    <span className="min-w-0 truncate font-medium">{milestone.position + 1}. {milestone.title}</span>
+                    <span className="ml-auto shrink-0 text-xs text-muted-foreground">{done ? "Completed" : active ? "Current" : "Not started"}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          <Link to="/roadmap" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">View full roadmap</Link>
+        </section>
+      ) : null}
+
+      {outputs.outputs.length > 0 ? (
+        <section aria-labelledby="outputs-heading" className="mt-8">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="outputs-heading" className="text-xl font-semibold text-ink">Recent business outputs</h2>
+            <Link to="/my-business" className="text-sm font-semibold text-primary hover:underline">My Business</Link>
+          </div>
+          <ul className="mt-4 grid gap-3 md:grid-cols-3">
+            {outputs.outputs.slice(0, 3).map((output) => (
+              <li key={output.id} className="border border-border bg-background p-4">
+                <p className="text-sm font-semibold text-ink">{output.title}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{output.output_type} · updated {new Date(output.updated_at).toLocaleDateString()}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section aria-labelledby="journey-heading" className="mt-8 border-y border-border py-7"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase text-primary">Your journey</p><h2 id="journey-heading" className="mt-1 text-xl font-semibold text-ink">Start → Plan → Build → Grow → Automate → Measure</h2></div><p className="text-sm text-muted-foreground">{journey.completed} of {journey.total} onboarding days complete</p></div><div className="mt-6"><BusinessLifecycle compact /></div><Progress value={journey.percent} className="mt-6 h-1.5" /></section>
 
