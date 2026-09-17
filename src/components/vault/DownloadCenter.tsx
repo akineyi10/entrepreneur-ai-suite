@@ -7,6 +7,23 @@ import { downloadFilesFor } from "@/lib/content/asset-experience";
 import { buildAssetFile } from "@/utils/downloads.functions";
 
 /** Download centre with file metadata and a graceful placeholder. */
+export async function downloadAssetFile(asset: Asset) {
+  const result = await buildAssetFile({ data: { assetId: asset.id } });
+  if (!result.ok) {
+    toast.error("Download unavailable", { description: result.reason });
+    return false;
+  }
+  const blob = new Blob([result.content], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = result.filename;
+  link.click();
+  URL.revokeObjectURL(url);
+  track("asset_download", { asset_id: asset.id, format: "MD" });
+  return true;
+}
+
 export function DownloadCenter({ asset }: { asset: Asset }) {
   const files = downloadFilesFor(asset);
   const [pending, setPending] = useState(false);
@@ -14,19 +31,7 @@ export function DownloadCenter({ asset }: { asset: Asset }) {
   async function downloadMarkdown() {
     setPending(true);
     try {
-      const result = await buildAssetFile({ data: { assetId: asset.id } });
-      if (!result.ok) {
-        toast.error("Download unavailable", { description: result.reason });
-        return;
-      }
-      const blob = new Blob([result.content], { type: "text/markdown;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = result.filename;
-      link.click();
-      URL.revokeObjectURL(url);
-      track("asset_download", { asset_id: asset.id, format: "MD" });
+      await downloadAssetFile(asset);
     } catch {
       toast.error("Download failed", { description: "Please try again in a moment." });
     } finally {

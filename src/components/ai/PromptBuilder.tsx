@@ -182,7 +182,7 @@ export function PromptBuilder() {
       <section className="rounded-2xl border border-border bg-ink p-6 shadow-soft">
         <h2 className="font-display text-lg font-semibold text-background">Generated prompt</h2>
         <p className="mt-1 text-sm text-background/70">
-          Autosaved in this browser. Paste it into the copilot or any model.
+          Autosaved in this browser. Review the prompt before using it in Copilot or another AI model, and verify important outputs.
         </p>
         <pre className="mt-5 max-h-[24rem] overflow-auto whitespace-pre-wrap rounded-xl bg-background/10 p-4 text-sm leading-relaxed text-background">
           {preview}

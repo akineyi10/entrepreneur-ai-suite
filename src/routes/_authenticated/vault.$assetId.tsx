@@ -32,7 +32,7 @@ function AssetDetailPage() {
   const assetResult = useQuery(assetQuery(assetId));
   const allAssets = useQuery(assetsQuery);
 
-  if (assetResult.isLoading) return <LoadingBlock label="Loading asset" />;
+if (assetResult.isLoading) return <AppShell title="Loading asset" description="Preparing the resource."><LoadingBlock label="Loading asset" /></AppShell>;
   if (assetResult.error)
     return (
       <AppShell title="Asset" description="Something went wrong.">

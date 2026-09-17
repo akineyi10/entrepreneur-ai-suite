@@ -150,7 +150,7 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
           <PreviewBadge />
         </div>
 
-        <div className="mt-5 flex-1 space-y-4 overflow-y-auto pr-1">
+        <div role="log" aria-live="polite" aria-relevant="additions" className="mt-5 flex-1 space-y-4 overflow-y-auto pr-1">
           {messages.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border p-6">
               <p className="text-sm text-muted-foreground">
@@ -225,6 +225,9 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
             <span className="sr-only">Send</span>
           </Button>
         </form>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          Conversations are saved in this browser. Your selected goals, progress and relevant Hub resources are sent as context when you message Copilot. Verify important AI-generated information before acting on it.
+        </p>
       </section>
     </div>
   );
