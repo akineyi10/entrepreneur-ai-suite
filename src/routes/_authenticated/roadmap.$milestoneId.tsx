@@ -96,6 +96,9 @@ function WorkspacePage() {
       if (announce) toast.error("Add your work before saving.");
       return false;
     }
+    // Idempotency guard: a second click while the first save is in flight would
+    // otherwise create a duplicate output for the same milestone.
+    if (outputs.save.isPending) return false;
     await outputs.save.mutateAsync({
       ...(existing ? { id: existing.id } : {}),
       title: milestone.output_type ?? milestone.title,

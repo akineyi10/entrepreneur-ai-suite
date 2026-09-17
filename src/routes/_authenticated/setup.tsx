@@ -422,6 +422,14 @@ function SetupPage() {
             ) : null}
           </div>
 
+          {step === 3 && hasActiveRoadmap ? (
+            <p className="mt-8 border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+              You already have an active roadmap. Save your changes to keep it and every completed step, or
+              refresh it to build a new roadmap from your updated answers. Refreshing keeps your previous
+              roadmap and completed work in your history.
+            </p>
+          ) : null}
+
           {step < 4 ? (
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
               <Button variant="outline" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
@@ -434,10 +442,21 @@ function SetupPage() {
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Button>
               ) : (
-                <Button onClick={() => void buildRoadmap()} disabled={pending || !goal}>
-                  {pending ? "Building your roadmap…" : "Create my roadmap"}
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Button>
+                <div className="flex flex-wrap gap-3">
+                  {hasActiveRoadmap ? (
+                    <Button variant="outline" onClick={() => void saveOnly()} disabled={pending || !goal}>
+                      {save.isPending ? "Saving…" : "Save & keep current roadmap"}
+                    </Button>
+                  ) : null}
+                  <Button onClick={() => void buildRoadmap()} disabled={pending || !goal}>
+                    {pending
+                      ? "Building your roadmap…"
+                      : hasActiveRoadmap
+                        ? "Refresh my roadmap"
+                        : "Create my roadmap"}
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Button>
+                </div>
               )}
             </div>
           ) : null}
