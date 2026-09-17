@@ -174,6 +174,18 @@ function SetupPage() {
     }
   };
 
+  /** Saves profile edits without touching an existing roadmap or its progress. */
+  const saveOnly = async () => {
+    try {
+      await persist();
+      toast.success("Your business details are saved. Your current roadmap and progress are unchanged.");
+      void navigate({ to: "/roadmap" });
+    } catch {
+      toast.error("We couldn't save your changes. Please try again.");
+    }
+  };
+
+  const hasActiveRoadmap = Boolean(roadmap.roadmap);
   const pending = save.isPending || roadmap.generate.isPending;
   const first = roadmap.milestones[0];
 
