@@ -113,6 +113,7 @@ function WorkspacePage() {
   };
 
   const completeStep = async () => {
+    if (roadmap.setMilestoneStatus.isPending || milestone.status === "completed") return;
     if (draft.trim()) await saveOutput(false);
     await roadmap.setMilestoneStatus.mutateAsync({ id: milestone.id, status: "completed" });
     track("next_action_completed", { milestone_type: milestone.milestone_key });
