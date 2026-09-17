@@ -67,7 +67,7 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
         model: settings.model,
         context: settings.useBusinessContext
           ? context
-          : { ...context, goals: [], favorites: [] },
+          : { ...context, goals: [], favorites: [], business: null },
       });
       const assistant = makeMessage("assistant", result.content);
       setConversations((prev) =>
