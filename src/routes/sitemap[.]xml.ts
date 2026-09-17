@@ -17,6 +17,8 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/products", changefreq: "weekly", priority: "0.8" },
   { path: "/library", changefreq: "weekly", priority: "0.8" },
   { path: "/business-systems", changefreq: "weekly", priority: "0.8" },
+  { path: "/ai-defense", changefreq: "monthly", priority: "0.7" },
+  { path: "/responsible-ai", changefreq: "monthly", priority: "0.6" },
   { path: "/resources", changefreq: "weekly", priority: "0.8" },
   { path: "/free-kit", changefreq: "monthly", priority: "0.7" },
   { path: "/prompt-pack", changefreq: "monthly", priority: "0.7" },

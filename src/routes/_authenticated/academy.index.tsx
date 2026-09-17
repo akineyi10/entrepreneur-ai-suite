@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, GraduationCap, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
-import { AcademySection, DemoNotice } from "@/components/academy/AcademyPrimitives";
+import { AcademySection } from "@/components/academy/AcademyPrimitives";
 import { CourseGrid } from "@/components/academy/CourseCard";
 import { PathCard } from "@/components/academy/PathCard";
 import { ContinueLearning } from "@/components/academy/ContinueLearning";
@@ -69,7 +69,7 @@ function AcademyHome() {
           >
             See learning paths
           </Link>
-          <DemoNotice>Demo progress is stored in this browser</DemoNotice>
+          <span className="text-xs text-muted-foreground">Learning progress is saved in this browser.</span>
         </div>
       </section>
 
@@ -111,12 +111,7 @@ function AcademyHome() {
       <AcademySection
         title="Recommended for you"
         description="Chosen from what you haven't started yet."
-        action={
-          <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-            <Sparkles className="size-3.5 text-primary" aria-hidden="true" />
-            Demo recommendation engine
-          </span>
-        }
+        action={<span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"><Sparkles className="size-3.5 text-primary" aria-hidden="true" />Based on courses not yet started</span>}
       >
         <CourseGrid items={recommended} />
       </AcademySection>
