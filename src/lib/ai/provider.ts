@@ -135,7 +135,10 @@ function contextBlock(request: AiCompletionRequest): string {
       ? `Relevant hub assets:\n${hits.map((h) => `- ${h.title} (${h.badge})`).join("\n")}`
       : "No closely matching hub assets found.",
     "Recommend only assets, systems or products listed above; never invent titles.",
-  ].join("\n\n");
+    "Recommend only assets, systems or products listed above; never invent titles.",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 /** Live reasoning through the Lovable AI gateway (server-side, key never ships). */
