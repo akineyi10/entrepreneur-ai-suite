@@ -26,6 +26,9 @@ const goalLabels: Record<string, string> = {
 
 function DashboardPage() {
   const { displayName, profile } = useAuth();
+  const activation = useActivationState();
+  const roadmap = activation.roadmap;
+  const outputs = useBusinessOutputs();
   const goals = useGoals();
   const progress = useProgress();
   const favorites = useFavorites();
