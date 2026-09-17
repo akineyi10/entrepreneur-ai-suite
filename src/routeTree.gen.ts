@@ -95,6 +95,8 @@ import { Route as AuthenticatedDefenseOpportunitiesRouteImport } from './routes/
 import { Route as AuthenticatedDefenseRfpRouteImport } from './routes/_authenticated/defense.rfp'
 import { Route as AuthenticatedDefenseRiskRouteImport } from './routes/_authenticated/defense.risk'
 import { Route as AuthenticatedDefenseThreatsRouteImport } from './routes/_authenticated/defense.threats'
+import { Route as AuthenticatedRoadmapIndexRouteImport } from './routes/_authenticated/roadmap.index'
+import { Route as AuthenticatedRoadmapMilestoneIdRouteImport } from './routes/_authenticated/roadmap.$milestoneId'
 import { Route as AuthenticatedSettingsAiRouteImport } from './routes/_authenticated/settings.ai'
 import { Route as AuthenticatedSettingsProfileRouteImport } from './routes/_authenticated/settings.profile'
 import { Route as AuthenticatedVaultIndexRouteImport } from './routes/_authenticated/vault.index'
@@ -580,6 +582,18 @@ const AuthenticatedDefenseThreatsRoute =
     path: '/defense/threats',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedRoadmapIndexRoute =
+  AuthenticatedRoadmapIndexRouteImport.update({
+    id: '/roadmap/',
+    path: '/roadmap/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRoadmapMilestoneIdRoute =
+  AuthenticatedRoadmapMilestoneIdRouteImport.update({
+    id: '/roadmap/$milestoneId',
+    path: '/roadmap/$milestoneId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSettingsAiRoute = AuthenticatedSettingsAiRouteImport.update({
   id: '/settings/ai',
   path: '/settings/ai',
@@ -785,6 +799,7 @@ export interface FileRoutesByFullPath {
   '/defense/rfp': typeof AuthenticatedDefenseRfpRoute
   '/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/defense/threats': typeof AuthenticatedDefenseThreatsRoute
+  '/roadmap/$milestoneId': typeof AuthenticatedRoadmapMilestoneIdRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -793,6 +808,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/defense/': typeof AuthenticatedDefenseIndexRoute
+  '/roadmap/': typeof AuthenticatedRoadmapIndexRoute
   '/vault/': typeof AuthenticatedVaultIndexRoute
   '/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
   '/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
@@ -891,6 +907,7 @@ export interface FileRoutesByTo {
   '/defense/rfp': typeof AuthenticatedDefenseRfpRoute
   '/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/defense/threats': typeof AuthenticatedDefenseThreatsRoute
+  '/roadmap/$milestoneId': typeof AuthenticatedRoadmapMilestoneIdRoute
   '/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -899,6 +916,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/collections': typeof AuthenticatedCollectionsIndexRoute
   '/defense': typeof AuthenticatedDefenseIndexRoute
+  '/roadmap': typeof AuthenticatedRoadmapIndexRoute
   '/vault': typeof AuthenticatedVaultIndexRoute
   '/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
   '/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
@@ -1001,6 +1019,7 @@ export interface FileRoutesById {
   '/_authenticated/defense/rfp': typeof AuthenticatedDefenseRfpRoute
   '/_authenticated/defense/risk': typeof AuthenticatedDefenseRiskRoute
   '/_authenticated/defense/threats': typeof AuthenticatedDefenseThreatsRoute
+  '/_authenticated/roadmap/$milestoneId': typeof AuthenticatedRoadmapMilestoneIdRoute
   '/_authenticated/settings/ai': typeof AuthenticatedSettingsAiRoute
   '/_authenticated/settings/profile': typeof AuthenticatedSettingsProfileRoute
   '/_authenticated/vault/$assetId': typeof AuthenticatedVaultAssetIdRoute
@@ -1009,6 +1028,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/collections/': typeof AuthenticatedCollectionsIndexRoute
   '/_authenticated/defense/': typeof AuthenticatedDefenseIndexRoute
+  '/_authenticated/roadmap/': typeof AuthenticatedRoadmapIndexRoute
   '/_authenticated/vault/': typeof AuthenticatedVaultIndexRoute
   '/_authenticated/academy/courses/$courseId': typeof AuthenticatedAcademyCoursesCourseIdRoute
   '/_authenticated/academy/learn/$courseId': typeof AuthenticatedAcademyLearnCourseIdRoute
@@ -1111,6 +1131,7 @@ export interface FileRouteTypes {
     | '/defense/rfp'
     | '/defense/risk'
     | '/defense/threats'
+    | '/roadmap/$milestoneId'
     | '/settings/ai'
     | '/settings/profile'
     | '/vault/$assetId'
@@ -1119,6 +1140,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/collections/'
     | '/defense/'
+    | '/roadmap/'
     | '/vault/'
     | '/academy/courses/$courseId'
     | '/academy/learn/$courseId'
@@ -1217,6 +1239,7 @@ export interface FileRouteTypes {
     | '/defense/rfp'
     | '/defense/risk'
     | '/defense/threats'
+    | '/roadmap/$milestoneId'
     | '/settings/ai'
     | '/settings/profile'
     | '/vault/$assetId'
@@ -1225,6 +1248,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/collections'
     | '/defense'
+    | '/roadmap'
     | '/vault'
     | '/academy/courses/$courseId'
     | '/academy/learn/$courseId'
@@ -1326,6 +1350,7 @@ export interface FileRouteTypes {
     | '/_authenticated/defense/rfp'
     | '/_authenticated/defense/risk'
     | '/_authenticated/defense/threats'
+    | '/_authenticated/roadmap/$milestoneId'
     | '/_authenticated/settings/ai'
     | '/_authenticated/settings/profile'
     | '/_authenticated/vault/$assetId'
@@ -1334,6 +1359,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/'
     | '/_authenticated/collections/'
     | '/_authenticated/defense/'
+    | '/_authenticated/roadmap/'
     | '/_authenticated/vault/'
     | '/_authenticated/academy/courses/$courseId'
     | '/_authenticated/academy/learn/$courseId'
@@ -1995,6 +2021,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDefenseThreatsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/roadmap/': {
+      id: '/_authenticated/roadmap/'
+      path: '/roadmap'
+      fullPath: '/roadmap/'
+      preLoaderRoute: typeof AuthenticatedRoadmapIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/roadmap/$milestoneId': {
+      id: '/_authenticated/roadmap/$milestoneId'
+      path: '/roadmap/$milestoneId'
+      fullPath: '/roadmap/$milestoneId'
+      preLoaderRoute: typeof AuthenticatedRoadmapMilestoneIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/settings/ai': {
       id: '/_authenticated/settings/ai'
       path: '/settings/ai'
@@ -2258,12 +2298,14 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDefenseRfpRoute: typeof AuthenticatedDefenseRfpRoute
   AuthenticatedDefenseRiskRoute: typeof AuthenticatedDefenseRiskRoute
   AuthenticatedDefenseThreatsRoute: typeof AuthenticatedDefenseThreatsRoute
+  AuthenticatedRoadmapMilestoneIdRoute: typeof AuthenticatedRoadmapMilestoneIdRoute
   AuthenticatedSettingsAiRoute: typeof AuthenticatedSettingsAiRoute
   AuthenticatedSettingsProfileRoute: typeof AuthenticatedSettingsProfileRoute
   AuthenticatedVaultAssetIdRoute: typeof AuthenticatedVaultAssetIdRoute
   AuthenticatedAcademyIndexRoute: typeof AuthenticatedAcademyIndexRoute
   AuthenticatedCollectionsIndexRoute: typeof AuthenticatedCollectionsIndexRoute
   AuthenticatedDefenseIndexRoute: typeof AuthenticatedDefenseIndexRoute
+  AuthenticatedRoadmapIndexRoute: typeof AuthenticatedRoadmapIndexRoute
   AuthenticatedVaultIndexRoute: typeof AuthenticatedVaultIndexRoute
   AuthenticatedAcademyCoursesCourseIdRoute: typeof AuthenticatedAcademyCoursesCourseIdRoute
   AuthenticatedAcademyLearnCourseIdRoute: typeof AuthenticatedAcademyLearnCourseIdRoute
@@ -2308,12 +2350,14 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDefenseRfpRoute: AuthenticatedDefenseRfpRoute,
   AuthenticatedDefenseRiskRoute: AuthenticatedDefenseRiskRoute,
   AuthenticatedDefenseThreatsRoute: AuthenticatedDefenseThreatsRoute,
+  AuthenticatedRoadmapMilestoneIdRoute: AuthenticatedRoadmapMilestoneIdRoute,
   AuthenticatedSettingsAiRoute: AuthenticatedSettingsAiRoute,
   AuthenticatedSettingsProfileRoute: AuthenticatedSettingsProfileRoute,
   AuthenticatedVaultAssetIdRoute: AuthenticatedVaultAssetIdRoute,
   AuthenticatedAcademyIndexRoute: AuthenticatedAcademyIndexRoute,
   AuthenticatedCollectionsIndexRoute: AuthenticatedCollectionsIndexRoute,
   AuthenticatedDefenseIndexRoute: AuthenticatedDefenseIndexRoute,
+  AuthenticatedRoadmapIndexRoute: AuthenticatedRoadmapIndexRoute,
   AuthenticatedVaultIndexRoute: AuthenticatedVaultIndexRoute,
   AuthenticatedAcademyCoursesCourseIdRoute:
     AuthenticatedAcademyCoursesCourseIdRoute,
