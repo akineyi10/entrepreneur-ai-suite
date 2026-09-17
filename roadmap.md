@@ -26,4 +26,5 @@
 - [x] Analytics events for the activation funnel
 - [x] Typecheck clean; signed-in render check of dashboard, setup, roadmap, my-business (no console errors)
 - [ ] End-to-end setup → roadmap → milestone completion run (not executed: would write business data to a live customer account)
-- [ ] Paid/free entitlement boundary and mobile end-to-end pass for the new flow
+- [x] Mobile render check of setup, roadmap, my-business, dashboard (no horizontal overflow, no console errors)
+- [ ] Paid/free entitlement boundary pass for the new flow
