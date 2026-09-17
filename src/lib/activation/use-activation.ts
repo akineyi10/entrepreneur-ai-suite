@@ -204,7 +204,11 @@ export function useRoadmap() {
   const generate = useMutation({
     mutationFn: async (input: { goalId: string; stage: string | null; title?: string; assessment?: AssessmentAreas }) => {
       if (!userId) throw new Error("You need to be signed in.");
-      const plan = generateRoadmap({ goalId: input.goalId, stage: input.stage, assessment: input.assessment });
+      const plan = generateRoadmap(
+        input.assessment
+          ? { goalId: input.goalId, stage: input.stage, assessment: input.assessment }
+          : { goalId: input.goalId, stage: input.stage },
+      );
       if (!plan) throw new Error("no-mapping");
 
       // Preserve history: archive the previous active roadmap, never delete it.
