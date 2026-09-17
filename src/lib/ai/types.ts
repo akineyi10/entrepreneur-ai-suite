@@ -11,6 +11,17 @@ export interface AiMessage {
   createdAt: string;
 }
 
+/** Customer-approved business facts. Only what the member entered themselves. */
+export interface CopilotBusinessContext {
+  businessName: string | null;
+  industry: string | null;
+  stage: string | null;
+  targetCustomer: string | null;
+  primaryOffer: string | null;
+  primaryGoal: string | null;
+  currentMilestone: string | null;
+}
+
 /** Everything the copilot is allowed to reason about. */
 export interface CopilotContext {
   assets: Asset[];
@@ -18,6 +29,7 @@ export interface CopilotContext {
   products: Product[];
   goals: string[];
   favorites: string[];
+  business: CopilotBusinessContext | null;
 }
 
 export interface AiCompletionRequest {
