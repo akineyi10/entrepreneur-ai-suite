@@ -8,7 +8,7 @@ import { difficultyOf, estimatedTime } from "@/data/asset-meta";
 import type { Asset } from "@/data/assets";
 import { AssetProgress } from "@/components/vault/AssetProgress";
 import { AssetShelf } from "@/components/vault/AssetShelf";
-import { DownloadCenter } from "@/components/vault/DownloadCenter";
+import { DownloadCenter, downloadAssetFile } from "@/components/vault/DownloadCenter";
 import { KnowledgeGraph } from "@/components/vault/KnowledgeGraph";
 import { RelatedAssets } from "@/components/vault/RelatedAssets";
 import { RelatedContent } from "@/components/vault/RelatedContent";
@@ -42,6 +42,18 @@ function Block({ heading, children }: { heading: string; children: React.ReactNo
 export function AssetDetailActions({ asset }: { asset: Asset }) {
   const { ids: favorites, toggle } = useFavorites();
   const favorite = favorites.includes(asset.id);
+  const download = async () => {
+    if (asset.downloadUrl) {
+      track("asset_download", { asset_id: asset.id, surface: "detail-header" });
+      window.open(asset.downloadUrl, "_blank", "noopener");
+      return;
+    }
+    try {
+      await downloadAssetFile(asset);
+    } catch {
+      toast.error("Download failed", { description: "Please try again in a moment." });
+    }
+  };
 
   const share = async () => {
     const url = assetShareUrl(asset);
@@ -84,14 +96,7 @@ export function AssetDetailActions({ asset }: { asset: Asset }) {
       </Button>
       <Button
         className="rounded-xl"
-        onClick={() => {
-          track("asset_download", { asset_id: asset.id, surface: "detail-header" });
-          return asset.downloadUrl
-            ? window.open(asset.downloadUrl, "_blank", "noopener")
-            : toast.success("Download requested", {
-                description: "Demo behaviour — file delivery is not connected yet.",
-              });
-        }}
+        onClick={() => void download()}
       >
         <Download className="size-4" aria-hidden="true" />
         <span className="hidden sm:inline">Download</span>
@@ -317,7 +322,7 @@ export function AssetDetailTemplate({ asset, pool }: { asset: Asset; pool: Asset
                 <Link to="/dashboard">Open workspace</Link>
               </Button>
               <Button asChild variant="outline" className="rounded-xl">
-                <Link to="/store">Browse products</Link>
+                <Link to="/copilot">Ask AI Copilot</Link>
               </Button>
             </div>
           </section>

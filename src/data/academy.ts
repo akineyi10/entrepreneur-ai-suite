@@ -116,7 +116,7 @@ function buildModules(courseId: string, blueprint: [string, string[]][]): Module
           `In this lesson you'll break down ${title.toLowerCase()} into a repeatable move you can run this week.`,
           "Start with the outcome you want, then work backwards to the smallest system that produces it. Most entrepreneurs over-build here — resist that.",
           "Use the downloads panel to grab the matching worksheet, fill it in as you watch, and capture what you'd change in your notes.",
-          "When you're done, mark the lesson complete and continue. Progress is tracked in this browser for the demo.",
+          "When you're done, mark the lesson complete and continue. Progress is saved in this browser.",
         ],
       };
     }),
@@ -138,7 +138,7 @@ function instructor(name: string, role: string, bio: string): Instructor {
 const hostA = instructor(
   "Academy Faculty",
   "AI Business Hub™ curriculum team",
-  "Placeholder instructor profile. Course faculty bios, headshots and credentials are managed from the Academy admin in a later wave.",
+  "The AI Business Hub curriculum team develops practical lessons that connect business concepts to guided systems, resources and action.",
 );
 
 interface CourseSeed {

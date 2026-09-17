@@ -55,7 +55,7 @@ export function isNewAsset(asset: Asset, now: Date = new Date()): boolean {
   return (now.getTime() - published) / 86_400_000 <= NEW_WINDOW_DAYS;
 }
 
-/** Deterministic stand-in for view/download counters until telemetry lands. */
+/** Deterministic relevance tie-breaker; never presented as customer usage telemetry. */
 export function popularityScore(asset: Asset): number {
   const seed = Number(asset.id.replace(/\D/g, "")) || 1;
   return (asset.featured ? 400 : 0) + ((seed * 37) % 260) + asset.related.length * 12;
@@ -67,8 +67,8 @@ export const ASSET_SORTS = {
   recommended: "Recommended",
   newest: "Newest",
   featured: "Featured",
-  most_viewed: "Most viewed",
-  most_downloaded: "Most downloaded",
+  most_viewed: "Popular picks",
+  most_downloaded: "Download-ready first",
   quickest: "Quickest first",
   alpha: "A–Z",
 } as const;

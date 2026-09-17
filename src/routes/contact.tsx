@@ -23,6 +23,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/contact" }],
   }),
   component: ContactPage,
 });
@@ -155,15 +156,16 @@ function ContactPage() {
             <div id="privacy" className="scroll-mt-28 rounded-2xl border border-border bg-card p-7 shadow-soft">
               <h2 className="text-lg font-semibold text-ink">Privacy</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Messages sent through this form are stored securely and used only to respond to your
-                enquiry. We never sell or share your details.
+                Messages sent through this form are used to respond to your enquiry and provide
+                support. Do not include passwords, payment details, or other sensitive information.
               </p>
             </div>
             <div id="terms" className="scroll-mt-28 rounded-2xl border border-border bg-card p-7 shadow-soft">
               <h2 className="text-lg font-semibold text-ink">Terms</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                All content shown in the dashboard and vault is demo data provided for evaluation of
-                the platform experience.
+                AI Business Hub resources are provided for education and business planning. They do
+                not replace legal, financial, tax, cybersecurity, or regulatory advice. Access to
+                premium content remains subject to the membership or purchase terms shown at checkout.
               </p>
             </div>
           </div>

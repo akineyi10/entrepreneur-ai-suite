@@ -25,6 +25,7 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as PromptPackRouteImport } from './routes/prompt-pack'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ResponsibleAiRouteImport } from './routes/responsible-ai'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VisionWorksheetRouteImport } from './routes/vision-worksheet'
 import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
@@ -192,6 +193,11 @@ const RegisterRoute = RegisterRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResponsibleAiRoute = ResponsibleAiRouteImport.update({
+  id: '/responsible-ai',
+  path: '/responsible-ai',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -707,6 +713,7 @@ export interface FileRoutesByFullPath {
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/responsible-ai': typeof ResponsibleAiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vision-worksheet': typeof VisionWorksheetRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -813,6 +820,7 @@ export interface FileRoutesByTo {
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/responsible-ai': typeof ResponsibleAiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vision-worksheet': typeof VisionWorksheetRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -919,6 +927,7 @@ export interface FileRoutesById {
   '/prompt-pack': typeof PromptPackRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/responsible-ai': typeof ResponsibleAiRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vision-worksheet': typeof VisionWorksheetRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
@@ -1027,6 +1036,7 @@ export interface FileRouteTypes {
     | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/responsible-ai'
     | '/sitemap.xml'
     | '/vision-worksheet'
     | '/.mcp/list-tools'
@@ -1133,6 +1143,7 @@ export interface FileRouteTypes {
     | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/responsible-ai'
     | '/sitemap.xml'
     | '/vision-worksheet'
     | '/.mcp/list-tools'
@@ -1238,6 +1249,7 @@ export interface FileRouteTypes {
     | '/prompt-pack'
     | '/register'
     | '/reset-password'
+    | '/responsible-ai'
     | '/sitemap.xml'
     | '/vision-worksheet'
     | '/.mcp/list-tools'
@@ -1346,6 +1358,7 @@ export interface RootRouteChildren {
   PromptPackRoute: typeof PromptPackRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ResponsibleAiRoute: typeof ResponsibleAiRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VisionWorksheetRoute: typeof VisionWorksheetRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
@@ -1478,6 +1491,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/responsible-ai': {
+      id: '/responsible-ai'
+      path: '/responsible-ai'
+      fullPath: '/responsible-ai'
+      preLoaderRoute: typeof ResponsibleAiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -2303,6 +2323,7 @@ const rootRouteChildren: RootRouteChildren = {
   PromptPackRoute: PromptPackRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ResponsibleAiRoute: ResponsibleAiRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VisionWorksheetRoute: VisionWorksheetRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,

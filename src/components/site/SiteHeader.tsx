@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, ShoppingCart, Sparkles, X } from "lucide-react";
+import { ChevronDown, Menu, ShoppingCart, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { useSignOut } from "@/hooks/use-sign-out";
@@ -8,16 +8,12 @@ import { useCart } from "@/lib/queries/cart";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "Home", to: "/" },
+  { label: "Platform", to: "/" },
   { label: "Business Systems", to: "/business-systems" },
-  { label: "AI Defense", to: "/ai-defense" },
-  { label: "Library", to: "/library" },
-
-  { label: "Store", to: "/store" },
+  { label: "Master Asset Vault", to: "/library" },
+  { label: "Academy", to: "/academy" },
   { label: "Pricing", to: "/pricing" },
   { label: "Resources", to: "/resources" },
-  { label: "About", to: "/about" },
-  { label: "Contact", to: "/contact" },
 ] as const;
 
 export function SiteHeader() {
@@ -71,6 +67,12 @@ export function SiteHeader() {
               </Link>
             </li>
           ))}
+          <li className="group relative">
+            <button type="button" className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-ink">Specialized Solutions<ChevronDown className="size-3.5" aria-hidden="true" /></button>
+            <div className="invisible absolute right-0 top-full w-72 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="rounded-xl border border-border bg-background p-2 shadow-lift"><Link to="/ai-defense" className="block rounded-lg p-3 hover:bg-muted"><span className="block text-sm font-semibold text-ink">Government, Security &amp; Compliance</span><span className="mt-1 block text-xs text-muted-foreground">AI Defense inside AI Business Hub</span></Link></div>
+            </div>
+          </li>
         </ul>
 
         <div className="hidden items-center gap-2 lg:flex">
@@ -99,7 +101,7 @@ export function SiteHeader() {
                 <Link to="/login" search={{ redirect: undefined }}>Sign In</Link>
               </Button>
               <Button asChild className="rounded-xl shadow-soft">
-                <Link to="/register">Get Started</Link>
+                <Link to="/register">Start Free</Link>
               </Button>
             </>
           )}
@@ -133,6 +135,7 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li><p className="px-2 pt-4 text-xs font-semibold uppercase text-muted-foreground">Specialized Solutions</p><Link to="/ai-defense" className="block rounded-md px-2 py-3 text-sm font-medium text-muted-foreground hover:text-ink">Government, Security &amp; Compliance</Link></li>
             <li className="mt-2 flex gap-2 px-2 pb-3">
               {session ? (
                 <>
@@ -153,7 +156,7 @@ export function SiteHeader() {
                     <Link to="/login" search={{ redirect: undefined }}>Sign In</Link>
                   </Button>
                   <Button asChild className="flex-1 rounded-xl">
-                    <Link to="/register">Get Started</Link>
+                    <Link to="/register">Start Free</Link>
                   </Button>
                 </>
               )}

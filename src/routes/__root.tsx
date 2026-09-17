@@ -80,11 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Business Hub™ — Build a Smarter Business with AI" },
+      { title: "AI Business Hub™ — AI Business Operating System" },
       {
         name: "description",
         content:
-          "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs.",
+          "A guided AI business operating system for entrepreneurs to plan, launch, grow and automate.",
       },
       { name: "author", content: "AI Business Hub" },
       {
@@ -93,11 +93,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
-      { property: "og:title", content: "AI Business Hub™ — Build a Smarter Business with AI" },
-      { name: "twitter:title", content: "AI Business Hub™ — Build a Smarter Business with AI" },
-      { property: "og:description", content: "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs." },
-      { name: "twitter:description", content: "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs." },
+      { property: "og:title", content: "AI Business Hub™ — AI Business Operating System" },
+      { name: "twitter:title", content: "AI Business Hub™ — AI Business Operating System" },
+      { property: "og:description", content: "A guided AI business operating system for entrepreneurs to plan, launch, grow and automate." },
+      { name: "twitter:description", content: "A guided AI business operating system for entrepreneurs to plan, launch, grow and automate." },
       { property: "og:image", content: "https://www.aibusinesshubcom.com/og-image.jpg" },
       { name: "twitter:image", content: "https://www.aibusinesshubcom.com/og-image.jpg" },
     ],

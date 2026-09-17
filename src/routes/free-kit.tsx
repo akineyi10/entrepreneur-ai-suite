@@ -27,6 +27,7 @@ export const Route = createFileRoute("/free-kit")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/free-kit" }],
   }),
   component: FreeKitPage,
 });

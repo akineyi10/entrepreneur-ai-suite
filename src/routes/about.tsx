@@ -16,6 +16,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/about" }],
   }),
   component: AboutPage,
 });
@@ -58,7 +59,7 @@ function AboutPage() {
               that structure and keep it maintained.
             </p>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              Work Smarter. Build Faster. Grow with AI. That is the standard every framework,
+              Build Smarter. Grow Faster. Automate Everything. That is the standard every framework,
               worksheet, prompt, and template in the hub is measured against.
             </p>
             <Button asChild className="mt-7 rounded-xl px-6">

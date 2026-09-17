@@ -12,5 +12,20 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /journey
+Disallow: /goals
+Disallow: /copilot
+Disallow: /prompt-builder
+Disallow: /vault
+Disallow: /settings
+Disallow: /billing
+Disallow: /subscription
+Disallow: /orders
+Disallow: /licenses
+Disallow: /downloads
+Disallow: /my-library
+Disallow: /admin
+Disallow: /defense
 
 Sitemap: https://www.aibusinesshubcom.com/sitemap.xml

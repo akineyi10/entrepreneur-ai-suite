@@ -21,15 +21,15 @@ export function Hero() {
         <div className="animate-rise">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-xs font-medium text-muted-foreground shadow-soft">
             <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
-            Work Smarter. Build Faster. Grow with AI.
+            Build Smarter. Grow Faster. Automate Everything.
           </span>
           <h1 className="mt-6 text-4xl font-semibold leading-[1.08] text-ink sm:text-5xl lg:text-6xl">
-            Build a Smarter Business with AI
+            Build and Grow Your Business with AI—Without Figuring Everything Out Yourself.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Everything entrepreneurs need to plan, launch, grow, and scale a business using
-            practical AI systems, professional frameworks, worksheets, templates, and AI prompt
-            libraries.
+            AI Business Hub gives you guided business systems, professional resources, practical
+            AI tools, and step-by-step learning to help you plan, launch, grow, and automate your
+            business.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button size="lg" asChild className="rounded-xl px-7 shadow-glow">
@@ -39,7 +39,7 @@ export function Hero() {
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="rounded-xl px-7">
-              <Link to="/library">Explore the Library</Link>
+              <Link to="/business-systems">Explore the Platform</Link>
             </Button>
           </div>
 
