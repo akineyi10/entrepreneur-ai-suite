@@ -9,4 +9,5 @@
 - [x] Add contextual AI guidance and align Academy positioning
 - [x] Demote AI Defense to Specialized Solutions without removing functionality
 - [x] Clean up copy, disclaimers, trademarks, and duplicate presentation
-- [ ] Verify accessibility, mobile, SEO, auth, commerce, and core journeys
+- [x] Verify public and authenticated core routes, metadata, console health, and desktop rendering
+- [ ] Verify checkout, promo codes, paid/free access boundaries, and full mobile journey with controlled test transactions
