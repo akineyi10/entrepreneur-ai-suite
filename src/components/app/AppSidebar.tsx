@@ -19,7 +19,6 @@ import {
   Sparkle,
   LifeBuoy,
   CalendarCheck,
-  MoreHorizontal,
 } from "lucide-react";
 
 export interface NavItem {

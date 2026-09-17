@@ -44,12 +44,12 @@ export function SystemCard({ system }: { system: BusinessSystem }) {
 
       <div className="mt-5">
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>Progress (demo)</span>
+          <span>Progress</span>
           <span className="font-semibold text-ink">{system.progress}%</span>
         </div>
         <Progress
           value={system.progress}
-          aria-label={`${system.title} demo progress`}
+          aria-label={`${system.title} progress`}
           className="mt-2 h-1.5"
         />
       </div>
@@ -82,7 +82,7 @@ export function SystemCard({ system }: { system: BusinessSystem }) {
       </ul>
 
       <Button asChild className="mt-6 rounded-xl">
-        <Link to="/vault" search={{ q: system.steps[0]?.label }}>
+        <Link to="/vault/$assetId" params={{ assetId: system.steps[0]?.assetId ?? "FW-001" }}>
           Start System
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
