@@ -12,6 +12,7 @@ import {
   goalLabel,
   maturityStates,
   stageLabel,
+  timeframes,
   type AssessmentAreas,
 } from "@/lib/activation/catalog";
 import { useAssessment, useBusinessOutputs, useBusinessProfile, useRoadmap } from "@/lib/activation/use-activation";
@@ -63,7 +64,12 @@ function MyBusinessPage() {
     { label: "Target customer", value: business?.target_customer ?? null },
     { label: "Primary offer", value: business?.primary_offer ?? null },
     { label: "Primary goal", value: business?.primary_objective ? goalLabel(business.primary_objective) : null },
-    { label: "Target timeframe", value: business?.target_timeframe ?? null },
+    {
+      label: "Target timeframe",
+      value: business?.target_timeframe
+        ? (timeframes.find((t) => t.id === business.target_timeframe)?.label ?? business.target_timeframe)
+        : null,
+    },
     { label: "Biggest obstacle", value: business?.biggest_obstacle ?? null },
   ];
 
