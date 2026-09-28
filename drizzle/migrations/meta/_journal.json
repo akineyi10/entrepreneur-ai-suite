@@ -15,6 +15,13 @@
       "when": 1789610518324,
       "tag": "0001_activation_engine_v1",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790636067032,
+      "tag": "0002_tighten_newsletter_insert",
+      "breakpoints": true
     }
   ]
 }
