@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, CheckCircle2, Gift, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Gift } from "lucide-react";
 import { toast } from "sonner";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
@@ -13,9 +13,16 @@ import { useLeadCapture } from "@/lib/queries/newsletter";
 import { track } from "@/lib/analytics";
 
 const KIT_SLUG = "quickstart-kit";
-const title = "Free AI Business QuickStart Kit™ — AI Business Hub™";
+const title = "Start Free: The AI Business Quickstart Kit — AI Business Hub™";
 const description =
-  "Claim the free AI Business QuickStart Kit™: starter frameworks, worksheets, and AI prompts added straight to your library.";
+  "The first 3 AI systems every business needs — set up in an afternoon. Free. No tech skills, no fluff.";
+
+/** Funnel copy pack: aibusinesshub-free-kit-funnel.md */
+const KIT_BULLETS = [
+  "The Quickstart Checklist — your first 3 AI systems, step by step",
+  "10 starter prompts that save an hour a day",
+  "The Learn → Template → Checklist method we teach inside the Hub",
+];
 
 export const Route = createFileRoute("/free-kit")({
   head: () => ({
@@ -27,7 +34,7 @@ export const Route = createFileRoute("/free-kit")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/free-kit" }],
+    links: [{ rel: "canonical", href: "https://aibusinesshubhq.com/free-kit" }],
   }),
   component: FreeKitPage,
 });
@@ -46,14 +53,21 @@ function FreeKitPage() {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!email.trim() || !kit) return;
-    subscribe.mutate({ email, source: "free-kit", userId });
+    if (!email.trim()) return;
     if (!userId) {
-      toast.info("Create a free account", {
-        description: "We've saved your email — the kit lands in My Library once you're signed in.",
-      });
+      // Funnel path: capture the lead, then show the thank-you state.
+      subscribe.mutate(
+        { email, source: "free-kit", userId },
+        {
+          onSuccess: () => setClaimed(true),
+          onError: (err) =>
+            toast.error("Could not save your email", { description: (err as Error).message }),
+        },
+      );
       return;
     }
+    subscribe.mutate({ email, source: "free-kit", userId });
+    if (!kit) return;
     acquire.mutate(
       {
         slug: kit.slug,
@@ -77,8 +91,8 @@ function FreeKitPage() {
     <PageShell>
       <PageHeader
         eyebrow="Free download"
-        title="AI Business QuickStart Kit™"
-        description="A free starter bundle of frameworks, worksheets, and AI prompts — added directly to your library, no payment details required."
+        title="Start Free: The AI Business Quickstart Kit"
+        description="The first 3 AI systems every business needs — set up in an afternoon. Free. No tech skills, no fluff."
       />
 
       <section className="py-16 sm:py-20">
@@ -91,46 +105,38 @@ function FreeKitPage() {
             <h2 className="mt-5 font-display text-2xl font-semibold text-ink">
               What&apos;s inside the kit
             </h2>
+            <ul className="mt-6 space-y-3">
+              {KIT_BULLETS.map((b) => (
+                <li key={b} className="flex gap-3 text-sm text-muted-foreground">
+                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  {b}
+                </li>
+              ))}
+            </ul>
             {products.isLoading ? (
-              <div className="mt-5">
+              <div className="mt-6">
                 <LoadingBlock label="Loading the kit" />
               </div>
             ) : products.error ? (
-              <div className="mt-5">
+              <div className="mt-6">
                 <ErrorState
                   title="We couldn't load the kit details"
-                  description="The kit itself is still free — this was a connection problem. Retry, and if it keeps happening, contact us and we will add it to your library manually."
+                  description="The kit itself is still free — this was a connection problem. You can still claim it with the form, and if anything goes wrong, contact us and we will add it to your library manually."
                   onRetry={() => void products.refetch()}
                 />
               </div>
-            ) : (
-              <>
-                <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                  {kit?.summary ??
-                    "A curated starter set from the Master Asset Vault to get your first AI system running this week."}
-                </p>
-                <ul className="mt-6 space-y-3">
-                  {(kit?.highlights ?? []).map((h) => (
-                    <li key={h} className="flex gap-3 text-sm text-muted-foreground">
-                      <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                      {h}
-                    </li>
-                  ))}
-                </ul>
-                {kit && (
-                  <p className="mt-6 text-sm text-muted-foreground">
-                    {kit.assetIds.length} assets · v{kit.version} ·{" "}
-                    <Link
-                      to="/store/$slug"
-                      params={{ slug: kit.slug }}
-                      className="font-medium text-primary hover:underline"
-                    >
-                      See the full product page
-                    </Link>
-                  </p>
-                )}
-              </>
-            )}
+            ) : kit ? (
+              <p className="mt-6 text-sm text-muted-foreground">
+                {kit.assetIds.length} assets · v{kit.version} ·{" "}
+                <Link
+                  to="/store/$slug"
+                  params={{ slug: kit.slug }}
+                  className="font-medium text-primary hover:underline"
+                >
+                  See the full product page
+                </Link>
+              </p>
+            ) : null}
           </div>
 
           <div
@@ -143,25 +149,40 @@ function FreeKitPage() {
                   <CheckCircle2 className="size-5" aria-hidden="true" />
                 </span>
                 <h2 className="mt-5 font-display text-xl font-semibold text-ink">
-                  Your kit is ready
+                  You&apos;re in 👑 Check your inbox
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  The AI Business QuickStart Kit™ has been added to My Library. Email delivery is a
-                  demo step for now — everything is available in your account right away.
+                  Your Free Kit is on its way to your email. While you wait, see the full systems
+                  inside the Hub:
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <Button asChild className="rounded-xl">
-                    <Link to="/my-library">
-                      Open My Library
+                    <Link to="/store">
+                      Browse the Store
                       <ArrowRight className="size-4" aria-hidden="true" />
                     </Link>
                   </Button>
                   <Button asChild variant="outline" className="rounded-xl">
-                    <Link to="/downloads" search={{ product: KIT_SLUG }}>
-                      Download the assets
-                    </Link>
+                    <Link to="/pricing">See Membership Plans</Link>
                   </Button>
                 </div>
+                {userId && (
+                  <p className="mt-5 text-sm text-muted-foreground">
+                    Signed in? The kit is also in{" "}
+                    <Link to="/my-library" className="font-medium text-primary hover:underline">
+                      My Library
+                    </Link>{" "}
+                    —{" "}
+                    <Link
+                      to="/downloads"
+                      search={{ product: KIT_SLUG }}
+                      className="font-medium text-primary hover:underline"
+                    >
+                      download the assets
+                    </Link>
+                    .
+                  </p>
+                )}
               </div>
             ) : (
               <>
@@ -171,7 +192,7 @@ function FreeKitPage() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {userId
                     ? "Confirm your email and we'll drop the kit into your library."
-                    : "Enter your email, then create a free account to unlock the kit instantly."}
+                    : "Enter your email and we'll send the kit straight to your inbox."}
                 </p>
                 <form onSubmit={onSubmit} className="mt-6 space-y-3">
                   <label htmlFor="free-kit-email" className="sr-only">
@@ -191,11 +212,15 @@ function FreeKitPage() {
                     type="submit"
                     size="lg"
                     className="h-12 w-full rounded-xl"
-                    disabled={acquire.isPending || products.isLoading}
+                    disabled={subscribe.isPending || acquire.isPending}
                   >
-                    {acquire.isPending ? "Adding to your library…" : "Get the free kit"}
+                    {subscribe.isPending || acquire.isPending ? "Sending…" : "Send My Free Kit"}
                   </Button>
                 </form>
+                <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
+                  Free forever. No card required. Unsubscribe anytime. From AI Business Hub
+                  (E10 LLC), founder Olatunde Akindunmade.
+                </p>
                 {!userId && (
                   <p className="mt-4 text-center text-sm text-muted-foreground">
                     Already have an account?{" "}
@@ -209,6 +234,12 @@ function FreeKitPage() {
                     .
                   </p>
                 )}
+                <p className="mt-6 border-t border-border/70 pt-5 text-center text-sm text-muted-foreground">
+                  Want it all done for you? The Starter System™ installs your first 5 systems —{" "}
+                  <Link to="/store" className="font-medium text-primary hover:underline">
+                    $149 →
+                  </Link>
+                </p>
               </>
             )}
           </div>
