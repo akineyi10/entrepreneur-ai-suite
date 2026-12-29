@@ -30,6 +30,8 @@ export interface Product {
   productType: "one_time" | "subscription" | "bundle";
   recurringInterval: string | null;
   bundleProductSlugs: string[];
+  /** Storefront visibility flag. Optional: undefined means active (shown). */
+  is_active?: boolean;
 }
 
 export interface ProductRelease {
@@ -71,7 +73,7 @@ export interface DownloadRecord {
 }
 
 const PRODUCT_SELECT =
-  "slug,title,subtitle,summary,overview,category,version,access_type,price_label,price_id,price_cents,cover_accent,highlights,faqs,collection_slug,sort_order,product_type,recurring_interval,bundle_product_slugs,product_assets(asset_id,position)";
+  "slug,title,subtitle,summary,overview,category,version,access_type,price_label,price_id,price_cents,cover_accent,highlights,faqs,collection_slug,sort_order,product_type,recurring_interval,bundle_product_slugs,is_active,product_assets(asset_id,position)";
 
 type ProductRow = {
   slug: string;
@@ -92,6 +94,7 @@ type ProductRow = {
   product_type: string | null;
   recurring_interval: string | null;
   bundle_product_slugs: string[] | null;
+  is_active: boolean | null;
   product_assets: { asset_id: string; position: number }[] | null;
 };
 
@@ -121,6 +124,7 @@ function toProduct(row: ProductRow): Product {
       : "one_time") as Product["productType"],
     recurringInterval: row.recurring_interval ?? null,
     bundleProductSlugs: row.bundle_product_slugs ?? [],
+    is_active: row.is_active ?? undefined,
   };
 }
 
