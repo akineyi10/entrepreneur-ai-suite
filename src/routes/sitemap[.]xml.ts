@@ -3,7 +3,7 @@ import type {} from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import { resourceArticles, resourceCategories, categorySlug } from "@/data/resources";
 
-const BASE_URL = "https://www.aibusinesshubcom.com";
+const BASE_URL = "https://aibusinesshubhq.com";
 
 interface SitemapEntry {
   path: string;

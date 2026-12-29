@@ -4,7 +4,7 @@ import { PageHeader, PageShell } from "@/components/site/PageShell";
 const title = "Terms of Service — AI Business Hub™";
 const description =
   "The terms that govern your account, memberships, and digital products on AI Business Hub: acceptable use, payments and refunds, and liability.";
-const url = "https://www.aibusinesshubcom.com/terms";
+const url = "https://aibusinesshubhq.com/terms";
 
 // NOTE (owner): "Last updated" date below should be set to the real publish
 // date when this page goes live. Have a lawyer review before taking payments.

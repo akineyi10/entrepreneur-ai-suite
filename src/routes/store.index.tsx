@@ -23,9 +23,9 @@ export const Route = createFileRoute("/store/")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://www.aibusinesshubcom.com/store" },
+      { property: "og:url", content: "https://aibusinesshubhq.com/store" },
     ],
-    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/store" }],
+    links: [{ rel: "canonical", href: "https://aibusinesshubhq.com/store" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -34,11 +34,11 @@ export const Route = createFileRoute("/store/")({
           "@type": "CollectionPage",
           name: "AI Business Hub™ Store",
           description,
-          url: "https://www.aibusinesshubcom.com/store",
+          url: "https://aibusinesshubhq.com/store",
           isPartOf: {
             "@type": "WebSite",
             name: "AI Business Hub",
-            url: "https://www.aibusinesshubcom.com",
+            url: "https://aibusinesshubhq.com",
           },
         }),
       },

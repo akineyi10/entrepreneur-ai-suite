@@ -20,7 +20,7 @@ export const Route = createFileRoute("/newsletter")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/newsletter" }],
+    links: [{ rel: "canonical", href: "https://aibusinesshubhq.com/newsletter" }],
   }),
   component: NewsletterPage,
 });

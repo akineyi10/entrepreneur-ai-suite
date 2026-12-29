@@ -17,7 +17,7 @@ import { ArticleCard } from "@/components/resources/ArticleCard";
 const title = "Resources — AI systems guides, frameworks & prompts | AI Business Hub™";
 const description =
   "Practical guides, frameworks, and prompt breakdowns for entrepreneurs building with AI. Search the AI Business Hub resource library by topic, format, or category.";
-const url = "https://www.aibusinesshubcom.com/resources";
+const url = "https://aibusinesshubhq.com/resources";
 
 interface ResourceSearch {
   q: string;
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/resources/")({
             "@type": "Article",
             headline: a.title,
             datePublished: a.publishedOn,
-            url: `https://www.aibusinesshubcom.com/resources/${a.slug}`,
+            url: `https://aibusinesshubhq.com/resources/${a.slug}`,
           })),
         }),
       },

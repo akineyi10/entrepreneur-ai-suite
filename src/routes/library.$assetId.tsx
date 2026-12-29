@@ -8,7 +8,7 @@ import { ASSET_TYPE_LABELS, type Asset } from "@/data/assets";
 import { fetchPublicAsset, fetchPublicAssets } from "@/lib/queries/public-assets";
 import { useAuth } from "@/hooks/use-auth";
 
-const BASE = "https://www.aibusinesshubcom.com";
+const BASE = "https://aibusinesshubhq.com";
 
 export const Route = createFileRoute("/library/$assetId")({
   loader: async ({ params }) => {

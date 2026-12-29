@@ -23,7 +23,7 @@ import { productReleasesQuery, productsQuery, useEntitlements } from "@/lib/quer
 import { useCart } from "@/lib/queries/cart";
 import { ProductReviews } from "@/components/store/ProductReviews";
 
-const SITE_URL = "https://www.aibusinesshubcom.com";
+const SITE_URL = "https://aibusinesshubhq.com";
 
 function clampDescription(text: string) {
   const clean = text.replace(/\s+/g, " ").trim();

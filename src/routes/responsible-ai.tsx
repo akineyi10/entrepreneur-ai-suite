@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const title = "Responsible AI — AI Business Hub";
 const description = "How AI Business Hub supports careful, transparent and human-reviewed use of AI in business decisions.";
-const url = "https://www.aibusinesshubcom.com/responsible-ai";
+const url = "https://aibusinesshubhq.com/responsible-ai";
 
 export const Route = createFileRoute("/responsible-ai")({
   head: () => ({ meta: [{ title }, { name: "description", content: description }, { property: "og:title", content: title }, { property: "og:description", content: description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }], links: [{ rel: "canonical", href: url }] }),

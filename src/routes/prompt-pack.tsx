@@ -17,7 +17,7 @@ export const Route = createFileRoute("/prompt-pack")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/prompt-pack" }],
+    links: [{ rel: "canonical", href: "https://aibusinesshubhq.com/prompt-pack" }],
   }),
   component: () => <LeadMagnetPage magnet={magnet} />,
 });

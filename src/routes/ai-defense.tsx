@@ -22,7 +22,7 @@ export const Route = createFileRoute("/ai-defense")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/ai-defense" }],
+    links: [{ rel: "canonical", href: "https://aibusinesshubhq.com/ai-defense" }],
   }),
   component: AiDefensePage,
 });

@@ -97,8 +97,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "AI Business Hub™ — AI Business Operating System" },
       { property: "og:description", content: "A guided AI business operating system for entrepreneurs to plan, launch, grow and automate." },
       { name: "twitter:description", content: "A guided AI business operating system for entrepreneurs to plan, launch, grow and automate." },
-      { property: "og:image", content: "https://www.aibusinesshubcom.com/og-image.jpg" },
-      { name: "twitter:image", content: "https://www.aibusinesshubcom.com/og-image.jpg" },
+      { property: "og:image", content: "https://aibusinesshubhq.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://aibusinesshubhq.com/og-image.jpg" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -123,19 +123,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             {
               "@type": "Organization",
               name: "AI Business Hub",
-              url: "https://www.aibusinesshubcom.com",
+              url: "https://aibusinesshubhq.com",
               description:
                 "Practical AI systems, frameworks, prompts, worksheets, and templates for entrepreneurs.",
             },
             {
               "@type": "WebSite",
               name: "AI Business Hub",
-              url: "https://www.aibusinesshubcom.com",
+              url: "https://aibusinesshubhq.com",
               potentialAction: {
                 "@type": "SearchAction",
                 target: {
                   "@type": "EntryPoint",
-                  urlTemplate: "https://www.aibusinesshubcom.com/store?q={search_term_string}",
+                  urlTemplate: "https://aibusinesshubhq.com/store?q={search_term_string}",
                 },
                 "query-input": "required name=search_term_string",
               },

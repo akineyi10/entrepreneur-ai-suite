@@ -17,7 +17,7 @@ export const Route = createFileRoute("/products")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/products" }],
+    links: [{ rel: "canonical", href: "https://aibusinesshubhq.com/products" }],
   }),
   component: ProductsPage,
 });

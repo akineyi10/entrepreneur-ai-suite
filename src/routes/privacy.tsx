@@ -4,7 +4,7 @@ import { PageHeader, PageShell } from "@/components/site/PageShell";
 const title = "Privacy Policy — AI Business Hub™";
 const description =
   "What information AI Business Hub collects, how it is used, and the choices and rights you have over your personal information.";
-const url = "https://www.aibusinesshubcom.com/privacy";
+const url = "https://aibusinesshubhq.com/privacy";
 
 // NOTE (owner): "Last updated" date below should be set to the real publish
 // date when this page goes live. Have a lawyer review before taking payments.

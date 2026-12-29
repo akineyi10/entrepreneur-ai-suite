@@ -8,7 +8,7 @@ import { plansQuery } from "@/lib/queries/subscriptions";
 import { formatCents } from "@/lib/queries/cart";
 import { useAuth } from "@/hooks/use-auth";
 
-const SITE_URL = "https://www.aibusinesshubcom.com";
+const SITE_URL = "https://aibusinesshubhq.com";
 
 export const Route = createFileRoute("/pricing")({
   loader: ({ context }) => context.queryClient.ensureQueryData(plansQuery).catch(() => null),

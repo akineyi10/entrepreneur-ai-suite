@@ -30,10 +30,10 @@ export const Route = createFileRoute("/library/")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://www.aibusinesshubcom.com/og-image.jpg" },
-      { name: "twitter:image", content: "https://www.aibusinesshubcom.com/og-image.jpg" },
+      { property: "og:image", content: "https://aibusinesshubhq.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://aibusinesshubhq.com/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://www.aibusinesshubcom.com/library" }],
+    links: [{ rel: "canonical", href: "https://aibusinesshubhq.com/library" }],
   }),
   component: LibraryPage,
 });

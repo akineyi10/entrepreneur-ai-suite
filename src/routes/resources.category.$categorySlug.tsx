@@ -9,7 +9,7 @@ import {
   type ResourceArticle,
 } from "@/data/resources";
 
-const BASE = "https://www.aibusinesshubcom.com";
+const BASE = "https://aibusinesshubhq.com";
 
 export const Route = createFileRoute("/resources/category/$categorySlug")({
   loader: ({ params }) => {
