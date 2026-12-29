@@ -6,36 +6,55 @@ const getEnv = (key: string): string => {
   return value;
 };
 
+const getEnvOptional = (...keys: string[]): string | undefined => {
+  for (const key of keys) {
+    const value = process.env[key];
+    if (value) return value;
+  }
+  return undefined;
+};
+
 export type StripeEnv = 'sandbox' | 'live';
 
-const GATEWAY_STRIPE_BASE = 'https://connector-gateway.lovable.dev/stripe';
-
+/**
+ * Direct Stripe integration (no Lovable connector gateway).
+ *
+ * Secret key resolution, per environment:
+ *   sandbox -> STRIPE_SANDBOX_SECRET_KEY, falling back to STRIPE_SECRET_KEY
+ *   live    -> STRIPE_LIVE_SECRET_KEY,    falling back to STRIPE_SECRET_KEY
+ * The resolved key's prefix must match the environment (sk_test_ for
+ * sandbox, sk_live_ for live) so a live key can never be used in sandbox
+ * mode or vice versa by accident.
+ */
 export function getConnectionApiKey(env: StripeEnv): string {
-  return env === 'sandbox'
-    ? getEnv('STRIPE_SANDBOX_API_KEY')
-    : getEnv('STRIPE_LIVE_API_KEY');
+  const key =
+    env === 'sandbox'
+      ? getEnvOptional('STRIPE_SANDBOX_SECRET_KEY', 'STRIPE_SECRET_KEY')
+      : getEnvOptional('STRIPE_LIVE_SECRET_KEY', 'STRIPE_SECRET_KEY');
+  if (!key) {
+    throw new Error(
+      env === 'sandbox'
+        ? 'STRIPE_SANDBOX_SECRET_KEY (or STRIPE_SECRET_KEY) is not configured'
+        : 'STRIPE_LIVE_SECRET_KEY (or STRIPE_SECRET_KEY) is not configured',
+    );
+  }
+  const expectedPrefix = env === 'sandbox' ? 'sk_test_' : 'sk_live_';
+  if (!key.startsWith(expectedPrefix)) {
+    throw new Error(
+      `Stripe ${env} key must start with ${expectedPrefix}; check the configured secret key for the ${env} environment`,
+    );
+  }
+  return key;
 }
 
 export function createStripeClient(env: StripeEnv): Stripe {
-  const connectionApiKey = getConnectionApiKey(env);
-  const lovableApiKey = getEnv('LOVABLE_API_KEY');
+  const secretKey = getConnectionApiKey(env);
 
-  return new Stripe(connectionApiKey, {
+  return new Stripe(secretKey, {
     apiVersion: '2026-03-25.dahlia',
-    httpClient: Stripe.createFetchHttpClient((input, init) => {
-      const stripeUrl = input instanceof Request ? input.url : input.toString();
-      const gatewayUrl = stripeUrl.replace('https://api.stripe.com', GATEWAY_STRIPE_BASE);
-      return fetch(gatewayUrl, {
-        ...init,
-        headers: {
-          ...Object.fromEntries(
-            new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined)).entries(),
-          ),
-          'X-Connection-Api-Key': connectionApiKey,
-          'Lovable-API-Key': lovableApiKey,
-        },
-      });
-    }),
+    // Fetch-based client: required on Cloudflare Workers (no Node https).
+    // Requests go straight to https://api.stripe.com — no gateway proxy.
+    httpClient: Stripe.createFetchHttpClient(),
   });
 }
 
@@ -60,15 +79,37 @@ export function getStripeErrorMessage(error: unknown): string {
   return 'Stripe request failed';
 }
 
+/**
+ * Webhook signature verification for direct Stripe webhooks.
+ *
+ * Signing secret resolution, per environment:
+ *   sandbox -> STRIPE_SANDBOX_WEBHOOK_SECRET, falling back to STRIPE_WEBHOOK_SECRET
+ *   live    -> STRIPE_LIVE_WEBHOOK_SECRET,    falling back to STRIPE_WEBHOOK_SECRET
+ * Each endpoint registered in the Stripe dashboard (one per environment)
+ * has its own whsec_ signing secret.
+ */
+function getWebhookSecret(env: StripeEnv): string {
+  const secret =
+    env === 'sandbox'
+      ? getEnvOptional('STRIPE_SANDBOX_WEBHOOK_SECRET', 'STRIPE_WEBHOOK_SECRET')
+      : getEnvOptional('STRIPE_LIVE_WEBHOOK_SECRET', 'STRIPE_WEBHOOK_SECRET');
+  if (!secret) {
+    throw new Error(
+      env === 'sandbox'
+        ? 'STRIPE_SANDBOX_WEBHOOK_SECRET (or STRIPE_WEBHOOK_SECRET) is not configured'
+        : 'STRIPE_LIVE_WEBHOOK_SECRET (or STRIPE_WEBHOOK_SECRET) is not configured',
+    );
+  }
+  return secret;
+}
+
 export async function verifyWebhook(
   req: Request,
   env: StripeEnv,
 ): Promise<{ type: string; data: { object: any } }> {
   const signature = req.headers.get('stripe-signature');
   const body = await req.text();
-  const secret = env === 'sandbox'
-    ? getEnv('PAYMENTS_SANDBOX_WEBHOOK_SECRET')
-    : getEnv('PAYMENTS_LIVE_WEBHOOK_SECRET');
+  const secret = getWebhookSecret(env);
 
   if (!signature || !body) throw new Error('Missing signature or body');
 

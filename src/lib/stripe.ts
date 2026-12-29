@@ -2,7 +2,12 @@ import { loadStripe, type Stripe } from "@stripe/stripe-js";
 
 type StripeEnv = "sandbox" | "live";
 
-const clientToken = import.meta.env["VITE_PAYMENTS_CLIENT_TOKEN"] as string | undefined;
+// Direct Stripe publishable key (pk_test_… / pk_live_…). The legacy
+// Lovable name VITE_PAYMENTS_CLIENT_TOKEN is still honoured as a fallback
+// so existing .env files keep working during the migration.
+const clientToken =
+  (import.meta.env["VITE_STRIPE_PUBLISHABLE_KEY"] as string | undefined) ??
+  (import.meta.env["VITE_PAYMENTS_CLIENT_TOKEN"] as string | undefined);
 
 function paymentsEnvironment(): StripeEnv {
   if (clientToken?.startsWith("pk_test_")) return "sandbox";
