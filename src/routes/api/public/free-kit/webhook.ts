@@ -32,7 +32,7 @@ import {
 // and ignored, so unrelated rows/events never trigger retries.
 // ---------------------------------------------------------------------------
 
-const FREE_KIT_URL = "https://aibusinesshubhq.com/free-kit";
+const FREE_KIT_URL = "https://aibusinesshubhq.com/ai-business-quickstart-kit.pdf";
 const STORE_URL = "https://aibusinesshubhq.com/store";
 const SECRET_HEADER = "x-freekit-webhook-secret";
 
