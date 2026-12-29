@@ -119,6 +119,16 @@
 .dark {
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
+  /* Brand tokens must flip in dark mode too: without these, --ink stayed at
+     its near-black light-mode value, so every `text-ink` heading rendered
+     dark-on-dark (unreadable) whenever the dark theme was active. */
+  --brand: oklch(0.72 0.16 262.9);
+  --brand-foreground: oklch(0.99 0.004 247.858);
+  --brand-soft: oklch(0.279 0.041 260.031);
+  --sky: oklch(0.771 0.122 227.4);
+  --success: oklch(0.696 0.17 162.48);
+  --success-foreground: oklch(0.99 0.004 247.858);
+  --ink: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
   --card-foreground: oklch(0.984 0.003 247.858);
   --popover: oklch(0.208 0.042 265.755);
@@ -175,6 +185,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* The site header is fixed; keep anchored headings clear of it. */
+    scroll-padding-top: 6rem;
   }
 }
 
