@@ -714,6 +714,7 @@ const builderStage1: Course = {
             "☐ I ran my top 3-5 ideas through the Idea Validator.",
             "☐ I read the strengths and risks for each scored idea — not just the number.",
             "☐ I have a clear top 2 ideas going into the final lesson.",
+            "Your next step: open the Idea Validator from your dashboard tools (sidebar → Build → Idea Validator) and score your top 3–5 ideas now — then bring your top 2 into the final lesson.",
           ],
         },
         {
