@@ -55,20 +55,22 @@ function StorePage() {
   const [access, setAccess] = useState<(typeof ACCESS)[number]>("All");
   const [category, setCategory] = useState<string | null>(null);
 
+  const visible = useMemo(() => data.filter((p) => p.is_active !== false), [data]);
+
   const categories = useMemo(
-    () => Array.from(new Set(data.map((p) => p.category))).sort(),
-    [data],
+    () => Array.from(new Set(visible.map((p) => p.category))).sort(),
+    [visible],
   );
 
   const results = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return data.filter((p) => {
+    return visible.filter((p) => {
       if (access !== "All" && p.accessType !== access) return false;
       if (category && p.category !== category) return false;
       if (!needle) return true;
       return `${p.title} ${p.subtitle} ${p.summary} ${p.category}`.toLowerCase().includes(needle);
     });
-  }, [data, q, access, category]);
+  }, [visible, q, access, category]);
 
   return (
     <PageShell>
@@ -143,7 +145,7 @@ function StorePage() {
         </div>
 
         <p aria-live="polite" className="mt-6 text-sm text-muted-foreground">
-          Showing {results.length} of {data.length} products
+          Showing {results.length} of {visible.length} products
         </p>
 
         <div className="mt-4">
