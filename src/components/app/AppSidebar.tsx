@@ -21,6 +21,7 @@ import {
   CalendarCheck,
   Route,
   Briefcase,
+  Gauge,
 } from "lucide-react";
 
 export interface NavItem {
@@ -38,6 +39,7 @@ const navGroups: { label: string; items: NavItem[] }[] = [
     { title: "My Journey", to: "/journey", icon: CalendarCheck },
     { title: "Business Systems", to: "/business-systems", icon: Compass },
     { title: "AI Copilot", to: "/copilot", icon: Sparkles },
+    { title: "Idea Validator", to: "/idea-validator", icon: Gauge },
   ] },
   { label: "Learn", items: [{ title: "Academy", to: "/academy", icon: GraduationCap }] },
   { label: "Resources", items: [
