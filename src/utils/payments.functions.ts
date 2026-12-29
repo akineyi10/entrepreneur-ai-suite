@@ -97,9 +97,14 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         typeof context.claims["email"] === "string" ? context.claims["email"] : undefined;
       const stripe = createStripeClient(data.environment);
 
-      const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
-      const stripePrice = prices.data[0];
-      if (!stripePrice) throw new Error("Price not found");
+      // price_id values are real Stripe price IDs (price_...), not lookup keys.
+      let stripePrice: Awaited<ReturnType<typeof stripe.prices.retrieve>> | undefined;
+      try {
+        stripePrice = await stripe.prices.retrieve(data.priceId);
+      } catch {
+        stripePrice = undefined;
+      }
+      if (!stripePrice?.id) throw new Error("Price not found");
 
       const customerId = await resolveOrCreateCustomer(stripe, { email: customerEmail, userId });
       const productId =
@@ -113,7 +118,6 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
         return_url: data.returnUrl,
         customer: customerId,
         payment_intent_data: { description: product.name },
-        managed_payments: { enabled: true },
         // Stripe-native promotion code field — Stripe validates and applies it.
         allow_promotion_codes: true,
         metadata: {
@@ -121,7 +125,6 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
           productSlug: data.productSlug,
           productSlugs: data.productSlug,
           priceId: data.priceId,
-          managed_payments: "true",
         },
       } as never);
 
@@ -168,9 +171,14 @@ export const createCartCheckoutSession = createServerFn({ method: "POST" })
           else unavailable.push(product.slug);
           continue;
         }
-        const prices = await stripe.prices.list({ lookup_keys: [product.price_id] });
-        const price = prices.data[0];
-        if (!price) {
+        // price_id values are real Stripe price IDs (price_...), not lookup keys.
+        let price: Awaited<ReturnType<typeof stripe.prices.retrieve>> | undefined;
+        try {
+          price = await stripe.prices.retrieve(product.price_id);
+        } catch {
+          price = undefined;
+        }
+        if (!price?.id) {
           unavailable.push(product.slug);
           continue;
         }
@@ -209,13 +217,11 @@ export const createCartCheckoutSession = createServerFn({ method: "POST" })
         return_url: data.returnUrl,
         customer: customerId,
         payment_intent_data: { description: `AI Business Hub order (${paidSlugs.length} items)` },
-        managed_payments: { enabled: true },
         allow_promotion_codes: true,
         metadata: {
           userId,
           productSlugs: paidSlugs.join(","),
           cartCheckout: "true",
-          managed_payments: "true",
         },
       } as never);
 
@@ -249,9 +255,14 @@ export const createSubscriptionCheckoutSession = createServerFn({ method: "POST"
       }
 
       const stripe = createStripeClient(data.environment);
-      const prices = await stripe.prices.list({ lookup_keys: [plan.price_id] });
-      const price = prices.data[0];
-      if (!price) throw new Error("Plan pricing is not configured yet.");
+      // price_id values are real Stripe price IDs (price_...), not lookup keys.
+      let price: Awaited<ReturnType<typeof stripe.prices.retrieve>> | undefined;
+      try {
+        price = await stripe.prices.retrieve(plan.price_id);
+      } catch {
+        price = undefined;
+      }
+      if (!price?.id) throw new Error("Plan pricing is not configured yet.");
 
       const customerId = await resolveOrCreateCustomer(stripe, { email: customerEmail, userId });
 
@@ -261,9 +272,8 @@ export const createSubscriptionCheckoutSession = createServerFn({ method: "POST"
         ui_mode: "embedded_page",
         return_url: data.returnUrl,
         customer: customerId,
-        managed_payments: { enabled: true },
         allow_promotion_codes: true,
-        metadata: { userId, planTier: plan.tier, managed_payments: "true" },
+        metadata: { userId, planTier: plan.tier },
         subscription_data: { metadata: { userId, planTier: plan.tier } },
       } as never);
 
