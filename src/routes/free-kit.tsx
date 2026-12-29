@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, CheckCircle2, Gift } from "lucide-react";
+import { ArrowRight, CheckCircle2, Download, Gift } from "lucide-react";
 import { toast } from "sonner";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
@@ -152,10 +152,20 @@ function FreeKitPage() {
                   You&apos;re in 👑 Check your inbox
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Your Free Kit is on its way to your email. While you wait, see the full systems
-                  inside the Hub:
+                  Your Free Kit is on its way to your email — or grab it right now:
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
+                  <Button asChild size="lg" className="rounded-xl">
+                    <a href="/ai-business-quickstart-kit.pdf" download>
+                      <Download className="size-4" aria-hidden="true" />
+                      Download your Free Kit
+                    </a>
+                  </Button>
+                </div>
+                <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+                  While you&apos;re here, see the full systems inside the Hub:
+                </p>
+                <div className="mt-4 flex flex-wrap justify-center gap-3">
                   <Button asChild className="rounded-xl">
                     <Link to="/store">
                       Browse the Store
