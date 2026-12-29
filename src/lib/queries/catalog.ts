@@ -12,6 +12,7 @@ export interface CatalogStats {
   byType: Record<string, number>;
   typeSummary: string;
   isLoading: boolean;
+  isError: boolean;
 }
 
 /**
@@ -44,5 +45,6 @@ export function useCatalogStats(): CatalogStats {
         ? `${present.slice(0, -1).join(", ")}, and ${present[present.length - 1]}`
         : (present[0] ?? "assets"),
     isLoading: assets.isLoading || products.isLoading || systems.isLoading,
+    isError: Boolean(assets.error || products.error || systems.error),
   };
 }

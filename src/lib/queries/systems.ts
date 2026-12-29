@@ -1,11 +1,9 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { QUERY_TIMEOUT_MS, withTimeout } from "@/lib/queries/timeout";
 import type { BusinessSystem } from "@/data/systems";
 
-export const systemsQuery = queryOptions({
-  queryKey: ["business-systems"],
-  staleTime: 60 * 1000,
-  queryFn: async (): Promise<BusinessSystem[]> => {
+async function fetchSystems(): Promise<BusinessSystem[]> {
     const { data, error } = await supabase
       .from("business_systems")
       .select(
@@ -47,5 +45,11 @@ export const systemsQuery = queryOptions({
         steps: steps.map((s) => ({ label: s.label, assetId: s.asset_id ?? "" })),
       };
     });
-  },
+}
+
+export const systemsQuery = queryOptions({
+  queryKey: ["business-systems"],
+  staleTime: 60 * 1000,
+  retry: 1,
+  queryFn: () => withTimeout(fetchSystems(), QUERY_TIMEOUT_MS, "Business systems request"),
 });

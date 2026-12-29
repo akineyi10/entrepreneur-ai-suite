@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { type AccessType } from "@/lib/commerce/payments";
 import { claimFreeProduct } from "@/utils/commerce.functions";
+import { QUERY_TIMEOUT_MS, withTimeout } from "@/lib/queries/timeout";
 
 export interface ProductFaq {
   q: string;
@@ -123,17 +124,17 @@ function toProduct(row: ProductRow): Product {
   };
 }
 
+async function fetchProducts(): Promise<Product[]> {
+  const { data, error } = await supabase.from("products").select(PRODUCT_SELECT).order("sort_order");
+  if (error) throw error;
+  return (data as unknown as ProductRow[]).map(toProduct);
+}
+
 export const productsQuery = queryOptions({
   queryKey: ["products"],
   staleTime: 5 * 60 * 1000,
-  queryFn: async (): Promise<Product[]> => {
-    const { data, error } = await supabase
-      .from("products")
-      .select(PRODUCT_SELECT)
-      .order("sort_order");
-    if (error) throw error;
-    return (data as unknown as ProductRow[]).map(toProduct);
-  },
+  retry: 1,
+  queryFn: () => withTimeout(fetchProducts(), QUERY_TIMEOUT_MS, "Products request"),
 });
 
 export function productReleasesQuery(slug: string) {

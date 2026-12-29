@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { QUERY_TIMEOUT_MS, withTimeout } from "@/lib/queries/timeout";
 import type { Asset, AssetDifficulty, AssetStatus, AssetType } from "@/data/assets";
 
 type AssetRow = {
@@ -94,25 +95,27 @@ export function toAsset(row: AssetRow): Asset {
   };
 }
 
+async function fetchAssets(): Promise<Asset[]> {
+  const rows: AssetRow[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("assets")
+      .select(SELECT)
+      .order("id")
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    const batch = (data ?? []) as AssetRow[];
+    rows.push(...batch);
+    if (batch.length < PAGE_SIZE) break;
+  }
+  return rows.map(toAsset);
+}
+
 export const assetsQuery = queryOptions({
   queryKey: ["assets"],
   staleTime: 5 * 60 * 1000,
-  retry: 2,
-  queryFn: async (): Promise<Asset[]> => {
-    const rows: AssetRow[] = [];
-    for (let from = 0; ; from += PAGE_SIZE) {
-      const { data, error } = await supabase
-        .from("assets")
-        .select(SELECT)
-        .order("id")
-        .range(from, from + PAGE_SIZE - 1);
-      if (error) throw error;
-      const batch = (data ?? []) as AssetRow[];
-      rows.push(...batch);
-      if (batch.length < PAGE_SIZE) break;
-    }
-    return rows.map(toAsset);
-  },
+  retry: 1,
+  queryFn: () => withTimeout(fetchAssets(), QUERY_TIMEOUT_MS, "Assets request"),
 });
 
 export function assetQuery(assetId: string) {

@@ -2,6 +2,7 @@ import { queryOptions, useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { getStripeEnvironment, paymentsConfigured } from "@/lib/stripe";
+import { QUERY_TIMEOUT_MS, withTimeout } from "@/lib/queries/timeout";
 
 export interface SubscriptionPlan {
   tier: string;
@@ -23,10 +24,7 @@ export interface SubscriptionRecord {
   cancel_at_period_end: boolean;
 }
 
-export const plansQuery = queryOptions({
-  queryKey: ["subscription-plans"],
-  staleTime: 10 * 60 * 1000,
-  queryFn: async (): Promise<SubscriptionPlan[]> => {
+async function fetchPlans(): Promise<SubscriptionPlan[]> {
     const { data, error } = await supabase
       .from("subscription_plans")
       .select("tier,name,tagline,price_cents,currency,recurring_interval,price_id,features")
@@ -43,7 +41,13 @@ export const plansQuery = queryOptions({
       priceId: r.price_id,
       features: r.features ?? [],
     }));
-  },
+}
+
+export const plansQuery = queryOptions({
+  queryKey: ["subscription-plans"],
+  staleTime: 10 * 60 * 1000,
+  retry: 1,
+  queryFn: () => withTimeout(fetchPlans(), QUERY_TIMEOUT_MS, "Membership plans request"),
 });
 
 const ACTIVE = ["active", "trialing", "past_due"];
