@@ -32,10 +32,12 @@ const rows = [
 ];
 
 export function HeroDashboard() {
-  const { byType } = useCatalogStats();
+  const { byType, isLoading, isError } = useCatalogStats();
   const tiles = tileConfig.map((t) => ({
     ...t,
-    value: String(byType[t.type] ?? 0),
+    // Never present a loading or failed catalogue as "0" — that reads as
+    // an empty vault. Show a dash until real counts arrive.
+    value: isLoading || isError ? "—" : String(byType[t.type] ?? 0),
   }));
   return (
     <div

@@ -12,7 +12,7 @@ export function Hero() {
     { label: "Product bundles", value: stats.products },
   ];
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <section id="top" className="relative isolate overflow-hidden bg-background pt-32 pb-20 sm:pt-40 sm:pb-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-40 h-[36rem] bg-[radial-gradient(60%_60%_at_50%_0%,var(--brand-soft),transparent_70%)]"
