@@ -5,16 +5,28 @@ type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 type CompleteInput = { messages: ChatMessage[]; model: string; temperature: number };
 export type CompleteResult = { content: string } | { error: string };
 
-const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
+const GATEWAY = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
+const DEFAULT_MODEL = "gemini-2.5-flash";
 const ALLOWED_MODELS = [
-  "google/gemini-2.5-flash",
-  "google/gemini-2.5-pro",
-  "google/gemini-2.5-flash-lite",
-  "openai/gpt-5-mini",
-  "openai/gpt-5",
+  "gemini-2.5-flash",
+  "gemini-2.5-pro",
+  "gemini-2.5-flash-lite",
 ];
 
-/** Live copilot completion through the Lovable AI gateway. */
+/**
+ * Resolves which Gemini model to call. An explicit AI_MODEL env var wins;
+ * otherwise a caller-requested Gemini model is honoured (gateway-style names
+ * like "google/gemini-2.5-flash" are normalised by stripping the prefix);
+ * anything else falls back to the default model.
+ */
+function resolveModel(requested: string): string {
+  const envModel = process.env["AI_MODEL"]?.trim();
+  if (envModel) return envModel;
+  const bare = requested.replace(/^google\//, "");
+  return ALLOWED_MODELS.includes(bare) ? bare : DEFAULT_MODEL;
+}
+
+/** Live copilot completion through Google Gemini (OpenAI-compatible endpoint). */
 export const aiComplete = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((data: CompleteInput) => {
@@ -30,10 +42,10 @@ export const aiComplete = createServerFn({ method: "POST" })
     return data;
   })
   .handler(async ({ data }): Promise<CompleteResult> => {
-    const apiKey = process.env["LOVABLE_API_KEY"];
+    const apiKey = process.env["GEMINI_API_KEY"];
     if (!apiKey) return { error: "The AI service is not configured yet." };
 
-    const model = ALLOWED_MODELS.includes(data.model) ? data.model : "google/gemini-2.5-flash";
+    const model = resolveModel(data.model);
     const temperature = Math.min(1, Math.max(0, Number(data.temperature) || 0.4));
 
     try {
@@ -46,11 +58,8 @@ export const aiComplete = createServerFn({ method: "POST" })
       if (response.status === 429) {
         return { error: "The copilot is busy right now. Please try again in a moment." };
       }
-      if (response.status === 402) {
-        return { error: "AI credits are exhausted. Top up workspace credits to keep chatting." };
-      }
       if (!response.ok) {
-        console.error("[ai] gateway error", response.status, await response.text());
+        console.error("[ai] gemini error", response.status, await response.text());
         return { error: "The copilot could not answer that. Please try again." };
       }
 
