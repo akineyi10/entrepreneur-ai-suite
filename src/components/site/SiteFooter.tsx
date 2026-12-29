@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Mail, Sparkles } from "lucide-react";
 
 const socials = [
-  { label: "Instagram", value: "@aibusinesshubhq", href: "https://instagram.com/aibusinesshubhq" },
+  { label: "Instagram", value: "@AIBusinessHubHQ", href: "https://instagram.com/aibusinesshubhq" },
   { label: "TikTok", value: "@AIBusinessHubHQ", href: "https://tiktok.com/@AIBusinessHubHQ" },
   { label: "Etsy", value: "AIBusinessHubHQ", href: "https://www.etsy.com/shop/AIBusinessHubHQ" },
   { label: "Gumroad", value: "AIBusinessHubHQ", href: "https://aibusinesshubhq.gumroad.com" },
@@ -14,18 +14,18 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-background py-14">
       <div className="container-page">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                 <Sparkles className="size-4.5" aria-hidden="true" />
               </span>
-              <span className="font-display text-[0.98rem] font-semibold text-ink">
+              <span className="whitespace-nowrap font-display text-[0.98rem] font-semibold text-ink">
                 AI Business Hub<sup className="ml-0.5 align-super text-[0.6rem]">™</sup>
               </span>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-sm break-words text-sm leading-relaxed text-muted-foreground">
               Helping entrepreneurs, professionals, creators, and small businesses build, launch,
-               grow, and automate using guided AI business systems.
+              grow, and automate using guided AI business systems.
             </p>
             <a
               href="mailto:info@aibusinesshubcom.com"
@@ -113,20 +113,12 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/contact"
-                  hash="privacy"
-                  className="rounded-md text-muted-foreground hover:text-primary"
-                >
+                <Link to="/privacy" className="rounded-md text-muted-foreground hover:text-primary">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/contact"
-                  hash="terms"
-                  className="rounded-md text-muted-foreground hover:text-primary"
-                >
+                <Link to="/terms" className="rounded-md text-muted-foreground hover:text-primary">
                   Terms
                 </Link>
               </li>
@@ -134,8 +126,11 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">
-          © {new Date().getFullYear()} AI Business Hub™. Build Smarter. Grow Faster. Automate Everything.
+        <div className="mt-12 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
+          © {new Date().getFullYear()} AI Business Hub™.{" "}
+          <span className="whitespace-nowrap">Build Smarter.</span>{" "}
+          <span className="whitespace-nowrap">Grow Faster.</span>{" "}
+          <span className="whitespace-nowrap">Automate Everything.</span>
         </div>
       </div>
     </footer>

@@ -45,11 +45,11 @@ export function SiteHeader() {
       )}
     >
       <nav aria-label="Main" className="container-page flex h-18 items-center justify-between py-4">
-        <Link to="/" className="flex items-center gap-2.5 rounded-md">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5 rounded-md">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-soft">
             <Sparkles className="size-4.5" aria-hidden="true" />
           </span>
-          <span className="font-display text-[0.98rem] font-semibold tracking-tight text-ink">
+          <span className="whitespace-nowrap font-display text-[0.98rem] font-semibold tracking-tight text-ink">
             AI Business Hub<sup className="ml-0.5 align-super text-[0.6rem]">™</sup>
           </span>
         </Link>

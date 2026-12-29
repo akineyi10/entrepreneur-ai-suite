@@ -30,7 +30,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border pt-32 pb-16 sm:pt-40 sm:pb-20">
+    <section className="relative isolate overflow-hidden border-b border-border bg-background pt-32 pb-16 sm:pt-40 sm:pb-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-40 h-[28rem] bg-[radial-gradient(55%_55%_at_50%_0%,var(--brand-soft),transparent_70%)]"
