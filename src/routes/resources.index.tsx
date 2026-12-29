@@ -164,7 +164,7 @@ function ResourcesIndex() {
                   {featured.excerpt}
                 </p>
                 <span className="mt-5 inline-block text-sm font-semibold text-primary">
-                  Read the {featured.kind.toLowerCase()} →
+                  Read the {featured.kind.toLowerCase()}{" "}<span aria-hidden="true">→</span>
                 </span>
               </Link>
             )}

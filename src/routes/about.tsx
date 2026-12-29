@@ -77,6 +77,49 @@ function AboutPage() {
           </div>
         </div>
       </section>
+
+      <section className="border-t border-border bg-brand-soft/40">
+        <div className="container-page py-16 sm:py-20">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              Meet the Founder
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold text-ink sm:text-3xl">
+              Olatunde Akindunmade — Founder, AI Business Hub™
+            </h2>
+            {/* NOTE (owner): add Olatunde's photo here — the cream Eloria
+                sweatshirt photo or a clean headshot — beside this section. */}
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+              AI Business Hub started with a simple frustration: starting and growing a business
+              meant hunting through scattered advice, expensive courses, and tools that never
+              talked to each other.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              So we built the thing that was missing — one operating system for your business.
+              Guided systems to start, grow, automate, and scale. A vault of frameworks,
+              worksheets, and AI prompts you can use the same day. And an Academy that teaches by
+              doing, not by theory.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Olatunde also runs E10 LLC and the Eloria luxury streetwear brand, and creates daily
+              faith and growth content — AI Business Hub is where the business systems behind
+              those ventures are shared with other founders.
+            </p>
+            <p className="mt-4 text-base font-medium leading-relaxed text-ink">
+              The belief behind everything here: the power to create tomorrow is right in our
+              hands. We just need the right systems.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild className="rounded-xl px-6">
+                <Link to="/free-kit">Start with the free QuickStart Kit</Link>
+              </Button>
+              <Button asChild variant="outline" className="rounded-xl px-6">
+                <Link to="/products">Explore the Starter System™</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
     </PageShell>
   );
 }

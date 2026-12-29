@@ -85,7 +85,7 @@ export function ProductsPage() {
             ["100", "AI Prompts"],
             ["25", "Worksheets"],
             ["10", "Frameworks"],
-            ["1.x", "Lifetime Updates"],
+            ["Lifetime", "Updates (v1.x)"],
           ].map(([value, label]) => (
             <div key={label}>
               <p className="font-display text-3xl font-semibold text-ink">{value}</p>

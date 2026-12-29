@@ -41,7 +41,7 @@ const DETAIL: Record<string, string> = {
   intel:
     "Keep advisories, vulnerability notices and policy changes with the defensive actions you took.",
   executive:
-    "A readiness roll-up across all seven working areas, with the basis of every score shown.",
+    "A readiness roll-up across the other seven capabilities, with the basis of every score shown.",
 };
 
 function AiDefensePage() {
@@ -62,7 +62,7 @@ function AiDefensePage() {
             One workspace, eight capabilities
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            AI Defense keeps your records in a single organisation workspace: only people you invite
+            AI Defense keeps your records in a single organization workspace: only people you invite
             can see them. Nothing is scored or claimed on your behalf — every number shown in the
             product states the records it came from, and machine-generated analysis stays marked
             until a person reviews it. No external procurement or intelligence feed is connected

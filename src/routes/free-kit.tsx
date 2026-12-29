@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { PageShell, PageHeader } from "@/components/site/PageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { LoadingBlock } from "@/components/state/DataStates";
+import { ErrorState, LoadingBlock } from "@/components/state/DataStates";
 import { useAuth } from "@/hooks/use-auth";
 import { productsQuery, useEntitlements } from "@/lib/queries/commerce";
 import { useLeadCapture } from "@/lib/queries/newsletter";
@@ -94,6 +94,14 @@ function FreeKitPage() {
             {products.isLoading ? (
               <div className="mt-5">
                 <LoadingBlock label="Loading the kit" />
+              </div>
+            ) : products.error ? (
+              <div className="mt-5">
+                <ErrorState
+                  title="We couldn't load the kit details"
+                  description="The kit itself is still free — this was a connection problem. Retry, and if it keeps happening, contact us and we will add it to your library manually."
+                  onRetry={() => void products.refetch()}
+                />
               </div>
             ) : (
               <>
