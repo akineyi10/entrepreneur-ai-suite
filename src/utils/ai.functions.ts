@@ -17,7 +17,7 @@ const ALLOWED_MODELS = [
 /** Live copilot completion through the Lovable AI gateway. */
 export const aiComplete = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: CompleteInput) => {
+  .validator((data: CompleteInput) => {
     if (!Array.isArray(data.messages) || data.messages.length === 0) {
       throw new Error("A prompt is required");
     }

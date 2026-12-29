@@ -10,7 +10,7 @@ type ClaimResult = { granted: boolean; orderRef: string; licenseKey: string; mes
  */
 export const claimFreeProduct = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { productSlug: string }) => {
+  .validator((data: { productSlug: string }) => {
     if (!/^[a-z0-9-]+$/.test(data.productSlug)) throw new Error("Invalid productSlug");
     return data;
   })

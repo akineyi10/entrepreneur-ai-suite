@@ -12,7 +12,7 @@ type AuthorizeResult =
  */
 export const authorizeDownload = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { assetId: string; productSlug: string }) => {
+  .validator((data: { assetId: string; productSlug: string }) => {
     if (!/^[A-Za-z0-9-]+$/.test(data.assetId)) throw new Error("Invalid assetId");
     if (!/^[a-z0-9-]+$/.test(data.productSlug)) throw new Error("Invalid productSlug");
     return data;
@@ -82,7 +82,7 @@ type AssetFileResult =
  */
 export const buildAssetFile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { assetId: string }) => {
+  .validator((data: { assetId: string }) => {
     if (!/^[A-Za-z0-9-]+$/.test(data.assetId)) throw new Error("Invalid assetId");
     return data;
   })
@@ -152,7 +152,7 @@ type ProductFileResult =
  */
 export const buildProductFile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { productSlug: string }) => {
+  .validator((data: { productSlug: string }) => {
     if (!/^[a-z0-9-]+$/.test(data.productSlug)) throw new Error("Invalid productSlug");
     return data;
   })

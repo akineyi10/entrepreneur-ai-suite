@@ -38,7 +38,7 @@ type AdminPromotionResult = { codes: AdminPromotionCode[] } | { error: string };
 /** Admin-only: list promotion codes straight from Stripe. */
 export const listStripePromotionCodes = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { environment: StripeEnv }) => data)
+  .validator((data: { environment: StripeEnv }) => data)
   .handler(async ({ data, context }): Promise<AdminPromotionResult> => {
     const { data: isAdmin } = await context.supabase.rpc("has_role", {
       _user_id: context.userId,
@@ -77,7 +77,7 @@ export const listStripePromotionCodes = createServerFn({ method: "POST" })
 /** Single-product checkout (Buy Now). */
 export const createCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
+  .validator(
     (data: {
       priceId: string;
       productSlug: string;
@@ -134,7 +134,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
 /** Multi-item cart checkout. */
 export const createCartCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { returnUrl: string; environment: StripeEnv; couponCode?: string }) => data)
+  .validator((data: { returnUrl: string; environment: StripeEnv; couponCode?: string }) => data)
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
       const userId = context.userId;
@@ -228,7 +228,7 @@ export const createCartCheckoutSession = createServerFn({ method: "POST" })
 /** Membership (subscription) checkout. */
 export const createSubscriptionCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { planTier: string; returnUrl: string; environment: StripeEnv }) => {
+  .validator((data: { planTier: string; returnUrl: string; environment: StripeEnv }) => {
     if (!/^[a-z_]+$/.test(data.planTier)) throw new Error("Invalid plan");
     return data;
   })
@@ -276,7 +276,7 @@ export const createSubscriptionCheckoutSession = createServerFn({ method: "POST"
 /** Stripe billing portal for managing an existing subscription. */
 export const createPortalSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { returnUrl?: string; environment: StripeEnv }) => data)
+  .validator((data: { returnUrl?: string; environment: StripeEnv }) => data)
   .handler(async ({ data, context }): Promise<PortalResult> => {
     const { supabase, userId } = context;
     const { data: sub } = await supabase
@@ -304,7 +304,7 @@ export const createPortalSession = createServerFn({ method: "POST" })
 /** Pre-validate a promotion code with Stripe (Stripe is the source of truth). */
 export const validateCoupon = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { code: string; environment: StripeEnv }) => {
+  .validator((data: { code: string; environment: StripeEnv }) => {
     if (!data.code || data.code.length > 40) throw new Error("Invalid code");
     return data;
   })
