@@ -64,18 +64,22 @@ export const Route = createFileRoute("/lovable/email/auth/preview")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const apiKey = process.env['LOVABLE_API_KEY']
+        // Authorized with the Supabase Auth hook secret (this preview tool was
+        // previously gated on LOVABLE_API_KEY, which is no longer used).
+        const hookSecret =
+          process.env['SUPABASE_AUTH_HOOK_SECRET'] ||
+          process.env['SEND_EMAIL_HOOK_SECRET']
 
-        if (!apiKey) {
+        if (!hookSecret) {
           return Response.json(
             { error: 'Server configuration error' },
             { status: 500 }
           )
         }
 
-        // Verify the caller is authorized with LOVABLE_API_KEY
+        // Verify the caller is authorized with the hook secret
         const authHeader = request.headers.get('Authorization')
-        if (!authHeader || authHeader !== `Bearer ${apiKey}`) {
+        if (!authHeader || authHeader !== `Bearer ${hookSecret}`) {
           return Response.json({ error: 'Unauthorized' }, { status: 401 })
         }
 
