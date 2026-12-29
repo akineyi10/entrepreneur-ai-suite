@@ -2,10 +2,18 @@
  * Provider-agnostic transactional email hooks.
  *
  * Commerce code calls these events; the active notifier decides what to do.
- * The default notifier logs only, so no provider is required to run the
- * platform. Register a real sender (Resend, Postmark, the Lovable email
- * scaffold) by calling `registerCommerceNotifier` at server boot.
+ * The default notifier sends through Resend (see
+ * `@/lib/email/resend.server`) and degrades to log-only when RESEND_API_KEY
+ * is not configured, so no provider is required to run the platform.
+ * Register a different sender by calling `registerCommerceNotifier` at
+ * server boot.
  */
+
+import {
+  getEmailFrom,
+  isResendConfigured,
+  sendResendEmail,
+} from "@/lib/email/resend.server";
 
 export type CommerceEvent =
   | { type: "order.paid"; userId: string; productSlugs: string[]; orderRef: string; amountLabel: string }
@@ -28,9 +36,7 @@ const logNotifier: CommerceNotifier = {
 };
 
 const SITE_NAME = "AI Business Hub";
-const FROM = `${SITE_NAME} <noreply@aibusinesshubcom.com>`;
-const SENDER_DOMAIN = "notify.aibusinesshubcom.com";
-const SITE_URL = "https://www.aibusinesshubcom.com";
+const SITE_URL = "https://aibusinesshubhq.com";
 
 async function recipientEmail(userId: string): Promise<string | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -102,38 +108,35 @@ function renderHtml(copy: Copy): string {
   </div></body></html>`;
 }
 
-/** Sends real transactional email through the Lovable email service. */
-const lovableEmailNotifier: CommerceNotifier = {
-  id: "lovable-email",
+/** Sends real transactional email through Resend. */
+const resendNotifier: CommerceNotifier = {
+  id: "resend",
   async notify(event) {
     const copy = copyFor(event);
     if (!copy) {
       console.log(`[commerce-email] ${event.type} (no email)`, JSON.stringify(event));
       return;
     }
-    const apiKey = process.env["LOVABLE_API_KEY"];
-    if (!apiKey) return void logNotifier.notify(event);
+    if (!isResendConfigured()) return void logNotifier.notify(event);
 
     const to = await recipientEmail(event.userId);
     if (!to) return void logNotifier.notify(event);
 
-    const { sendLovableEmail } = await import("@lovable.dev/email-js");
-    await sendLovableEmail(
-      {
-        to,
-        from: FROM,
-        sender_domain: SENDER_DOMAIN,
-        subject: copy.subject,
-        html: renderHtml(copy),
-        text: [copy.heading, ...copy.body, copy.cta?.href ?? ""].filter(Boolean).join("\n\n"),
-        label: event.type,
-      },
-      { apiKey, sendUrl: process.env["LOVABLE_SEND_URL"] },
-    );
+    await sendResendEmail({
+      to,
+      from: getEmailFrom(),
+      subject: copy.subject,
+      html: renderHtml(copy),
+      text: [copy.heading, ...copy.body, copy.cta?.href ?? ""].filter(Boolean).join("\n\n"),
+      tags: [
+        { name: "category", value: "commerce" },
+        { name: "event", value: event.type },
+      ],
+    });
   },
 };
 
-let activeNotifier: CommerceNotifier = lovableEmailNotifier;
+let activeNotifier: CommerceNotifier = resendNotifier;
 
 export function registerCommerceNotifier(notifier: CommerceNotifier) {
   activeNotifier = notifier;
