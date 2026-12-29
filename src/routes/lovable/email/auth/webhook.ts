@@ -17,7 +17,15 @@ const SITE_URL = `https://${ROOT_DOMAIN}`
 
 // The SDK handler owns verification, dispatch, and retry semantics; this file
 // owns only the email decisions: subjects, templates, and per-type props.
-const handler = createAuthEmailHandler({
+//
+// The handler is constructed lazily: createAuthEmailHandler() throws when
+// LOVABLE_API_KEY is unset, and TanStack loads every route module on each
+// request — a top-level construction would 500 the entire site on any host
+// without the key. With the key absent, only this webhook route is disabled.
+let handler: ReturnType<typeof createAuthEmailHandler> | null = null
+function getHandler() {
+  if (!handler) {
+    handler = createAuthEmailHandler({
   apiKey: process.env['LOVABLE_API_KEY']!,
   from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
   senderDomain: SENDER_DOMAIN,
@@ -75,12 +83,23 @@ const handler = createAuthEmailHandler({
         React.createElement(ReauthenticationEmail, { token: data.token ?? '' }),
     },
   },
-})
+    })
+  }
+  return handler
+}
 
 export const Route = createFileRoute("/lovable/email/auth/webhook")({
   server: {
     handlers: {
-      POST: ({ request }) => handler(request),
+      POST: ({ request }) => {
+        if (!process.env['LOVABLE_API_KEY']) {
+          return Response.json(
+            { error: "Auth email webhook is not configured on this host." },
+            { status: 503 },
+          )
+        }
+        return getHandler()(request)
+      },
     },
   },
 })
