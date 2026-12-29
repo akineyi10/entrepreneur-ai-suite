@@ -59,8 +59,8 @@ function OrgSetup() {
       </span>
       <h2 className="mt-4 text-lg font-semibold text-ink">Create your AI Defense workspace</h2>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        AI Defense keeps every record inside a single organisation workspace. Only people you add
-        to this organisation can see its risks, findings, evidence, and opportunities.
+        AI Defense keeps every record inside a single organization workspace. Only people you add
+        to this organization can see its risks, findings, evidence, and opportunities.
       </p>
       <form
         className="mt-5 space-y-3"
@@ -70,7 +70,7 @@ function OrgSetup() {
         }}
       >
         <div className="space-y-1.5">
-          <Label htmlFor="org-name">Organisation name</Label>
+          <Label htmlFor="org-name">Organization name</Label>
           <Input
             id="org-name"
             value={name}
