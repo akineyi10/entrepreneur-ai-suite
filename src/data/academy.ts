@@ -41,6 +41,7 @@ export interface Lesson {
   minutes: number;
   summary: string;
   body: string[];
+  videoUrl?: string;
   /** wave2: quizId?: string */
 }
 
@@ -618,6 +619,7 @@ const builderStage1: Course = {
           id: "builder-stage-1-decide-m1-l1",
           title: "How Business Actually Makes Money",
           kind: "video",
+          videoUrl: "/videos/lesson1-how-business-makes-money.mp4",
           minutes: 3,
           summary:
             "The plain-English core of every business: someone has a problem, you solve it, they pay you — plus the three ways to get paid and the only math that matters at the start.",
