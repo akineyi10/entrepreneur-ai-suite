@@ -152,7 +152,7 @@ function ProductDetailPage() {
     .map((bs) => catalogue.find((p) => p.slug === bs))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const relatedProducts = catalogue
-    .filter((p) => p.slug !== product.slug && !owned.includes(p.slug))
+    .filter((p) => p.slug !== product.slug && p.is_active !== false && !owned.includes(p.slug))
     .map((p) => ({
       product: p,
       score:
