@@ -36,7 +36,11 @@ async function productPaths(): Promise<SitemapEntry[]> {
     const key = process.env['VITE_SUPABASE_PUBLISHABLE_KEY'];
     if (!url || !key) return [];
     const supabase = createClient(url, key, { auth: { persistSession: false } });
-    const { data, error } = await supabase.from("products").select("slug").order("sort_order");
+    const { data, error } = await supabase
+      .from("products")
+      .select("slug")
+      .eq("is_active", true)
+      .order("sort_order");
     if (error || !data) return [];
     return data.map((row) => ({
       path: `/store/${row.slug}`,
