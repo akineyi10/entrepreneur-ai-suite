@@ -137,7 +137,7 @@ function CheckoutPage() {
                       aria-describedby={codeError ? "promo-error" : undefined}
                       value={code}
                       onChange={(e) => setCode(e.target.value.toUpperCase())}
-                      placeholder="EARLYACCESS50"
+                      placeholder="Enter a code"
                       className="max-w-xs"
                     />
                     <Button
