@@ -174,16 +174,26 @@ function CoursePlayer() {
 
             <h2 className="mt-4 font-display text-2xl font-semibold text-ink">{active.title}</h2>
 
-            <div
-              className="mt-5 flex aspect-video items-center justify-center rounded-2xl border border-dashed border-border bg-muted/50"
-              role="img"
-              aria-label="Lesson media placeholder"
-            >
-              <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                <PlayCircle className="size-5" aria-hidden="true" />
-                Lesson media placeholder
-              </span>
-            </div>
+            {active.videoUrl ? (
+              <video
+                src={active.videoUrl}
+                controls
+                preload="metadata"
+                className="mt-5 aspect-video w-full rounded-2xl bg-black"
+                aria-label={active.title}
+              />
+            ) : (
+              <div
+                className="mt-5 flex aspect-video items-center justify-center rounded-2xl border border-dashed border-border bg-muted/50"
+                role="img"
+                aria-label="Lesson media placeholder"
+              >
+                <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                  <PlayCircle className="size-5" aria-hidden="true" />
+                  Lesson media placeholder
+                </span>
+              </div>
+            )}
 
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground">
               {active.body.map((paragraph) => (
