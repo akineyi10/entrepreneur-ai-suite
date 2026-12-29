@@ -28,4 +28,4 @@ Disallow: /my-library
 Disallow: /admin
 Disallow: /defense
 
-Sitemap: https://www.aibusinesshubcom.com/sitemap.xml
+Sitemap: https://aibusinesshubhq.com/sitemap.xml
