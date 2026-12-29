@@ -558,7 +558,7 @@ const seeds: CourseSeed[] = [
   },
 ];
 
-export const courses: Course[] = seeds.map((seed) => {
+const seedCourses: Course[] = seeds.map((seed) => {
   const modules = buildModules(seed.id, seed.blueprint);
   const minutes = modules.reduce(
     (total, m) => total + m.lessons.reduce((sum, l) => sum + l.minutes, 0),
@@ -582,7 +582,391 @@ export const courses: Course[] = seeds.map((seed) => {
   };
 });
 
+/* ------------------------------------------------------- Business Builder
+ * The 7-stage guided path: Decide, Validate, Set Up, Build the Offer,
+ * Launch, Sell, Grow. Stage 1 is fully written; Stages 2-7 ship with an
+ * overview lesson each while their full lessons are in production.
+ * Lesson videos attach later by flipping a lesson's kind to "video" —
+ * the learn page already renders a video placeholder for that kind. */
+
+const builderStage1: Course = {
+  id: "builder-stage-1-decide",
+  title: "Stage 1: Decide",
+  subtitle: "Pick one business idea on purpose — scored, not guessed",
+  category: "Entrepreneurship",
+  level: "Beginner",
+  minutes: 18,
+  summary:
+    "Stop guessing. Work through six short lessons to find problems worth solving, inventory what you already have, generate ideas that fit you, and score them with the AI Idea Validator. Stage 1 is complete — and Stage 2 unlocks — when you have both: a chosen idea scoring 60 or higher out of 100 in the Idea Validator, committed to for the next 90 days, and your One-Paragraph Business Snapshot (who you help, what problem you solve, what you sell, and why you're the right person to sell it). A high score does not guarantee success — it shows you where an idea is strong and where it is weak before you spend money on it.",
+  objectives: [
+    "Say the one-sentence definition of a business and the three ways to get paid",
+    "Spot the four signs of a problem worth solving and keep a Problem List",
+    "Inventory your skills, experience and unfair advantage",
+    "Generate 10-15 business ideas from your own problems and skills using AI",
+    "Score ideas on the five Validator dimensions: demand, ability to pay, unfair advantage, speed to first sale, and fit",
+    "Commit to ONE idea for 90 days and write your One-Paragraph Business Snapshot",
+  ],
+  instructor: hostA,
+  modules: [
+    {
+      id: "builder-stage-1-decide-m1",
+      title: "Decide: Choose your one idea",
+      summary:
+        "Six lessons that take you from 'I don't know what to sell' to one scored, committed business idea and a snapshot paragraph that describes it clearly.",
+      lessons: [
+        {
+          id: "builder-stage-1-decide-m1-l1",
+          title: "How Business Actually Makes Money",
+          kind: "video",
+          minutes: 3,
+          summary:
+            "The plain-English core of every business: someone has a problem, you solve it, they pay you — plus the three ways to get paid and the only math that matters at the start.",
+          body: [
+            "A business is simple at its core: someone has a problem, you solve it, they pay you. Everything else — logos, websites, social media — is decoration. If nobody pays, you don't have a business yet; you have a hobby with expenses.",
+            "There are three ways to get paid. Sell a product: something made once and sold many times, like a guide or a physical item. Sell a service: your time and skill, done for the customer. Or sell access and knowledge: teaching, memberships, and digital downloads. Every business you will study in this Hub is one of these three, or a mix of them.",
+            "'I need a big idea' is a myth. Most healthy businesses solve an ordinary problem for a specific group of people. A barber who loses bookings to messy messages doesn't need a revolutionary app — he needs his booking fixed. Ordinary problems, clearly solved, are where beginners win.",
+            "The only math that matters at the start: price x number of customers = revenue. A $50 offer needs 20 customers to make $1,000. A $500 offer needs 2. Small numbers are reachable numbers — you can probably name your first 20 customers today.",
+            "Why AI changes the game for beginners: work that used to need a team — writing, design, research, admin — can now be done by one person with the right tools. That is what this Hub teaches, stage by stage. Try it now in the AI Copilot: 'Explain the three ways to make money like I'm a complete beginner, and give me one everyday example of each.'",
+            "Checklist — tick these off before you move on:",
+            "☐ I can say the one-sentence definition of a business out loud.",
+            "☐ I can name the three ways to get paid (product, service, access/knowledge).",
+            "☐ I did the simple math for one made-up offer (price x customers).",
+            "☐ I understand that my business will solve a problem for a specific group of people.",
+          ],
+        },
+        {
+          id: "builder-stage-1-decide-m1-l2",
+          title: "Finding Problems Worth Solving",
+          kind: "reading",
+          minutes: 3,
+          summary:
+            "People buy relief from a problem, not products. Learn the four signs of a problem worth solving, where problems hide, and start your Problem List.",
+          body: [
+            "People don't buy products — they buy relief from a problem, or progress toward a goal. The stronger the problem, the easier the sale. Your job this week is to become a problem hunter.",
+            "A problem is worth solving when it has four signs: it happens often; it costs the person money, time, or stress; they are already trying to fix it; and they can pay to fix it. A problem missing two or more of these signs will be hard to sell against, however clever the solution.",
+            "Problems hide in plain sight: your own frustrations, your job, your community, comment sections, and reviews of products that already exist — every 'I wish it did X...' is a customer describing an unmet need. Questions people ask again and again online are problems announcing themselves.",
+            "Learn the difference between nice-to-have and must-fix. 'It would be cool if...' is a nice-to-have. 'I can't keep living like this' is a must-fix. Must-fix problems build businesses, because the customer is already motivated before you say a word.",
+            "Start your Problem List today — a running note of every problem you notice for one week — using the Problem Hunter Worksheet in the downloads: the problem, who has it, how often, what it costs them, and what they do about it now. This list becomes your idea goldmine in Lesson 4. You can also ask the Copilot: 'Here is a problem I noticed — ask me 5 questions to help me understand who has this problem and how much it costs them.'",
+            "Checklist — tick these off before you move on:",
+            "☐ I understand the four signs of a problem worth solving.",
+            "☐ I started my Problem List and added at least 5 real problems.",
+            "☐ For each problem, I wrote down who has it and what it costs them.",
+            "☐ I marked which problems look like 'must-fix' vs 'nice-to-have'.",
+          ],
+        },
+        {
+          id: "builder-stage-1-decide-m1-l3",
+          title: "Start With What You Already Have",
+          kind: "reading",
+          minutes: 3,
+          summary:
+            "Your best first business is hiding in your job skills, life experience, and the things people already ask you for help with. Take inventory before you chase trends.",
+          body: [
+            "Your best first business is usually hiding in what you already know: your job skills, your life experience, your hobbies, and the things people already ask you for help with. You don't need a new identity — you need an inventory.",
+            "Your unfair advantage is real. Experience, a community that trusts you, a language or culture you understand, your location, your story — big companies can't copy you. The barber setting up booking pages for other barbers wins because he has lived their exact week.",
+            "Picture three circles: what you know, what people will pay for, and what you can start with your time and budget. Your idea should sit where all three overlap. An idea in only two circles will stall — too hard to sell, or too hard to start.",
+            "Starting from your strengths beats chasing trends. Trends change; your experience doesn't. And you can reach your first customer faster, because you already know the world your customer lives in.",
+            "Be honest about your real resources: how many hours per week, and how much starting budget, do you actually have? Your idea must fit your real life, not your dream life. Complete the Skills & Assets Inventory in the downloads, then ask the Copilot: 'Here is my skills and experience list — what kinds of problems am I unusually well placed to solve?'",
+            "Checklist — tick these off before you move on:",
+            "☐ I completed my Skills & Assets Inventory.",
+            "☐ I listed at least 3 things people already ask me for help with.",
+            "☐ I wrote down my honest hours-per-week and starting budget.",
+            "☐ I identified at least one unfair advantage I have.",
+          ],
+        },
+        {
+          id: "builder-stage-1-decide-m1-l4",
+          title: "Generate Your Idea List With AI",
+          kind: "reading",
+          minutes: 3,
+          summary:
+            "Combine your Problem List with your Skills & Assets Inventory and use the AI Idea Generator to produce 10-15 raw ideas that actually fit you.",
+          body: [
+            "Now combine your two assets: the Problem List from Lesson 2 and the Skills & Assets Inventory from Lesson 3. Ideas built from your own problems and skills fit you — they are not random ideas copied from the internet.",
+            "Every idea takes one of three shapes: a product (a digital guide, a physical item), a service (done-for-you help), or knowledge/access (a course, membership, or community). The same problem can become any of the three — a booking problem can be a template, a setup service, or a course teaching barbers to do it themselves.",
+            "Use the Idea Generator inside the Copilot properly: give it your real inputs, ask for many ideas, then ask it to explain who would pay and why for each one. Vague inputs produce vague ideas; your lists are what make the output yours.",
+            "Aim for 10-15 raw ideas, written on the Idea List Sheet in the downloads: one clear sentence each — what it is, who it's for, what problem it solves, and its shape (product, service, or knowledge/access). You can't score and compare if you only have one idea.",
+            "Avoid the trap: do not fall in love with the first idea. This week, ideas are just candidates, not commitments. Lesson 5 judges them with evidence; Lesson 6 picks the winner.",
+            "Checklist — tick these off before you move on:",
+            "☐ I generated at least 10 business ideas using my own problems and skills as inputs.",
+            "☐ Each idea is written in one clear sentence: what it is and who it's for.",
+            "☐ I marked each idea as product, service, or knowledge/access.",
+            "☐ I resisted picking a winner — all ideas go to scoring next lesson.",
+          ],
+        },
+        {
+          id: "builder-stage-1-decide-m1-l5",
+          title: "Score Every Idea",
+          kind: "reading",
+          minutes: 3,
+          summary:
+            "Meet the Idea Validator. Score your top ideas on demand, ability to pay, unfair advantage, speed to first sale, and fit — before you invest anything.",
+          body: [
+            "Why scoring beats gut feeling: your excitement is not evidence. Scoring forces you to look at demand, money, and your own fit before you invest time or cash.",
+            "The Idea Validator scores every idea on five dimensions. Demand (25 points): are real people actively looking for this solution? Ability to Pay (20 points): can — and will — those people pay a fair price? Your Unfair Advantage (20 points): do your skills, experience, or community give you a head start? Speed to First Sale (20 points): could you realistically make a first sale within 30-60 days? Fit With Your Life (15 points): does it match your hours, budget, and energy?",
+            "Run your top 3-5 ideas through the Validator and read the whole report — the score, the verdict, the strengths, the risks, and the one next action. The verdict bands: 80-100 Strong, move forward. 60-79 Promising, with gaps to fix. 40-59 Risky as written. Below 40 Not yet.",
+            "A weak score is not a dead end. Sometimes one fix — a narrower customer, a clearer problem, a better price — lifts an idea a whole band. The Validator shows you the fix; you don't have to throw the idea away. You can also score by hand with the Business Idea Scorecard in the downloads and compare reports side by side.",
+            "Be clear about what the score is not: it is not a promise of income and not a guarantee. It is a clear-eyed look before you spend — a thinking tool. You stay the decision-maker.",
+            "Checklist — tick these off before you move on:",
+            "☐ I understand the five scoring dimensions and why each one matters.",
+            "☐ I ran my top 3-5 ideas through the Idea Validator.",
+            "☐ I read the strengths and risks for each scored idea — not just the number.",
+            "☐ I have a clear top 2 ideas going into the final lesson.",
+          ],
+        },
+        {
+          id: "builder-stage-1-decide-m1-l6",
+          title: "Pick ONE Idea and Write Your Snapshot",
+          kind: "reading",
+          minutes: 3,
+          summary:
+            "Focus is a beginner's superpower. Commit to one idea for 90 days and write the One-Paragraph Business Snapshot you'll refine at every later stage.",
+          body: [
+            "Picking one idea wins. Ten half-started ideas earn nothing; one idea given 90 days has a real chance to be tested properly. This lesson turns your scored list into a decision.",
+            "Breaking a tie between your top two? Ask three questions: Which one can reach a first sale faster? Which one fits your actual week? Which one would you still enjoy on a hard day? The honest answers usually make the choice obvious.",
+            "You are not marrying this idea forever. You are making a 90-Day Commitment: 90 focused days, with a real test in Stage 2. If the test fails, you'll know from evidence — and you can return to your scored list.",
+            "Now write your One-Paragraph Business Snapshot using the template in the downloads: 'I help [who] solve [problem] by offering [what you sell], so they can [result]. I'm the right person for this because [your experience/advantage].' This paragraph gets refined through every later stage — it becomes your future sales page opening, and your answer when someone asks, 'So, what's your business?'",
+            "Check it with the Copilot: 'Here is my snapshot draft — read it back to me in plain words and tell me if a stranger would understand what I sell, who it's for, and why me.' Then Stage 2 (Validate) takes your chosen idea and tests it against the real market before you build anything big.",
+            "Checklist — tick these off before you move on:",
+            "☐ I chose ONE idea and committed to it for the next 90 days.",
+            "☐ I wrote my One-Paragraph Business Snapshot using the template.",
+            "☐ A stranger could read my snapshot and understand my business.",
+            "☐ My chosen idea's Validator score is 60+ and saved in my account.",
+            "☐ Stage 1 complete — Stage 2 (Validate) unlocked.",
+          ],
+        },
+      ],
+    },
+  ],
+  downloads: [
+    { label: "Problem Hunter Worksheet", kind: "Worksheet" },
+    { label: "Skills & Assets Inventory", kind: "Worksheet" },
+    { label: "Idea List Sheet", kind: "Template" },
+    { label: "Business Idea Scorecard", kind: "Worksheet" },
+    { label: "One-Paragraph Business Snapshot", kind: "Template" },
+  ],
+  relatedAssetIds: [],
+  addedOn: "2026-12-29",
+  featured: true,
+};
+
+function builderOverviewCourse(
+  id: string,
+  title: string,
+  subtitle: string,
+  level: SkillLevel,
+  summary: string,
+  objectives: string[],
+  moduleTitle: string,
+  lessonTitle: string,
+  lessonSummary: string,
+  lessonBody: string[],
+): Course {
+  return {
+    id,
+    title,
+    subtitle,
+    category: "Entrepreneurship",
+    level,
+    minutes: 3,
+    summary,
+    objectives,
+    instructor: hostA,
+    modules: [
+      {
+        id: `${id}-m1`,
+        title: moduleTitle,
+        summary: lessonSummary,
+        lessons: [
+          {
+            id: `${id}-m1-l1`,
+            title: lessonTitle,
+            kind: "reading",
+            minutes: 3,
+            summary: lessonSummary,
+            body: lessonBody,
+          },
+        ],
+      },
+    ],
+    downloads: [],
+    relatedAssetIds: [],
+    addedOn: "2026-12-29",
+  };
+}
+
+const builderStage2 = builderOverviewCourse(
+  "builder-stage-2-validate",
+  "Stage 2: Validate",
+  "Test your idea against the real market before you build anything big",
+  "Beginner",
+  "Stage 2 takes the idea you committed to in Stage 1 and checks it against reality: market research, a competitor scan, and a first-customer plan, with the AI research assistant doing the heavy lifting. The stage is complete when you have evidence, not opinions — documented research and a first-customer plan — and you've made an honest call: go, adjust, or return to your scored list.",
+  [
+    "Research your market and name your real competitors",
+    "Gather evidence of demand from real people, not assumptions",
+    "Write a first-customer plan: who you'll approach first, and what you'll say",
+    "Make a go / adjust / return decision based on evidence",
+  ],
+  "Validate: Prove the demand is real",
+  "Stage 2 Overview: Validate Before You Build",
+  "What Validate is for, what you'll do in it, and the evidence you need to collect before moving to Set Up.",
+  [
+    "Stage 2 takes the idea you committed to in Stage 1 and tests it against the real market — before you build anything big. A score in the Validator is a good start; this stage replaces opinion with evidence.",
+    "Here's the work: study who already sells to your customer — what they charge, what customers praise, and where they fall short. Gather real signs of demand from conversations, communities, and the questions people are already asking. Then write a first-customer plan: the specific people you will approach first, and what you will say to them. The AI research assistant helps with all three.",
+    "Stage 2 is complete when you have evidence, not opinions: documented market and competitor research, plus a first-customer plan you can act on. Then you make an honest call — go, adjust the idea, or return to your scored list from Stage 1. A 'no' at this stage is cheap; a 'no' after you've built everything is expensive.",
+    "Full lessons in production — the complete Stage 2 lessons, templates, and checklists are being produced and will appear here. Your next step today: finish Stage 1 — a committed idea scoring 60+ in the Validator and your One-Paragraph Business Snapshot saved.",
+  ],
+);
+
+const builderStage3 = builderOverviewCourse(
+  "builder-stage-3-setup",
+  "Stage 3: Set Up",
+  "Name it, brand it, register it, price it",
+  "Beginner",
+  "Stage 3 turns your validated idea into a real, presentable business: choose a name, build a simple brand kit with AI, work through the registration checklist for where you live, and set a starting price with the pricing calculator. The stage is complete when your business has a name and brand basics, your registration steps are done or scheduled, and your first price is written down.",
+  [
+    "Choose a business name you can actually use and grow with",
+    "Create a simple brand kit: logo direction, colours, voice",
+    "Work through the registration and setup checklist for your location",
+    "Set a starting price using the pricing calculator",
+  ],
+  "Set Up: Make it real",
+  "Stage 3 Overview: Name, Brand, Registration, Price",
+  "What Set Up covers, and the four foundations your business needs before you build the offer.",
+  [
+    "Stage 3 turns your validated idea into a real, presentable business. Until now everything lived in notes and scores; this stage gives it a name, a face, and a legal footing.",
+    "Here's the work: choose a name you can use and grow with, and check it's available. Build a simple brand kit with the AI brand kit generator — logo direction, colours, and the voice you'll use everywhere. Work through the registration checklist for where you live, step by step. And set a starting price with the pricing calculator, based on your costs and the value to the customer — not a guess.",
+    "Stage 3 is complete when your business has a name and brand basics in place, your registration steps are done or scheduled, and your first price is written down. It doesn't need to be perfect — it needs to be real enough that a customer can take you seriously.",
+    "Full lessons in production — the complete Stage 3 lessons, templates, and checklists are being produced and will appear here. Your next step today: complete Stage 2 with your research and first-customer plan, so you're setting up an idea the market has already responded to.",
+  ],
+);
+
+const builderStage4 = builderOverviewCourse(
+  "builder-stage-4-offer",
+  "Stage 4: Build the Offer",
+  "Design the offer and write the page that sells it",
+  "Intermediate",
+  "Stage 4 turns your set-up business into something buyable: design the offer (who it's for, the problem, the promise, what's included), build a price ladder, and draft your sales page with the AI copywriter. The stage is complete when your offer is written down in one clear document and your sales page draft exists and reads clearly to a stranger.",
+  [
+    "Design your offer: customer, problem, promise, contents",
+    "Build a price ladder with a clear entry point and next step",
+    "Draft a sales page that answers the buyer's real questions",
+    "Check your offer the way a sceptical customer would",
+  ],
+  "Build the Offer: Package what you sell",
+  "Stage 4 Overview: Offer Design and Your Sales Page",
+  "What Build the Offer covers, and the two documents — offer and sales page — you leave this stage with.",
+  [
+    "Stage 4 turns your set-up business into something buyable. People don't buy 'a business' — they buy a specific offer: a clear promise, for a specific person, at a stated price.",
+    "Here's the work: design the offer with the offer designer — who it's for, the problem it solves, the promise, and exactly what's included. Build a price ladder so customers have a sensible first step and a natural next step. Then draft your sales page with the AI copywriter, answering the questions a real buyer asks: Is this for me? What do I get? Why should I trust you? What does it cost?",
+    "Stage 4 is complete when your offer is written down in one clear document and your sales page draft exists — and a stranger who's never met you can read it and understand what they'd be buying. That page becomes the centre of your launch in Stage 5.",
+    "Full lessons in production — the complete Stage 4 lessons, templates, and checklists are being produced and will appear here. Your next step today: finish Stage 3 — name, brand basics, registration steps, and your starting price — so the offer has a real business behind it.",
+  ],
+);
+
+const builderStage5 = builderOverviewCourse(
+  "builder-stage-5-launch",
+  "Stage 5: Launch",
+  "A 14-day plan that puts your offer in front of people",
+  "Intermediate",
+  "Stage 5 puts your offer in front of real people with a simple 14-day launch plan: a content calendar, your first posts created with AI, and a daily rhythm you can actually keep up. The stage is complete when your launch plan is scheduled, your first content is published, and your first-customer list from Stage 2 has been contacted.",
+  [
+    "Build a 14-day launch plan you can actually follow",
+    "Create a simple content calendar around your offer",
+    "Publish your first launch posts with AI assistance",
+    "Contact your first-customer list from Stage 2",
+  ],
+  "Launch: Put it in front of people",
+  "Stage 5 Overview: Your 14-Day Launch",
+  "What Launch covers, and how a calm, planned two weeks beats a single big announcement.",
+  [
+    "Stage 5 puts your offer in front of real people. Most first launches fail quietly because they were one announcement and a hope — this stage replaces that with a plan: 14 days, a clear rhythm, and content that leads to your sales page.",
+    "Here's the work: build your 14-day launch plan day by day. Create a content calendar around your offer — the problem, the story, the proof, the invitation. Produce your first posts with AI doing the heavy lifting, in your voice. And work your first-customer list from Stage 2: personal messages to real people beat broadcasting to strangers.",
+    "Stage 5 is complete when your launch plan is scheduled, your first content is published, and every person on your first-customer list has heard from you. Whatever the result — sales, questions, or silence — it's data Stage 6 teaches you to use.",
+    "Full lessons in production — the complete Stage 5 lessons, templates, and checklists are being produced and will appear here. Your next step today: finish Stage 4 — a written offer and a sales page draft — because a launch with nothing to link to is just noise.",
+  ],
+);
+
+const builderStage6 = builderOverviewCourse(
+  "builder-stage-6-sell",
+  "Stage 6: Sell",
+  "Conversations that turn interest into customers",
+  "Intermediate",
+  "Stage 6 turns launch attention into customers: sales scripts for calls and chats, DM and email templates, and honest ways to handle the objections every beginner hears — practised with the AI role-play coach before you face a real buyer. The stage is complete when your scripts and templates are ready and you've held your first real sales conversations.",
+  [
+    "Use a simple sales conversation structure that doesn't feel pushy",
+    "Prepare DM and email templates for the questions you actually get",
+    "Handle common objections honestly, without discounting by default",
+    "Practise with the AI role-play coach before real conversations",
+  ],
+  "Sell: Turn interest into customers",
+  "Stage 6 Overview: Selling Without Being Pushy",
+  "What Sell covers, and why a prepared conversation beats talent and pressure.",
+  [
+    "Stage 6 turns launch attention into customers. Interest is not revenue — the bridge between them is a conversation, and conversations go better when you've prepared for them.",
+    "Here's the work: learn a calm sales conversation structure — understand the problem, show the fit, state the price, agree the next step. Prepare DM and email templates for the questions you actually receive, so you're never starting from a blank screen. Learn honest responses to the objections every beginner hears — price, timing, 'let me think about it' — and practise them with the AI role-play coach before a real buyer is on the other side.",
+    "Stage 6 is complete when your scripts and templates are ready and you've held your first real sales conversations. Selling is a skill built by reps, and this stage is where the reps start — with support, not pressure tactics.",
+    "Full lessons in production — the complete Stage 6 lessons, templates, and checklists are being produced and will appear here. Your next step today: complete Stage 5's launch, so you have real interest — and real questions — to sell to.",
+  ],
+);
+
+const builderStage7 = builderOverviewCourse(
+  "builder-stage-7-grow",
+  "Stage 7: Grow",
+  "Systems, help, and steady improvement",
+  "Advanced",
+  "Stage 7 makes your business sustainable: turn what works into simple systems, decide what help to bring in first, learn the basics of paid advertising, and run a weekly scale dashboard review with the AI business advisor. The stage is complete when your core processes are documented, your weekly numbers review is running, and your first growth lever is chosen and being tested.",
+  [
+    "Turn repeat work into simple, documented systems",
+    "Decide what to delegate or hire first — and what to stop doing",
+    "Understand paid advertising basics before spending anything",
+    "Run a weekly numbers review and pick one improvement at a time",
+  ],
+  "Grow: Build a business that lasts",
+  "Stage 7 Overview: Systems, Help, and the Weekly Review",
+  "What Grow covers, and how small, steady system improvements compound.",
+  [
+    "Stage 7 makes your business sustainable. You've decided, validated, set up, built, launched, and sold — now the work is turning what worked once into what works every week, without the business depending on your memory and your energy alone.",
+    "Here's the work: turn your repeat tasks into simple documented systems, so quality doesn't drop when you're busy. Decide what help to bring in first — and what to stop doing entirely. Learn the basics of paid advertising before spending anything, so a test budget is a test, not a gamble. And set up your scale dashboard: a small set of numbers you review every week with the AI business advisor, choosing one improvement at a time.",
+    "Stage 7 is complete when your core processes are documented, your weekly numbers review is running, and your first growth lever — help, systems, or a careful ads test — is chosen and being tested. Growth from here is a rhythm, not an event: review, improve, repeat.",
+    "Full lessons in production — the complete Stage 7 lessons, templates, and checklists are being produced and will appear here. Your next step today: complete Stage 6 with real sales conversations behind you — growth systems only help a business that already sells.",
+  ],
+);
+
+const builderCourses: Course[] = [
+  builderStage1,
+  builderStage2,
+  builderStage3,
+  builderStage4,
+  builderStage5,
+  builderStage6,
+  builderStage7,
+];
+
+export const courses: Course[] = [...seedCourses, ...builderCourses];
+
 export const learningPaths: LearningPath[] = [
+  {
+    slug: "builder-path",
+    title: "Business Builder Path",
+    tagline: "Build a real business, stage by stage — Decide, Validate, Set Up, Build the Offer, Launch, Sell, Grow.",
+    description:
+      "The guided path through the whole build. Start with one scored idea in Decide, prove demand in Validate, set the business up properly, design the offer, launch it in 14 days, learn to sell it, then grow it with systems. Each stage pairs lessons with an AI tool, templates, and a checklist — and completing a stage sets up the next.",
+    outcome: "A real business, built stage by stage — from a scored idea to a growing operation",
+    level: "Beginner",
+    estimatedTime: "7 stages · self-paced",
+    courseIds: [
+      "builder-stage-1-decide",
+      "builder-stage-2-validate",
+      "builder-stage-3-setup",
+      "builder-stage-4-offer",
+      "builder-stage-5-launch",
+      "builder-stage-6-sell",
+      "builder-stage-7-grow",
+    ],
+    demoProgress: 0,
+    accent: "from-primary/20 to-primary/5",
+  },
   {
     slug: "entrepreneur",
     title: "Entrepreneur Path",
