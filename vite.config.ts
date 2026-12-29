@@ -45,6 +45,19 @@ export default defineConfig(({ command }) => ({
             cloudflare: {
               nodeCompat: true,
               deployConfig: true,
+              wrangler: {
+                keep_vars: true,
+                observability: {
+                  logs: { enabled: true, invocation_logs: true, persist: true },
+                  traces: { enabled: true, persist: true },
+                },
+                vars: {
+                  SUPABASE_URL: "https://bsfwzcrwonzrhrjqrsnq.supabase.co",
+                  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_U5CskhkdPCSHYHpWHYK1ng_bR-HiUM8",
+                  AI_MODEL: "gemini-3.5-flash-lite",
+                  EMAIL_FROM: "AI Business Hub <info@aibusinesshubhq.com>",
+                },
+              },
             },
           }),
         ]
