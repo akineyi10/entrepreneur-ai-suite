@@ -186,11 +186,11 @@ function CoursePlayer() {
               <div
                 className="mt-5 flex aspect-video items-center justify-center rounded-2xl border border-dashed border-border bg-muted/50"
                 role="img"
-                aria-label="Lesson media placeholder"
+                aria-label="Video lesson in production — your full written lesson is below"
               >
                 <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
                   <PlayCircle className="size-5" aria-hidden="true" />
-                  Lesson media placeholder
+                  Video lesson in production — your full written lesson is below
                 </span>
               </div>
             )}
