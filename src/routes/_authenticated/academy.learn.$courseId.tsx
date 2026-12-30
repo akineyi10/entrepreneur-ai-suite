@@ -242,7 +242,17 @@ function CoursePlayer() {
                     className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm text-ink"
                   >
                     <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    <span className="truncate">{item.label}</span>
+                    {item.assetId ? (
+                      <Link
+                        to="/vault/$assetId"
+                        params={{ assetId: item.assetId }}
+                        className="truncate font-medium text-primary hover:underline"
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <span className="truncate">{item.label}</span>
+                    )}
                   </li>
                 ))}
               </ul>

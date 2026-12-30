@@ -204,15 +204,27 @@ function CourseDetail() {
                 >
                   <span className="flex min-w-0 items-center gap-2">
                     <FileText className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    <span className="truncate text-ink">{item.label}</span>
+                    {item.assetId ? (
+                      <Link
+                        to="/vault/$assetId"
+                        params={{ assetId: item.assetId }}
+                        className="truncate font-medium text-primary hover:underline"
+                      >
+                        {item.label}
+                      </Link>
+                    ) : (
+                      <span className="truncate text-ink">{item.label}</span>
+                    )}
                   </span>
                   <Download className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Downloads are placeholders while course files are prepared.
-            </p>
+            {course.downloads.every((item) => !item.assetId) && (
+              <p className="mt-3 text-xs text-muted-foreground">
+                Downloads are placeholders while course files are prepared.
+              </p>
+            )}
           </div>
 
           <div className="rounded-2xl border border-border bg-background p-6 shadow-soft">
