@@ -22,9 +22,9 @@ export type StripeEnv = 'sandbox' | 'live';
  * Secret key resolution, per environment:
  *   sandbox -> STRIPE_SANDBOX_SECRET_KEY, falling back to STRIPE_SECRET_KEY
  *   live    -> STRIPE_LIVE_SECRET_KEY,    falling back to STRIPE_SECRET_KEY
- * The resolved key's prefix must match the environment (sk_test_ for
- * sandbox, sk_live_ for live) so a live key can never be used in sandbox
- * mode or vice versa by accident.
+ * The resolved key's prefix must match the environment (sk_test_/rk_test_
+ * for sandbox, sk_live_/rk_live_ for live) so a live key can never be used
+ * in sandbox mode or vice versa by accident.
  */
 export function getConnectionApiKey(env: StripeEnv): string {
   const key =
@@ -38,10 +38,11 @@ export function getConnectionApiKey(env: StripeEnv): string {
         : 'STRIPE_LIVE_SECRET_KEY (or STRIPE_SECRET_KEY) is not configured',
     );
   }
-  const expectedPrefix = env === 'sandbox' ? 'sk_test_' : 'sk_live_';
-  if (!key.startsWith(expectedPrefix)) {
+  const expectedPrefixes =
+    env === 'sandbox' ? ['sk_test_', 'rk_test_'] : ['sk_live_', 'rk_live_'];
+  if (!expectedPrefixes.some((prefix) => key.startsWith(prefix))) {
     throw new Error(
-      `Stripe ${env} key must start with ${expectedPrefix}; check the configured secret key for the ${env} environment`,
+      `Stripe ${env} key must start with ${expectedPrefixes.join(' or ')}; check the configured secret key for the ${env} environment`,
     );
   }
   return key;
