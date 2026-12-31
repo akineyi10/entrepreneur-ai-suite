@@ -2,7 +2,8 @@ import { useState, useRef } from "react";
 import { Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Section } from "./Section";
-import videoAsset from "@/assets/unlocking-business-growth-with-ai.mp4.asset.json";
+const VIDEO_SRC = "/videos/homepage-walkthrough.mp4";
+const VIDEO_POSTER = "/videos/homepage-walkthrough-poster.jpg";
 
 export function VideoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -35,15 +36,15 @@ export function VideoSection() {
       id="video"
       eyebrow="See It In Action"
       title="Unlocking Business Growth with AI"
-      description="A 90-second look at how entrepreneurs are using AI Business Hub to plan, launch, and scale smarter."
+      description="In five minutes, the founder walks you through the whole platform — how to get in, what it is for, and how to use it to build and grow your business."
       className="bg-brand-soft/40"
     >
       <div className="relative mx-auto mt-14 max-w-5xl">
         <div className="group relative overflow-hidden rounded-3xl border border-border bg-card shadow-lift">
           <video
             ref={videoRef}
-            src={videoAsset.url}
-            poster=""
+            src={VIDEO_SRC}
+            poster={VIDEO_POSTER}
             preload="metadata"
             playsInline
             muted
