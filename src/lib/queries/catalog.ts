@@ -36,7 +36,10 @@ export function useCatalogStats(): CatalogStats {
 
   return {
     assets: list.length,
-    products: (products.data ?? []).length,
+    // Count only storefront-visible products, matching the store page:
+    // hidden products (is_active = false) are not sold and must not be
+    // included in the public catalogue numbers.
+    products: (products.data ?? []).filter((p) => p.is_active !== false).length,
     systems: (systems.data ?? []).length,
     categories: new Set(list.map((a) => a.category)).size,
     byType,
