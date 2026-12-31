@@ -9,7 +9,7 @@ export function Hero() {
   const strip = [
     { label: "Assets in the vault", value: stats.assets },
     { label: "Business systems", value: stats.systems },
-    { label: "Product bundles", value: stats.products },
+    { label: "Products", value: stats.products },
   ];
   return (
     <section id="top" className="relative isolate overflow-hidden bg-background pt-32 pb-20 sm:pt-40 sm:pb-28">
