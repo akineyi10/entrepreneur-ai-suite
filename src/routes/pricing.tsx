@@ -15,7 +15,7 @@ export const Route = createFileRoute("/pricing")({
   head: () => {
     const title = "Membership pricing — AI Business Hub™";
     const description =
-      "Compare Free, Starter, Professional and Enterprise membership tiers for the AI Business Hub operating system.";
+      "Compare Free, Starter, Pro and Enterprise membership tiers for the AI Business Hub operating system.";
     return {
       meta: [
         { title },
