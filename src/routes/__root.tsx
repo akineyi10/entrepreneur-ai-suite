@@ -15,6 +15,15 @@ import { trackPageView } from "@/lib/analytics";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+// Cloudflare Web Analytics site token (public beacon token, not a secret).
+// Set VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN in the build environment (see .env)
+// with the token from dash.cloudflare.com → Web Analytics for
+// aibusinesshubhq.com. The beacon is only emitted in production builds and
+// only when a token is configured.
+const CLOUDFLARE_WEB_ANALYTICS_TOKEN = import.meta.env[
+  "VITE_CLOUDFLARE_WEB_ANALYTICS_TOKEN"
+] as string | undefined;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -115,6 +124,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/favicon.png" },
     ],
     scripts: [
+      ...(import.meta.env.PROD && CLOUDFLARE_WEB_ANALYTICS_TOKEN
+        ? [
+            {
+              src: "https://static.cloudflareinsights.com/beacon.min.js",
+              defer: true,
+              "data-cf-beacon": JSON.stringify({
+                token: CLOUDFLARE_WEB_ANALYTICS_TOKEN,
+              }),
+            },
+          ]
+        : []),
       {
         type: "application/ld+json",
         children: JSON.stringify({
