@@ -67,11 +67,13 @@ export function useCopilotContext() {
           totalMilestones: roadmap.totalCount,
           hasStarted: roadmap.hasStarted,
           isComplete: roadmap.isComplete,
+        // The member's own saved work is the copilot's ground truth, kept
+        // inside a strict budget (see budgetOutputs above). It must live
+        // here, inside the business context: the provider reads
+        // business.savedOutputs, and CopilotBusinessContext requires it.
+        savedOutputs: budgetOutputs(outputs),
         }
       : null,
-    // The member's own saved work is the copilot's ground truth, kept
-    // inside a strict budget (see budgetOutputs above).
-    savedOutputs: budgetOutputs(outputs),
     progress: records.map((r) => ({
       systemId: r.system_id,
       assetId: r.asset_id,
