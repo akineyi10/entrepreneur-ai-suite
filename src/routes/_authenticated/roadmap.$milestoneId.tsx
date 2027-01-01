@@ -40,16 +40,27 @@ function WorkspacePage() {
   const existing = outputs.outputs.find((o) => o.milestone_id === milestoneId) ?? null;
 
   const [draft, setDraft] = useState("");
-  const [hydrated, setHydrated] = useState(false);
+  const [hydratedFor, setHydratedFor] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<string | null>(null);
-
+  // The router reuses this component when moving between milestones, so all
+  // per-milestone state is keyed by milestoneId. Without this, the previous
+  // step's draft and "Saved at" time leak into the next step's workspace.
   useEffect(() => {
-    if (hydrated || !existing) return;
-    setDraft(existing.content);
-    setHydrated(true);
-  }, [existing, hydrated]);
+    if (hydratedFor === milestoneId) return;
+    setSavedAt(null);
+    if (!existing) {
+      // Outputs may still be loading; only settle once the query has finished.
+      if (!outputs.isLoading) {
+        setDraft("");
+        setHydratedFor(milestoneId);
+      }
+      return;
+    }
+setDraft(existing.content);
+setHydratedFor(milestoneId);
+  }, [existing, hydratedFor, milestoneId, outputs.isLoading]);
 
-  useEffect(() => {
+    useEffect(() => {
     if (!milestone) return;
     track("next_action_viewed", { milestone_type: milestone.milestone_key });
     if (milestone.status === "not_started") {
