@@ -537,7 +537,34 @@ export type Database = {
         }
         Relationships: []
       }
-      defense_ai_systems: {
+                  copilot_conversations: {
+        Row: {
+          created_at: string
+          id: string
+          messages: Json
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id: string
+          messages?: Json
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          messages?: Json
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+            defense_ai_systems: {
         Row: {
           created_at: string
           created_by: string | null
@@ -2372,6 +2399,30 @@ export type Database = {
           created_at?: string
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      voice_usage: {
+        Row: {
+          created_at: string
+          id: string
+          seconds: number
+          started_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          seconds?: number
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          seconds?: number
+          started_at?: string
           user_id?: string
         }
         Relationships: []
