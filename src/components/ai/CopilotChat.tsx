@@ -118,7 +118,7 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
         </div>
         {conversations.length === 0 ? (
           <p className="mt-4 text-xs text-muted-foreground">
-            Conversations you start are saved in this browser only.
+            Conversations you start are saved to your account.
           </p>
         ) : (
           <ul className="mt-4 space-y-1">
@@ -240,7 +240,7 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
           </Button>
         </form>
         <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-          Conversations are saved in this browser. Your selected goals, progress and relevant Hub resources are sent as context when you message Copilot. Verify important AI-generated information before acting on it.
+          Conversations are saved to your account, so they are here on any device. Your selected goals, progress and relevant Hub resources are sent as context when you message Copilot. Verify important AI-generated information before acting on it.
         </p>
       </section>
     </div>
