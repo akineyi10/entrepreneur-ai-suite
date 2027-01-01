@@ -20,6 +20,8 @@ export interface CopilotBusinessContext {
   primaryOffer: string | null;
   primaryGoal: string | null;
   currentMilestone: string | null;
+  /** Outputs the member reviewed and saved on their roadmap — ground truth. */
+  savedOutputs: { title: string; outputType: string; content: string }[];
 }
 
 /** Everything the copilot is allowed to reason about. */
