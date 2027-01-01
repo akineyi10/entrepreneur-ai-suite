@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { track } from "@/lib/analytics";
 import { goalLabel, primaryGoalOptions, stageLabel } from "@/lib/activation/catalog";
-import { useBusinessProfile, useRoadmap } from "@/lib/activation/use-activation";
+import { useBusinessProfile, useRoadmap, type MilestoneRecord } from "@/lib/activation/use-activation";
 
 const title = "My Roadmap — AI Business Hub™";
 const description =
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/_authenticated/roadmap/")({
   component: RoadmapPage,
 });
 
-function RoadmapPage() {
+/**  * The roadmap as a journey: milestones as connected points on a path.  * Completed points are filled with a check, the current step is highlighted,  * upcoming steps stay muted. Vertical on small screens, horizontal on wider  * ones. Every point is a link into that milestone's workspace, and the list  * below the diagram carries the same state in text.  */ function RoadmapJourney({   milestones,   currentId, }: {   milestones: MilestoneRecord[];   currentId: string | null; }) {   return (     <nav aria-label="Your roadmap journey" className="mt-8 border border-border bg-background p-5 sm:p-6">       <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">         Your journey       </h2>       <ol className="mt-5 flex flex-col gap-6 sm:flex-row sm:gap-0">         {milestones.map((milestone, index) => {           const done = milestone.status === "completed";           const active = currentId === milestone.id;           const status = done ? "Completed" : active ? "Current step" : "Not started";           return (             <li key={milestone.id} className="relative sm:flex-1">               {index < milestones.length - 1 ? (                 <span                   aria-hidden="true"                   className={`absolute left-[19px] top-11 h-[calc(100%-2.25rem)] w-0.5 sm:left-[calc(50%+26px)] sm:top-[19px] sm:h-0.5 sm:w-[calc(100%-52px)] ${                     done ? "bg-success/60" : "bg-border"                   }`}                 />               ) : null}               <Link                 to="/roadmap/$milestoneId"                 params={{ milestoneId: milestone.id }}                 aria-label={`Step ${milestone.position + 1}: ${milestone.title} — ${status}`}                 className="group relative flex items-start gap-3 sm:flex-col sm:items-center sm:gap-0 sm:text-center"               >                 <span                   className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition-transform group-hover:scale-105 ${                     done                       ? "bg-success text-white"                       : active                         ? "bg-primary text-primary-foreground ring-4 ring-primary/25"                         : "bg-muted text-muted-foreground"                   }`}                 >                   {done ? (                     <Check className="size-4" aria-hidden="true" />                   ) : (                     milestone.position + 1                   )}                 </span>                 <span className="min-w-0 sm:mt-3 sm:px-1">                   <span className="block text-xs font-semibold leading-snug text-ink sm:line-clamp-2">                     {milestone.title}                   </span>                   <span className="mt-0.5 block text-[11px] text-muted-foreground">{status}</span>                 </span>               </Link>             </li>           );         })}       </ol>     </nav>   ); }  function RoadmapPage() {
   const { profile: business } = useBusinessProfile();
   const roadmap = useRoadmap();
   const [changing, setChanging] = useState(false);
@@ -112,7 +112,7 @@ function RoadmapPage() {
         </section>
       )}
 
-      <section aria-labelledby="progress-heading" className="mt-8">
+      <RoadmapJourney milestones={roadmap.milestones} currentId={roadmap.current?.id ?? null} />      <section aria-labelledby="progress-heading" className="mt-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="progress-heading" className="text-xl font-semibold text-ink">
             Roadmap progress
