@@ -3,7 +3,7 @@ import { assetsQuery } from "@/lib/queries/assets";
 import { systemsQuery } from "@/lib/queries/systems";
 import { productsQuery } from "@/lib/queries/commerce";
 import { useFavorites, useGoals, useProgress } from "@/lib/queries/user-data";
-import { useBusinessProfile, useRoadmap } from "@/lib/activation/use-activation";
+import { useBusinessOutputs, useBusinessProfile, useRoadmap } from "@/lib/activation/use-activation";
 import { goalLabel, stageLabel } from "@/lib/activation/catalog";
 import type { CopilotContext } from "./types";
 
@@ -16,6 +16,7 @@ export function useCopilotContext() {
   const { records } = useProgress();
   const { profile: business } = useBusinessProfile();
   const roadmap = useRoadmap();
+  const { outputs } = useBusinessOutputs();
 
   const context: CopilotContext = {
     assets: assets.data ?? [],
@@ -33,6 +34,13 @@ export function useCopilotContext() {
           primaryOffer: business.primary_offer,
           primaryGoal: business.primary_objective ? goalLabel(business.primary_objective) : null,
           currentMilestone: roadmap.current?.title ?? null,
+        // The member's own saved work is the copilot's ground truth. Cap the
+        // payload so a long history can't crowd out the conversation.
+        savedOutputs: outputs.slice(0, 8).map((o) => ({
+          title: o.title,
+          outputType: o.output_type,
+          content: o.content.slice(0, 2000),
+        })),
         }
       : null,
   };
