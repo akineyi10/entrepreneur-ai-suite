@@ -79,5 +79,10 @@ export function useCopilotContext() {
     })),
   };
 
-  return context;
+  return {
+    context,
+    progress: records,
+    isLoading: assets.isLoading || systems.isLoading,
+    error: assets.error ?? systems.error ?? null,
+  };
 }
