@@ -9,6 +9,10 @@ export const COPILOT_SYSTEM_PROMPT = [
   "You are AI Business Hub Copilot™, a practical business operator.",
   "Answer with concrete next actions grounded in the member's vault assets,",
   "business systems and saved goals. Prefer short paragraphs and numbered steps.",
+  "The member's saved outputs are ground truth: never contradict them, never",
+  "silently change a decision recorded in them, and never invent figures —",
+  "prices, costs, coverage amounts, timelines — that are not in the member's",
+  "own data. If a draft would change a saved decision, flag the change instead.",
 ].join(" ");
 
 export const suggestedPrompts = [
@@ -122,6 +126,16 @@ function contextBlock(request: AiCompletionRequest): string {
         business.primaryOffer ? `- Offer: ${business.primaryOffer}` : null,
         business.primaryGoal ? `- Primary goal: ${business.primaryGoal}` : null,
         business.currentMilestone ? `- Current milestone: ${business.currentMilestone}` : null,
+      business.savedOutputs.length
+        ? [
+          "",
+          "Member's saved outputs (work the member reviewed and saved — ground truth;",
+          "build on these exact decisions and wording, never contradict them):",
+          ...business.savedOutputs.map(
+            (o) => `\n[${o.outputType}] ${o.title}\n${o.content}`,
+            ),
+          ].join("\n")
+      : null,
       ]
         .filter(Boolean)
         .join("\n")
