@@ -23,7 +23,7 @@ export interface LiveCallbacks {
 }
 
 const WS_BASE =
-  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained";
+  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained";
 const VOICE_NAME = "Kore";
 
 function bytesToBase64(bytes: Uint8Array): string {
@@ -103,6 +103,8 @@ export class LiveVoiceSession {
         `${WS_BASE}?access_token=${encodeURIComponent(this.token)}`,
       );
       this.ws = ws;
+      ws.binaryType = "arraybuffer";
+      
       let settled = false;
       const setupTimer = setTimeout(() => {
         if (!settled) {
@@ -142,9 +144,20 @@ export class LiveVoiceSession {
       };
 
       ws.onmessage = (event) => {
+        // Live replies arrive as binary frames, not text: decode the
+        // ArrayBuffer (binaryType above) before parsing, or every message —
+        // including setupComplete — is silently dropped.
+        let raw: string;
+        if (typeof event.data === "string") {
+          raw = event.data;
+        } else if (event.data instanceof ArrayBuffer) {
+          raw = new TextDecoder().decode(event.data);
+        } else {
+          return;
+        }
         let message: ServerMessage;
         try {
-          message = JSON.parse(String(event.data)) as ServerMessage;
+          message = JSON.parse(raw) as ServerMessage;
         } catch {
           return;
         }
