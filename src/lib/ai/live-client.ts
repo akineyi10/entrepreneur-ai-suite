@@ -87,7 +87,13 @@ export class LiveVoiceSession {
     this.systemInstruction = systemInstruction;
     this.callbacks.onStateChange?.("connecting");
     await this.openSocket();
-    await this.startMicrophone();
+    try {
+      await this.startMicrophone();
+    } catch {
+      throw new Error(
+        "Your microphone could not be opened. Check this site's microphone permission in your browser, then try again.",
+      );
+    }
   }
 
   private openSocket(resume = false): Promise<void> {
@@ -97,6 +103,21 @@ export class LiveVoiceSession {
       );
       this.ws = ws;
       let settled = false;
+      const setupTimer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          try {
+            ws.close();
+          } catch {
+            /* ignore */
+          }
+          reject(
+            new Error(
+              "Google did not answer the voice connection in time. Please try again.",
+            ),
+          );
+        }
+      }, 20000);
 
       ws.onopen = () => {
         const setup: Record<string, unknown> = {
@@ -129,6 +150,7 @@ export class LiveVoiceSession {
         if (message.setupComplete !== undefined) {
           if (!settled) {
             settled = true;
+            clearTimeout(setupTimer);
             this.callbacks.onStateChange?.("live");
             this.callbacks.onReady?.();
             resolve();
@@ -141,18 +163,24 @@ export class LiveVoiceSession {
       ws.onerror = () => {
         if (!settled) {
           settled = true;
-          reject(new Error("The voice connection failed."));
+          clearTimeout(setupTimer);
+          reject(new Error("The voice connection failed to open."));
         }
       };
 
-      ws.onclose = () => {
+      ws.onclose = (event) => {
         if (this.closedByUser) {
           this.callbacks.onClose?.();
           return;
         }
         if (!settled) {
           settled = true;
-          reject(new Error("The voice connection closed."));
+          clearTimeout(setupTimer);
+          reject(
+            new Error(
+              `The voice connection closed before it started (code ${event.code}).`,
+            ),
+          );
           return;
         }
         void this.tryResume();
