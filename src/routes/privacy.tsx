@@ -50,7 +50,7 @@ const sections: { heading: string; body: string[]; bullets?: string[] }[] = [
     body: [
       // NOTE (owner): the 30-day response time is the standard placeholder from
       // the approved draft — confirm before publishing.
-      "You may request access to, correction of, or deletion of your personal information at any time by emailing info@aibusinesshubcom.com. We respond within 30 days.",
+      "You may request access to, correction of, or deletion of your personal information at any time by emailing info@aibusinesshubhq.com. We respond within 30 days.",
     ],
   },
   {
@@ -94,7 +94,7 @@ function PrivacyPage() {
       <PageHeader
         eyebrow="Legal"
         title="Privacy Policy"
-        description={`Last updated: ${LAST_UPDATED}. AI Business Hub™ ("AI Business Hub," "we," "us") operates aibusinesshubcom.com. This policy explains what information we collect, how we use it, and your choices.`}
+        description={`Last updated: ${LAST_UPDATED}. AI Business Hub™ ("AI Business Hub," "we," "us") operates aibusinesshubhq.com. This policy explains what information we collect, how we use it, and your choices.`}
       />
       <section className="container-page py-14 sm:py-16">
         <div className="max-w-3xl space-y-10">
@@ -117,8 +117,8 @@ function PrivacyPage() {
           ))}
           <p className="text-base leading-relaxed text-muted-foreground">
             <strong className="text-ink">Contact:</strong>{" "}
-            <a href="mailto:info@aibusinesshubcom.com" className="font-medium text-primary hover:underline">
-              info@aibusinesshubcom.com
+            <a href="mailto:info@aibusinesshubhq.com" className="font-medium text-primary hover:underline">
+              info@aibusinesshubhq.com
             </a>
           </p>
         </div>

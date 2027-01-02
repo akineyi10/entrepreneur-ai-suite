@@ -11,7 +11,7 @@ import { contactSchema, useContactMessage } from "@/lib/queries/contact";
 
 const title = "Contact — AI Business Hub™";
 const description =
-  "Contact AI Business Hub for questions about the libraries, the Starter System, partnerships, or support. Email info@aibusinesshubcom.com.";
+  "Contact AI Business Hub for questions about the libraries, the Starter System, partnerships, or support. Email info@aibusinesshubhq.com.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -58,7 +58,7 @@ function ContactPage() {
       });
     } catch {
       toast.error("We couldn't send that", {
-        description: "Please try again or email info@aibusinesshubcom.com.",
+        description: "Please try again or email info@aibusinesshubhq.com.",
       });
     }
   };
@@ -146,11 +146,11 @@ function ContactPage() {
             <div className="rounded-2xl border border-border bg-card p-7 shadow-soft">
               <h2 className="text-lg font-semibold text-ink">Email us</h2>
               <a
-                href="mailto:info@aibusinesshubcom.com"
+                href="mailto:info@aibusinesshubhq.com"
                 className="mt-3 inline-flex items-center gap-2 rounded-md text-sm font-medium text-primary hover:underline"
               >
                 <Mail className="size-4" aria-hidden="true" />
-                info@aibusinesshubcom.com
+                info@aibusinesshubhq.com
               </a>
             </div>
             <div id="privacy" className="scroll-mt-28 rounded-2xl border border-border bg-card p-7 shadow-soft">

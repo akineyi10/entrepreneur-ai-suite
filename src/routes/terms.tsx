@@ -102,7 +102,7 @@ function TermsPage() {
       <PageHeader
         eyebrow="Legal"
         title="Terms of Service"
-        description={`Last updated: ${LAST_UPDATED}. By creating an account or using aibusinesshubcom.com, you agree to these terms.`}
+        description={`Last updated: ${LAST_UPDATED}. By creating an account or using aibusinesshubhq.com, you agree to these terms.`}
       />
       <section className="container-page py-14 sm:py-16">
         <div className="max-w-3xl space-y-10">
@@ -125,8 +125,8 @@ function TermsPage() {
           ))}
           <p className="text-base leading-relaxed text-muted-foreground">
             <strong className="text-ink">Contact:</strong>{" "}
-            <a href="mailto:info@aibusinesshubcom.com" className="font-medium text-primary hover:underline">
-              info@aibusinesshubcom.com
+            <a href="mailto:info@aibusinesshubhq.com" className="font-medium text-primary hover:underline">
+              info@aibusinesshubhq.com
             </a>
           </p>
         </div>
