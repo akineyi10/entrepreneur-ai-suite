@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Plus, Send, Trash2 } from "lucide-react";
+import { Loader2, Phone, Plus, Send, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { PreviewBadge } from "./PreviewBadge";
+import { VoiceCall } from "./VoiceCall";
 import { conversationTitle, useConversations, type Conversation } from "@/lib/ai/conversations";
-import { COPILOT_SYSTEM_PROMPT, contextualStarters, resolveProvider } from "@/lib/ai/provider";
+import { COPILOT_SYSTEM_PROMPT, buildVoiceSystemInstruction, contextualStarters, resolveProvider } from "@/lib/ai/provider";
+import type { VoiceTurn } from "@/lib/ai/live-client";
 import { useAiSettings } from "@/lib/ai/settings";
 import { makeMessage, type CopilotContext } from "@/lib/ai/types";
 
@@ -23,6 +25,7 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState(false);
+  const [showVoice, setShowVoice] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -97,6 +100,28 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
     }
   }
 
+  function appendVoiceTurns(turns: VoiceTurn[]) {
+    setShowVoice(false);
+    if (turns.length === 0) return;
+    const conversation = active ?? newConversation();
+    const voiceMessages = turns.map((t) => makeMessage(t.role, t.content));
+    const firstUser = turns.find((t) => t.role === "user");
+    const updated: Conversation = {
+      ...conversation,
+      title:
+        conversation.messages.length === 0 && firstUser
+          ? conversationTitle(firstUser.content)
+          : conversation.title,
+      updatedAt: new Date().toISOString(),
+      messages: [...conversation.messages, ...voiceMessages],
+    };
+    setActiveId(updated.id);
+    setConversations((prev) => {
+      const rest = prev.filter((c) => c.id !== updated.id);
+      return [updated, ...rest];
+    });
+  }
+
   return (
     <div className="grid gap-6 xl:grid-cols-[16rem_1fr]">
       <aside className="rounded-2xl border border-border bg-background p-4 shadow-soft">
@@ -161,8 +186,33 @@ export function CopilotChat({ context }: { context: CopilotContext }) {
           <h2 className="font-display text-lg font-semibold text-ink">
             AI Business Hub Copilot<sup className="ml-0.5 align-super text-[0.6rem]">™</sup>
           </h2>
-          <PreviewBadge />
+          <div className="flex items-center gap-2">
+            {!showVoice ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="rounded-xl"
+                onClick={() => setShowVoice(true)}
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                Talk to Copilot
+              </Button>
+            ) : null}
+            <PreviewBadge />
+          </div>
         </div>
+
+        {showVoice ? (
+          <div className="mt-5">
+            <VoiceCall
+              systemInstruction={buildVoiceSystemInstruction(context, "a general voice call with the member")}
+              kickoff="Greet the member briefly and ask what they would like to work on in their business today."
+              onFinish={appendVoiceTurns}
+              onCancel={() => setShowVoice(false)}
+            />
+          </div>
+        ) : null}
 
         <div role="log" aria-live="polite" aria-relevant="additions" className="mt-5 flex-1 space-y-4 overflow-y-auto pr-1">
           {messages.length === 0 ? (
