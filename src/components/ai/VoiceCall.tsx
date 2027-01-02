@@ -100,10 +100,12 @@ export function VoiceCall({ systemInstruction, kickoff, onFinish, onCancel }: Vo
       sessionRef.current = session;
       try {
         await session.connect(result.token, result.model, systemInstruction);
-      } catch {
+      } catch (err) {
         if (!cancelled) {
           setErrorText(
-            "The call could not connect. Check your microphone permission and try again.",
+            err instanceof Error && err.message
+              ? err.message
+              : "The call could not connect. Please try again.",
           );
           setPhase("error");
         }
