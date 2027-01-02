@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate, useParams } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Bot, CheckCircle2, FileText, Save, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bot, CheckCircle2, FileText, Phone, Save, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app/AppShell";
 import { ErrorState, LoadingBlock } from "@/components/state/DataStates";
@@ -8,9 +8,15 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { Textarea } from "@/components/ui/textarea";
+import { VoiceCall } from "@/components/ai/VoiceCall";
 import { assets } from "@/data/assets";
 import { track } from "@/lib/analytics";
 import { useBusinessOutputs, useRoadmap } from "@/lib/activation/use-activation";
+import { conversationTitle, useConversations, type Conversation } from "@/lib/ai/conversations";
+import { buildVoiceSystemInstruction } from "@/lib/ai/provider";
+import { makeMessage } from "@/lib/ai/types";
+import { useCopilotContext } from "@/lib/ai/use-copilot-context";
+import type { VoiceTurn } from "@/lib/ai/live-client";
 
 const title = "Execution Workspace — AI Business Hub™";
 const description = "Work through a roadmap milestone step by step and save the business output you create.";
@@ -35,6 +41,9 @@ function WorkspacePage() {
   const navigate = useNavigate();
   const roadmap = useRoadmap();
   const outputs = useBusinessOutputs();
+  const copilot = useCopilotContext();
+  const [, setConversations] = useConversations();
+  const [showVoice, setShowVoice] = useState(false);
 
   const milestone = roadmap.milestones.find((m) => m.id === milestoneId) ?? null;
   const existing = outputs.outputs.find((o) => o.milestone_id === milestoneId) ?? null;
@@ -48,6 +57,7 @@ function WorkspacePage() {
   useEffect(() => {
     if (hydratedFor === milestoneId) return;
     setSavedAt(null);
+    setShowVoice(false);
     if (!existing) {
       // Outputs may still be loading; only settle once the query has finished.
       if (!outputs.isLoading) {
@@ -134,6 +144,52 @@ setHydratedFor(milestoneId);
     void navigate(next ? { to: "/roadmap/$milestoneId", params: { milestoneId: next.id } } : { to: "/roadmap" });
   };
 
+  const guidedInstruction = [
+    buildVoiceSystemInstruction(
+      copilot.context,
+      `guided walkthrough of the roadmap step "${milestone.title}"`,
+    ),
+    "",
+    "GUIDED STEP MODE.",
+    `You are walking the member through one roadmap step: "${milestone.title}".`,
+    `Why this step matters: ${milestone.why_it_matters}`,
+    `The step produces a saved output: the member's ${milestone.output_type ?? "business output"}.`,
+    "Ask the questions you need, one at a time, using the member's saved facts from your context.",
+    "When you have enough, draft the complete output and read it back in full, then ask:",
+    '"Shall I put this in your workspace box?" If the member wants changes, make them and read',
+    "the draft back again. When the member confirms, your final message must be exactly this:",
+    'the words "Here is your confirmed draft:" followed by the complete final draft text, and',
+    "nothing after it. Never claim you saved anything — the member saves it in the workspace.",
+  ].join("\n");
+
+  const handleGuidedFinish = (turns: VoiceTurn[]) => {
+    setShowVoice(false);
+    if (turns.length > 0) {
+      const transcript: Conversation = {
+        id: `conv-${Date.now()}`,
+        title: conversationTitle(`Voice: ${milestone.title}`),
+        updatedAt: new Date().toISOString(),
+        messages: turns.map((t) => makeMessage(t.role, t.content)),
+      };
+      setConversations((prev) => [transcript, ...prev]);
+    }
+    const marker = "Here is your confirmed draft:";
+    const lastAssistant = [...turns].reverse().find((t) => t.role === "assistant");
+    if (lastAssistant && lastAssistant.content.startsWith(marker)) {
+      const text = lastAssistant.content.slice(marker.length).trim();
+      if (text) {
+        setDraft(text);
+        toast.success(
+          "Your confirmed draft is in the box below — review it, then Save output.",
+        );
+        return;
+      }
+    }
+    if (turns.length > 0) {
+      toast("Call ended. No confirmed draft was produced, so the box below is unchanged.");
+    }
+  };
+
   const done = milestone.status === "completed";
 
   return (
@@ -206,12 +262,37 @@ setHydratedFor(milestoneId);
             Ask Copilot for help with this step. It uses your goal, business stage and current milestone as
             context. Review anything AI produces before you save it.
           </p>
-          <Button asChild variant="outline" className="mt-4">
-            <Link to="/copilot" onClick={() => track("copilot_opened_from_roadmap", {})}>
-              <Sparkles className="size-4" aria-hidden="true" />
-              Ask AI Copilot about this step
-            </Link>
-          </Button>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <Link to="/copilot" onClick={() => track("copilot_opened_from_roadmap", {})}>
+                <Sparkles className="size-4" aria-hidden="true" />
+                Ask AI Copilot about this step
+              </Link>
+            </Button>
+            {!showVoice ? (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setShowVoice(true);
+                  track("voice_guided_opened", { milestone_type: milestone.milestone_key });
+                }}
+              >
+                <Phone className="size-4" aria-hidden="true" />
+                Talk me through this step
+              </Button>
+            ) : null}
+          </div>
+          {showVoice ? (
+            <div className="mt-4">
+              <VoiceCall
+                systemInstruction={guidedInstruction}
+                kickoff={`Introduce this step — ${milestone.title} — in one sentence, then ask your first question.`}
+                onFinish={handleGuidedFinish}
+                onCancel={() => setShowVoice(false)}
+              />
+            </div>
+          ) : null}
         </section>
 
         <section aria-labelledby="save" className="border border-border bg-background p-6 shadow-soft">
