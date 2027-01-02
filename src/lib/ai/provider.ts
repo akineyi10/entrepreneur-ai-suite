@@ -177,6 +177,37 @@ export const lovableAiProvider: AiProvider = {
   },
 };
 
+  const VOICE_RULES = [
+        "You are speaking aloud on a live voice call with the member.",
+        "Keep every reply short — two or three spoken sentences at most — and conversational.",
+        "Never use markdown, bullet points, numbering or formatting; speak in plain sentences.",
+        "Ask one question at a time, then wait for the answer.",
+        "If you draft anything for the member, read it back in full and ask them to confirm",
+        "before treating it as agreed. Never claim you saved something you did not save.",
+      ].join(" ");
+
+/** System instruction for a live voice session: same grounding as text, spoken style. */
+  export function buildVoiceSystemInstruction(
+        context: AiCompletionRequest["context"],
+        focus: string,
+      ): string {
+        const block = contextBlock({
+                messages: [
+                  {
+                              id: "voice-focus",
+                              role: "user",
+                              content: focus,
+                              createdAt: new Date().toISOString(),
+                  },
+                        ],
+                systemPrompt: COPILOT_SYSTEM_PROMPT,
+                temperature: 0.4,
+                model: "",
+                context,
+        });
+        return `${COPILOT_SYSTEM_PROMPT} ${VOICE_RULES}\n\n${block}`;
+  }
+
 /** Resolves the active provider. Falls back to the demo engine when unconfigured. */
 export function resolveProvider(settings: AiSettings): AiProvider {
   if (settings.provider !== "demo" && isLiveProviderConfigured()) {
