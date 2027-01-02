@@ -22,7 +22,7 @@ export interface LiveCallbacks {
   onClose?: () => void;
 }
 
-cons
+const WS_BASE =
   "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
 const VOICE_NAME = "Kore";
 
