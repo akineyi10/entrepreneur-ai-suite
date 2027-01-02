@@ -22,8 +22,8 @@ export interface LiveCallbacks {
   onClose?: () => void;
 }
 
-const WS_BASE =
-  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained";
+cons
+  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
 const VOICE_NAME = "Kore";
 
 function bytesToBase64(bytes: Uint8Array): string {
@@ -71,6 +71,7 @@ export class LiveVoiceSession {
   private closedByUser = false;
   private resumeHandle: string | null = null;
   private reconnects = 0;
+  private established = false;
   private playCtx: AudioContext | null = null;
   private playGain: GainNode | null = null;
   private nextPlayTime = 0;
@@ -148,6 +149,7 @@ export class LiveVoiceSession {
           return;
         }
         if (message.setupComplete !== undefined) {
+          this.established = true;
           if (!settled) {
             settled = true;
             clearTimeout(setupTimer);
@@ -183,6 +185,9 @@ export class LiveVoiceSession {
           );
           return;
         }
+        // Settled but never established (e.g. the setup timeout already
+        // rejected): the rejection carries the error — nothing more to do.
+        if (!this.established) return;
         void this.tryResume();
       };
     });
