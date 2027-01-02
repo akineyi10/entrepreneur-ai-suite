@@ -80,7 +80,7 @@ export const createVoiceSession = createServerFn({ method: "POST" })
     const now = Date.now();
     try {
       const response = await fetch(
-        "https://generativelanguage.googleapis.com/v1alpha/authTokens",
+        "https://generativelanguage.googleapis.com/v1beta/auth_tokens",
         {
           method: "POST",
           headers: {
