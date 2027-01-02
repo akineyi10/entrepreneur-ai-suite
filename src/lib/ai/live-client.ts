@@ -23,7 +23,7 @@ export interface LiveCallbacks {
 }
 
 const WS_BASE =
-  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+  "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained";
 const VOICE_NAME = "Kore";
 
 function bytesToBase64(bytes: Uint8Array): string {
