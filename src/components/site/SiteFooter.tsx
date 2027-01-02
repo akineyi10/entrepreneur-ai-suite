@@ -28,11 +28,11 @@ export function SiteFooter() {
               grow, and automate using guided AI business systems.
             </p>
             <a
-              href="mailto:info@aibusinesshubcom.com"
+              href="mailto:info@aibusinesshubhq.com"
               className="mt-5 inline-flex items-center gap-2 rounded-md text-sm font-medium text-primary hover:underline"
             >
               <Mail className="size-4" aria-hidden="true" />
-              info@aibusinesshubcom.com
+              info@aibusinesshubhq.com
             </a>
           </div>
 
