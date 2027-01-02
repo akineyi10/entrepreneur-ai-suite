@@ -30,3 +30,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files — public .env is tracked deliberately (publishable keys only);
+# every other env file stays out of git.
+.env.local
+.env.*.local
+.dev.vars.*
