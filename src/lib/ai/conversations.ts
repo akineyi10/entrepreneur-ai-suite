@@ -99,12 +99,18 @@ export function useConversations() {
   }, [userId, query.isLoading]);
 
   const setConversations = (
-    next: Conversation[] | ((prev: Conversation[]) => Conversation[]),
-  ) => {
-    const value =
-      typeof next === "function"
-        ? (next as (p: Conversation[]) => Conversation[])(conversations)
-        : next;
+        next: Conversation[] | ((prev: Conversation[]) => Conversation[]),
+      ) => {
+            // Resolve functional updates against the LATEST cache value, never the
+            // render-scope snapshot: send() calls this twice from one closure (user
+            // message, then the reply), and resolving the second call against the
+            // pre-send snapshot would drop the new conversation entirely.
+            const latest =
+                    queryClient.getQueryData<Conversation[]>(queryKey) ?? prevRef.current;
+            const value =
+                    typeof next === "function"
+                ? (next as (p: Conversation[]) => Conversation[])(latest)
+                      : next;
     queryClient.setQueryData(queryKey, value);
     if (!userId) {
       prevRef.current = value;
