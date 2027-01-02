@@ -43,6 +43,7 @@ export function VoiceCall({ systemInstruction, kickoff, onFinish, onCancel }: Vo
   const turnsRef = useRef<VoiceTurn[]>([]);
   const elapsedRef = useRef(0);
   const finishedRef = useRef(false);
+  const errorRef = useRef("");
 
   useEffect(() => {
     let cancelled = false;
@@ -87,12 +88,20 @@ export function VoiceCall({ systemInstruction, kickoff, onFinish, onCancel }: Vo
           setTurns(turnsRef.current);
         },
         onError: (message) => {
+          errorRef.current = message;
           setErrorText(message);
         },
         onClose: () => {
-          if (!finishedRef.current) {
+          if (finishedRef.current) return;
+          void recordUsage(elapsedRef.current);
+          if (turnsRef.current.length > 0) {
             finishedRef.current = true;
-            void recordUsage(elapsedRef.current);
+            onFinish(turnsRef.current);
+          } else if (errorRef.current) {
+            // Keep the panel open so the member can read why the call ended.
+            setPhase("error");
+          } else {
+            finishedRef.current = true;
             onFinish(turnsRef.current);
           }
         },
