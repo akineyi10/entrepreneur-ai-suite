@@ -180,7 +180,7 @@ export class LiveVoiceSession {
           clearTimeout(setupTimer);
           reject(
             new Error(
-              `The voice connection closed before it started (code ${event.code}).`,
+              `The voice connection closed before it started (code ${event.code})${event.reason ? `: ${event.reason}` : ""}.`,
             ),
           );
           return;
